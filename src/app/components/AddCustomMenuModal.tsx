@@ -22,6 +22,7 @@ export default function AddCustomMenuModal({ open, onClose, handleSaveDaily, dai
     const [calorie, setCalorie] = useState<string>('')
     const [protein, setProtein] = useState<string>('')
     const [unit, setUnit] = useState<string>('')
+    const [source, setSource] = useState<string>('')
 
     const { getFoodInfo, isFetching} = useAiFoodInfo()
 
@@ -71,6 +72,7 @@ export default function AddCustomMenuModal({ open, onClose, handleSaveDaily, dai
         setCalorie(data.calorie.toString())
         setProtein(data.protein.toString())
         setUnit(data.unit || '')
+        setSource(data.source || '')
         
         
         toast.success('AI 영양 정보 불러오기 성공')
@@ -179,6 +181,12 @@ export default function AddCustomMenuModal({ open, onClose, handleSaveDaily, dai
                                 />
                             </div>
                         </div>
+
+                        {source && 
+                            <p className="text-gray-500 mt-3 pl-2 text-sm">
+                                *출처 :{source}
+                            </p>
+                        }
 
                         <div className="mt-6 flex flex-col gap-2">
                             <button
