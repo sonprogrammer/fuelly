@@ -67,8 +67,11 @@ export async function POST(req: NextRequest) {
                             unit: {
                                 type: ['string', 'null']
                             },
+                            source: {
+                                type: ['string', 'null']
+                            }
                         },
-                        required: ['isFood', 'calorie', 'protein', 'unit'],
+                        required: ['isFood', 'calorie', 'protein', 'unit', 'source'],
                         additionalProperties: false
                     }
                 }
@@ -106,7 +109,8 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({
             calorie: data.calorie,
             protein: data.protein,
-            unit: data.unit
+            unit: data.unit,
+            source: data.source
         })
     } catch (error) {
         console.error(error)
