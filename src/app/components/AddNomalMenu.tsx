@@ -192,7 +192,7 @@ export default function AddNomalMenu() {
 
             {!isPending && !isError && (
                 <div>
-                    <div className="grid max-h-[480px] grid-cols-1 gap-x-6 overflow-y-auto md:grid-cols-2 lg:grid-cols-1">
+                    <div className="grid max-h-[var(--food-list-height,480px)] grid-cols-1 gap-x-6 overflow-y-auto md:grid-cols-2 lg:grid-cols-1">
                         {filteredFoods?.length === 0 ? (
                             <div className="col-span-full flex flex-col items-center py-8 text-center">
                                 <Image src="/food/fork_and_knife_with_plate.png" alt="" width={192} height={192} className="mb-3 size-24" />
