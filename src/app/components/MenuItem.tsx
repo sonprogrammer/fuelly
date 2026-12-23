@@ -1,4 +1,5 @@
-import { Trash2, Calendar, Heart } from 'lucide-react'
+import { Trash2, Plus, Heart } from 'lucide-react'
+import { FoodImage } from '@/app/components/FoodImage'
 import { Food } from '../../types/food'
 
 
@@ -19,67 +20,64 @@ interface MenuItemProps {
 export default function MenuItem({ item, type, add, dailyFoodDelete, isSaved, handleSaveToggle, isMine, foodDelete, count }: MenuItemProps) {
 
     return (
-        <div className="group flex items-center justify-between px-4 py-3 hover:bg-muted transition-colors">
-            <div className="flex flex-col gap-1 min-w-0">
-                <div className="flex items-center gap-2">
-                    <p className={`truncate ${type === 'add' ? 'text-sm font-semibold text-foreground' : 'text-sm text-foreground'} flex gap-2 items-center`}>
-                        <span>{item.name}</span>
-                        {count && count > 1 && (
-                            <span className="flex items-center justify-center h-5 px-1.5 rounded-full bg-primary text-xs font-bold text-primary-foreground">
-                                x{count}
-                            </span>
-                        )}
-                    </p>
-                    {type === 'add' && (
-                        <button
-                            aria-label='좋아요 저장'
-                            onClick={handleSaveToggle}
-                            className="p-1 rounded-md hover:bg-muted transition-colors cursor-pointer"
-                        >
-                            <Heart
-                                className='w-3.5 h-3.5'
-                                fill={isSaved ? "#EC4899" : "none"}
-                                color={isSaved ? "#EC4899" : "var(--muted-foreground)"}
-                            />
-                        </button>
+        <div className="group flex items-center gap-3.5 py-2.5">
+            <FoodImage name={item.name} />
+
+            <div className="min-w-0 flex-1">
+                <p className="flex flex-wrap items-center gap-x-1.5 font-bold">
+                    <span className="line-clamp-2">{item.name}</span>
+                    <span className="text-sm font-medium text-muted-foreground">{item.unit}</span>
+                    {count && count > 1 && (
+                        <span className="shrink-0 rounded-full bg-primary px-2 text-xs font-bold leading-5 text-primary-foreground">
+                            x{count}
+                        </span>
                     )}
-                </div>
-                <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                    <span>{item.unit}</span>
-                    <span className="w-px h-3 bg-border" />
-                    <span>{item.calorie} kcal</span>
-                    <span className="w-px h-3 bg-border" />
+                </p>
+                <div className="flex flex-wrap gap-x-2.5 text-sm leading-snug text-muted-foreground">
+                    <span>{item.calorie}kcal</span>
                     <span>단백질 {item.protein}g</span>
                 </div>
             </div>
 
-            <div className="flex items-center gap-1 ml-3 shrink-0">
+            <div className="flex shrink-0 items-center">
                 {type === 'add' ? (
                     <>
-                        <button
-                            aria-label='식단추가'
-                            onClick={add}
-                            className='p-2 cursor-pointer rounded-lg hover:bg-secondary transition-colors'
-                        >
-                            <Calendar className="h-5 w-5 text-primary-text" />
-                        </button>
                         {isMine && (
                             <button
                                 aria-label='음식 삭제'
                                 onClick={() => foodDelete?.()}
-                                className='p-2 cursor-pointer rounded-lg hover:bg-destructive/10 transition-colors'
+                                className='grid size-11 cursor-pointer place-items-center rounded-full text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive'
                             >
-                                <Trash2 className='h-5 w-5 text-destructive' />
+                                <Trash2 className='size-5' />
                             </button>
                         )}
+                        <button
+                            aria-label='좋아요 저장'
+                            aria-pressed={!!isSaved}
+                            onClick={handleSaveToggle}
+                            className="grid size-11 cursor-pointer place-items-center rounded-full transition-colors hover:bg-muted"
+                        >
+                            <Heart
+                                className='size-5'
+                                fill={isSaved ? "#EC4899" : "none"}
+                                color={isSaved ? "#EC4899" : "var(--muted-foreground)"}
+                            />
+                        </button>
+                        <button
+                            aria-label='식단추가'
+                            onClick={add}
+                            className='ml-1 grid size-11 cursor-pointer place-items-center rounded-full bg-secondary text-secondary-foreground transition hover:bg-primary hover:text-primary-foreground active:scale-95'
+                        >
+                            <Plus className="size-5" strokeWidth={2.5} />
+                        </button>
                     </>
                 ) : (
                     <button
                         aria-label='식단 삭제'
                         onClick={dailyFoodDelete}
-                        className='p-2 cursor-pointer rounded-lg hover:bg-destructive/10 transition-colors'
+                        className='grid size-11 cursor-pointer place-items-center rounded-full text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive'
                     >
-                        <Trash2 className="text-destructive h-5 w-5" />
+                        <Trash2 className="size-5" />
                     </button>
                 )}
             </div>

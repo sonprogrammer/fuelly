@@ -12,7 +12,7 @@ export default function AiRecommendProgressBar({percent,type}: AiRecommendProgre
   }
 
   return (
-    <div className="w-full h-3 bg-muted rounded-full overflow-hidden">
+    <div className="w-full h-2 bg-muted rounded-full overflow-hidden">
       <div
         className={`h-full rounded-full transition-all duration-500 ease-out ${barStyle[type]}`}
         style={{ width: `${safePercent}%` }}

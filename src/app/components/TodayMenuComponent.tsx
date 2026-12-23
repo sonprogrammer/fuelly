@@ -5,11 +5,13 @@ import useGetDailyMeal from '@/hooks/useGetDailyMeal'
 import useDeleteDailyFood from '@/hooks/useDeleteDailyFood'
 import { useUserStore } from '@/store/userStore'
 import useRemainNutrition from '@/hooks/useRemainNutrition'
-import { ChevronDown, Loader2, UtensilsCrossed, Share2 } from 'lucide-react'
+import { ChevronDown, Loader2, Share2 } from 'lucide-react'
+import Image from 'next/image'
 import { useState } from 'react'
 import { FrequentFood, useGetFrequentFoods } from '@/hooks/useGetFrequentFoods'
 import usePostFoodToDailyMeal from '@/hooks/usePostFoodToDailyMeal'
 import toast from 'react-hot-toast'
+import { FoodImage } from '@/app/components/FoodImage'
 import { FrequentFoodList } from '@/app/components/FrequentFoodList'
 import { useCreateSharedMeal } from '@/hooks/useCreateSharedMeal'
 import { shareDailyMeal } from '@/lib/shareDailyMeal'
@@ -88,96 +90,115 @@ export default function TodayMenuComponent() {
     }
 
     return (
-        <div className="rounded-card bg-card overflow-hidden">
-            <div className="px-5 py-4 border-b border-border flex items-center justify-between">
-                <div>
-                    <h2 className="text-base font-semibold text-foreground">오늘 먹은 음식</h2>
-                    <p className="text-xs text-muted-foreground mt-0.5">
-                        {new Date().toLocaleDateString('ko-KR', { month: 'long', day: 'numeric', weekday: 'short' })}
-                    </p>
-                </div>
+        <>
+            <header className="px-1 pb-1 lg:col-span-2">
+                <p className="text-sm font-semibold text-muted-foreground">
+                    {new Date().toLocaleDateString('ko-KR', { month: 'long', day: 'numeric', weekday: 'short' })}
+                </p>
+                <h1 className="mt-1 text-title font-bold tracking-tight">
+                    {isPending ? '오늘 먹은 음식' : dailyMeals.length === 0 ? '아직 비어 있어요' : (
+                        <>
+                            오늘 {dailyMeals.length}개,<br />
+                            <span className="text-primary-text">{consumed.dailyCalorie.toLocaleString()}kcal</span> 먹었어요
+                        </>
+                    )}
+                </h1>
+            </header>
 
-                {dailyMeals.length > 0 && (
-                    <button
-                        type="button"
-                        onClick={handleShareMeal}
-                        disabled={isSharing}
-                        aria-label="오늘 식단 공유"
-                        title="카카오톡 식단 공유"
-                        className="size-11 flex items-center justify-center rounded-full bg-muted text-muted-foreground hover:bg-border hover:text-foreground transition-all active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100"
-                    >
-                        {isSharing ? (
-                            <Loader2 className="w-4 h-4 animate-spin" />
-                        ) : (
-                            <Share2 className="w-4 h-4" />
-                        )}
-                    </button>
-                )}
-            </div>
+            <div className="grid grid-cols-1 gap-4">
+                <section className="rounded-card bg-card p-5 shadow-card lg:p-6">
+                    <div className="flex min-h-11 items-center justify-between">
+                        <h2 className="text-[17px] font-bold">먹은 음식</h2>
 
-            <div className="p-5 space-y-3">
-                <div className="grid grid-cols-3 gap-3 mb-5">
-                    <div className="bg-background rounded-xl p-3 text-center">
-                        <p className="text-xs text-muted-foreground mb-1">섭취 칼로리</p>
-                        <p className="text-lg font-bold leading-tight">{consumed.dailyCalorie.toLocaleString()}</p>
-                        <p className="text-xs text-muted-foreground">kcal</p>
-                    </div>
-                    <div className={`rounded-xl p-3 text-center ${remain.calorie < 0 ? 'bg-destructive/10' : 'bg-secondary'}`}>
-                        <p className={`text-xs mb-1 ${remain.calorie < 0 ? 'text-destructive' : 'text-primary-text'}`}>남은 칼로리</p>
-                        <p className={`text-lg font-bold leading-tight ${remain.calorie < 0 ? 'text-destructive' : 'text-primary-text'}`}>{remain.calorie.toLocaleString()}</p>
-                        <p className={`text-xs ${remain.calorie < 0 ? 'text-destructive' : 'text-primary-text'}`}>kcal</p>
-                    </div>
-                    <div className={`rounded-xl p-3 text-center ${remain.protein < 0 ? 'bg-destructive/10' : 'bg-secondary'}`}>
-                        <p className={`text-xs mb-1 ${remain.protein < 0 ? 'text-destructive' : 'text-primary-text'}`}>남은 단백질</p>
-                        <p className={`text-lg font-bold leading-tight ${remain.protein < 0 ? 'text-destructive' : 'text-primary-text'}`}>{remain.protein.toLocaleString()}</p>
-                        <p className={`text-xs ${remain.protein < 0 ? 'text-destructive' : 'text-primary-text'}`}>g</p>
-                    </div>
-                </div>
-
-                {isPending ? (
-                    <div className='w-full flex justify-center py-10'>
-                        <Loader2 className="w-8 h-8 text-primary-text animate-spin" />
-                    </div>
-                ) : dailyMeals.length === 0 ? (
-                    <div className="flex flex-col items-center justify-center py-6 text-center">
-                        <UtensilsCrossed className="w-10 h-10 text-muted-foreground mb-3" />
-                        <p className="text-sm text-muted-foreground">아직 기록된 음식이 없어요</p>
-                        <p className="text-xs text-muted-foreground mt-1">자주 먹는 음식에서 빠르게 추가해보세요</p>
-                    </div>
-                ) : (
-                    <div className="border border-border rounded-xl overflow-hidden">
-                        <button
-                            onClick={() => setIsOpen(!isOpen)}
-                            className="w-full flex justify-between items-center px-4 py-3 bg-muted hover:bg-border transition-colors"
-                        >
-                            <div className="flex items-center gap-2">
-                                <span className="text-sm font-medium text-foreground">목록 보기</span>
-                                <span className="text-xs bg-card text-muted-foreground rounded-full px-2 py-0.5">{dailyMeals.length}개</span>
-                            </div>
-                            <ChevronDown className={`w-4 h-4 text-muted-foreground transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
-                        </button>
-                        {isOpen && (
-                            <div className="flex flex-col divide-y divide-border max-h-80 overflow-y-auto">
-                                {grouopMealsArray.map((meal: GroupMealsArrayType) => (
-
-                                    <div key={meal._id} >
-                                        <MenuItem item={meal} type='delete' dailyFoodDelete={() =>handleDeleteBtnClick(meal)} count={meal.quantity} />
-                                    </div>
-
-                                ))}
-                            </div>
+                        {dailyMeals.length > 0 && (
+                            <button
+                                type="button"
+                                onClick={handleShareMeal}
+                                disabled={isSharing}
+                                aria-label="오늘 식단 공유"
+                                title="카카오톡 식단 공유"
+                                className="flex min-h-11 items-center gap-1.5 rounded-full bg-muted px-4 text-sm font-semibold text-muted-foreground transition hover:bg-border hover:text-foreground active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100"
+                            >
+                                {isSharing ? (
+                                    <Loader2 className="size-4 animate-spin" />
+                                ) : (
+                                    <Share2 className="size-4" />
+                                )}
+                                공유
+                            </button>
                         )}
                     </div>
 
+                    <div className="mb-5 mt-3 grid grid-cols-3 gap-2">
+                        <div>
+                            <p className="text-sm font-semibold text-muted-foreground">먹은 칼로리</p>
+                            <p className="mt-0.5 text-[22px] font-extrabold leading-tight tracking-tight">
+                                {consumed.dailyCalorie.toLocaleString()}<span className="ml-0.5 text-sm font-semibold text-muted-foreground">kcal</span>
+                            </p>
+                        </div>
+                        <div>
+                            <p className="flex items-center gap-1.5 text-sm font-semibold text-muted-foreground"><i className="size-2 shrink-0 rounded-full bg-primary" />남은 칼로리</p>
+                            <p className={`mt-0.5 text-[22px] font-extrabold leading-tight tracking-tight ${remain.calorie < 0 ? 'text-destructive' : ''}`}>
+                                {remain.calorie.toLocaleString()}<span className="ml-0.5 text-sm font-semibold text-muted-foreground">kcal</span>
+                            </p>
+                        </div>
+                        <div>
+                            <p className="flex items-center gap-1.5 text-sm font-semibold text-muted-foreground"><i className="size-2 shrink-0 rounded-full bg-protein" />남은 단백질</p>
+                            <p className={`mt-0.5 text-[22px] font-extrabold leading-tight tracking-tight ${remain.protein < 0 ? 'text-destructive' : ''}`}>
+                                {remain.protein.toLocaleString()}<span className="ml-0.5 text-sm font-semibold text-muted-foreground">g</span>
+                            </p>
+                        </div>
+                    </div>
 
-                )}
+                    {isPending ? (
+                        <div className='w-full flex justify-center py-10'>
+                            <Loader2 className="w-8 h-8 text-primary-text animate-spin" />
+                        </div>
+                    ) : dailyMeals.length === 0 ? (
+                        <div className="flex flex-col items-center pb-4 pt-2 text-center">
+                            <Image src="/food/fork_and_knife_with_plate.png" alt="" width={192} height={192} className="mb-3 size-24" />
+                            <p className="text-lg font-bold">첫 끼를 기다리고 있어요</p>
+                            <p className="mt-0.5 text-sm text-muted-foreground">먹은 음식을 추가하면 여기에 모여요</p>
+                        </div>
+                    ) : (
+                        <div>
+                            <button
+                                onClick={() => setIsOpen(!isOpen)}
+                                aria-expanded={isOpen}
+                                className="flex min-h-16 w-full items-center gap-3 rounded-control bg-background py-2 pl-2.5 pr-4 transition-colors hover:bg-muted"
+                            >
+                                <span className="flex">
+                                    {grouopMealsArray.slice(0, 4).map(meal => (
+                                        <FoodImage key={meal._id} name={meal.name} className="-ml-3 w-12 rounded-2xl ring-2 ring-background first:ml-0" />
+                                    ))}
+                                </span>
+                                <span className="ml-auto text-sm font-semibold">{dailyMeals.length}개 목록 보기</span>
+                                <ChevronDown className={`size-5 shrink-0 text-muted-foreground transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
+                            </button>
+                            {isOpen && (
+                                <div className="mt-2 flex max-h-96 flex-col overflow-y-auto">
+                                    {grouopMealsArray.map((meal: GroupMealsArrayType) => (
+
+                                        <div key={meal._id} >
+                                            <MenuItem item={meal} type='delete' dailyFoodDelete={() =>handleDeleteBtnClick(meal)} count={meal.quantity} />
+                                        </div>
+
+                                    ))}
+                                </div>
+                            )}
+                        </div>
+
+
+                    )}
+                </section>
+
                 <FrequentFoodList
                     frequentFoods={frequentFoods}
                     isPending={isFrequentFoodsPending}
                     onAddToToday={handleAddToToday}
                 />
             </div>
-        </div>
+        </>
 
     )
 }
