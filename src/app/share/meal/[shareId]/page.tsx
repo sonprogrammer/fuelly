@@ -29,7 +29,7 @@ export default async function SharedMealPage({ params }: SharedMealPageProps) {
                 <header className="shrink-0 text-center">
                     <div className="flex items-center justify-center gap-2">
                         <Image
-                            src="/favicon.png"
+                            src="/fuelly-logo.png"
                             alt="Fuelly"
                             width={32}
                             height={32}
