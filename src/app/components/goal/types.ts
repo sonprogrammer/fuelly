@@ -7,12 +7,6 @@ export interface GoalProps {
 
 export type EditType = 'height' | 'weight' | 'goal' | 'activity'
 
-export interface GoalEditBtnProps {
-    edit: () => void
-    value: string
-
-}
-
 export interface ModalProps {
     type: 'height' | 'weight' | 'goal' | 'activity' | null
     onClose: () => void
