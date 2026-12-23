@@ -21,7 +21,7 @@ export function AiSearchHistoryChips({ histories, onSelect, onOpenAll }: AiSearc
                 <button
                     type="button"
                     onClick={onOpenAll}
-                    className="shrink-0 text-xs font-medium text-gray-500 hover:text-emerald-600"
+                    className="shrink-0 text-xs font-medium text-muted-foreground hover:text-primary-text"
                 >
                     최근 검색
                 </button>
@@ -31,7 +31,7 @@ export function AiSearchHistoryChips({ histories, onSelect, onOpenAll }: AiSearc
                         key={history._id}
                         type="button"
                         onClick={() => onSelect(history._id)}
-                        className="max-w-44 shrink-0 truncate rounded-full border border-gray-200 bg-white/80 px-3 py-1.5 text-xs font-medium text-gray-600 shadow-sm transition hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-500"
+                        className="max-w-44 shrink-0 truncate rounded-full border border-border bg-card px-3 py-1.5 text-xs font-medium text-muted-foreground shadow-sm transition hover:border-primary hover:bg-secondary hover:text-primary-text"
                     >
                         {history.prompt}
                     </button>
@@ -41,7 +41,7 @@ export function AiSearchHistoryChips({ histories, onSelect, onOpenAll }: AiSearc
                     <button
                         type="button"
                         onClick={onOpenAll}
-                        className="shrink-0 rounded-full border border-gray-200 bg-white/80 px-3 py-1.5 text-xs font-semibold text-gray-500 shadow-sm hover:bg-gray-50"
+                        className="shrink-0 rounded-full border border-border bg-card px-3 py-1.5 text-xs font-semibold text-muted-foreground shadow-sm hover:bg-muted"
                     >
                         +{hiddenCount}
                     </button>

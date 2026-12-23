@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button"
 import dbConnect from "@/lib/mongoose"
 import SharedMealModel from "@/models/sharedMealModel"
 import { Beef, Flame, Utensils } from "lucide-react"
@@ -24,7 +25,7 @@ export default async function SharedMealPage({ params }: SharedMealPageProps) {
     }
 
     return (
-        <main className="h-dvh overflow-hidden bg-gray-950 px-4 py-5 text-white sm:py-8">
+        <main className="h-dvh overflow-hidden bg-background px-4 py-5 text-foreground sm:py-8">
             <div className="mx-auto flex h-full w-full max-w-2xl flex-col gap-4">
                 <header className="shrink-0 text-center">
                     <div className="flex items-center justify-center gap-2">
@@ -37,7 +38,7 @@ export default async function SharedMealPage({ params }: SharedMealPageProps) {
                             priority
                         />
 
-                        <p className="text-sm font-bold tracking-[0.2em] text-emerald-400">
+                        <p className="text-sm font-bold tracking-[0.2em] text-primary-text">
                             FUELLY
                         </p>
                     </div>
@@ -46,92 +47,92 @@ export default async function SharedMealPage({ params }: SharedMealPageProps) {
                         {sharedMeal.displayName}님의 오늘 식단
                     </h1>
 
-                    <p className="mt-1 text-xs text-gray-500 sm:text-sm">
+                    <p className="mt-1 text-xs text-muted-foreground sm:text-sm">
                         Fuelly에서 기록한 하루 식단을 공유했어요.
                     </p>
                 </header>
 
                 <section className="grid shrink-0 grid-cols-2 gap-3">
-                    <div className="rounded-2xl border border-orange-500/10 bg-gray-900 p-4">
+                    <div className="rounded-card bg-card p-4">
                         <div className="mb-2 flex items-center gap-2">
-                            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-orange-500/10">
-                                <Flame className="h-4 w-4 text-orange-400" />
+                            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-secondary">
+                                <Flame className="h-4 w-4 text-foreground" />
                             </div>
 
-                            <span className="text-xs text-gray-500">
+                            <span className="text-xs text-muted-foreground">
                                 총 칼로리
                             </span>
                         </div>
 
-                        <p className="text-xl font-bold text-orange-400 sm:text-2xl">
+                        <p className="text-xl font-bold text-foreground sm:text-2xl">
                             {sharedMeal.totalCalorie.toLocaleString()}
-                            <span className="ml-1 text-xs font-normal text-gray-600">
+                            <span className="ml-1 text-xs font-normal text-muted-foreground">
                                 kcal
                             </span>
                         </p>
                     </div>
 
-                    <div className="rounded-2xl border border-red-500/10 bg-gray-900 p-4">
+                    <div className="rounded-card bg-card p-4">
                         <div className="mb-2 flex items-center gap-2">
-                            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-red-500/10">
-                                <Beef className="h-4 w-4 text-red-400" />
+                            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-destructive/10">
+                                <Beef className="h-4 w-4 text-destructive" />
                             </div>
 
-                            <span className="text-xs text-gray-500">
+                            <span className="text-xs text-muted-foreground">
                                 총 단백질
                             </span>
                         </div>
 
-                        <p className="text-xl font-bold text-red-400 sm:text-2xl">
+                        <p className="text-xl font-bold text-destructive sm:text-2xl">
                             {sharedMeal.totalProtein.toLocaleString()}
-                            <span className="ml-1 text-xs font-normal text-gray-600">
+                            <span className="ml-1 text-xs font-normal text-muted-foreground">
                                 g
                             </span>
                         </p>
                     </div>
                 </section>
 
-                <section className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-gray-800 bg-gray-900">
-                    <div className="flex shrink-0 items-center justify-between border-b border-gray-800 px-5 py-3.5">
+                <section className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-card bg-card">
+                    <div className="flex shrink-0 items-center justify-between border-b border-border px-5 py-3.5">
                         <div className="flex items-center gap-2">
-                            <Utensils className="h-4 w-4 text-emerald-400" />
+                            <Utensils className="h-4 w-4 text-primary-text" />
 
-                            <h2 className="text-sm font-semibold text-gray-200">
+                            <h2 className="text-sm font-semibold text-foreground">
                                 오늘 먹은 음식
                             </h2>
                         </div>
 
-                        <span className="text-xs text-gray-600">
+                        <span className="text-xs text-muted-foreground">
                             {sharedMeal.meals.length}개
                         </span>
                     </div>
 
-                    <div className="min-h-0 flex-1 divide-y divide-gray-800 overflow-y-auto">
+                    <div className="min-h-0 flex-1 divide-y divide-border overflow-y-auto">
                         {sharedMeal.meals.map(food => (
                             <div
                                 key={`${food.name}-${food.unit}`}
                                 className="flex items-center justify-between gap-4 px-5 py-4"
                             >
                                 <div className="min-w-0">
-                                    <p className="truncate text-sm font-semibold text-gray-200">
+                                    <p className="truncate text-sm font-semibold text-foreground">
                                         {food.name}
                                     </p>
 
-                                    <p className="mt-1 text-xs text-gray-600">
+                                    <p className="mt-1 text-xs text-muted-foreground">
                                         {food.unit}
                                         {food.quantity > 1 && ` · ${food.quantity}회`}
                                     </p>
                                 </div>
 
                                 <div className="shrink-0 text-right">
-                                    <p className="text-sm font-semibold text-orange-400">
+                                    <p className="text-sm font-semibold text-foreground">
                                         {(food.calorie * food.quantity).toLocaleString()}
-                                        <span className="ml-0.5 text-[10px] font-normal text-orange-500/60">
+                                        <span className="ml-0.5 text-xs font-normal text-muted-foreground">
                                             kcal
                                         </span>
                                     </p>
 
-                                    <p className="mt-1 text-xs font-medium text-blue-400">
+                                    <p className="mt-1 text-xs font-medium text-primary-text">
                                         단백질 {(food.protein * food.quantity).toLocaleString()}g
                                     </p>
                                 </div>
@@ -140,23 +141,24 @@ export default async function SharedMealPage({ params }: SharedMealPageProps) {
                     </div>
                 </section>
 
-                <section className="shrink-0 rounded-2xl border border-emerald-500/15 bg-emerald-500/5 p-4">
+                <section className="shrink-0 rounded-2xl border border-transparent bg-secondary p-4">
                     <div className="mb-3 text-center">
-                        <p className="text-sm font-semibold text-gray-100">
+                        <p className="text-sm font-semibold text-foreground">
                             나도 오늘 먹은 음식을 기록해볼까요?
                         </p>
 
-                        <p className="mt-1 text-xs text-gray-500">
+                        <p className="mt-1 text-xs text-muted-foreground">
                             칼로리와 단백질을 간편하게 기록하고 관리해보세요.
                         </p>
                     </div>
 
-                    <Link
+                    <Button asChild className="w-full">
+                        <Link
                         href="/signup"
-                        className="flex w-full items-center justify-center rounded-xl bg-emerald-500 py-3 text-sm font-bold text-white transition-colors hover:bg-emerald-400 active:scale-[0.99]"
                     >
                         Fuelly 시작하기
                     </Link>
+                    </Button>
                 </section>
             </div>
         </main>

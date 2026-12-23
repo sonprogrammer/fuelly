@@ -4,8 +4,8 @@
     "description": "당신의 건강한 식습관, Fuelly가 함께합니다",
     "start_url": "/",
     "display": "standalone",
-    "background_color": "#fffbeb", 
-    "theme_color": "#10b981",
+    "background_color": "#f4f5f6",
+    "theme_color": "#5bd693",
     "icons": [
       {
         "src": "/favicon_192.png",

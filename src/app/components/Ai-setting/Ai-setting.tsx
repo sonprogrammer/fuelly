@@ -21,7 +21,7 @@ export function MyAiSetting() {
 
 
     return (
-        <section className="rounded-2xl border border-gray-800 bg-gray-900 p-5">
+        <section className="rounded-card bg-card p-5">
             <div className="flex items-center justify-between gap-3">
                 <div className="flex min-w-0 items-center gap-3">
                     <div className="shrink-0">
@@ -35,7 +35,7 @@ export function MyAiSetting() {
                     </div>
 
                     <div className="min-w-0">
-                        <h2 className="text-sm font-semibold text-white">
+                        <h2 className="text-sm font-semibold text-foreground">
                             내 AI 영양관리자에게 알려주세요
                         </h2>
 
@@ -50,19 +50,19 @@ export function MyAiSetting() {
                         {[1, 2, 3].map(item => (
                             <div
                                 key={item}
-                                className="animate-pulse rounded-xl border border-gray-800 bg-gray-950/50 p-3"
+                                className="animate-pulse rounded-xl border border-border bg-background p-3"
                             >
-                                <div className="h-3 w-20 rounded bg-gray-800" />
-                                <div className="mt-3 h-4 w-24 rounded bg-gray-800" />
+                                <div className="h-3 w-20 rounded bg-muted" />
+                                <div className="mt-3 h-4 w-24 rounded bg-muted" />
                             </div>
                         ))}
                     </div>
                 ) : isError ? (
-                    <div className="mt-5 rounded-xl border border-red-500/20 bg-red-500/5 p-4">
-                        <p className="text-sm font-medium text-red-400">
+                    <div className="mt-5 rounded-xl border border-transparent bg-destructive/10 p-4">
+                        <p className="text-sm font-medium text-destructive">
                             AI 맞춤 설정을 불러오지 못했습니다.
                         </p>
-                        <p className="mt-1 text-xs text-gray-500">
+                        <p className="mt-1 text-xs text-muted-foreground">
                             잠시 후 다시 시도해주세요.
                         </p>
 
@@ -70,7 +70,7 @@ export function MyAiSetting() {
                             type="button"
                             onClick={() => refetch()}
                             disabled={isFetching}
-                            className="mt-3 flex cursor-pointer items-center gap-2 text-xs font-medium text-gray-300 transition hover:text-white disabled:cursor-not-allowed disabled:text-gray-600"
+                            className="mt-3 flex cursor-pointer items-center gap-2 text-xs font-medium text-foreground transition hover:text-foreground disabled:cursor-not-allowed disabled:text-muted-foreground"
                         >
                             {isFetching ? (
                                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -82,36 +82,36 @@ export function MyAiSetting() {
                     </div>
                 ) : (
                     <div className="mt-5 grid gap-2 sm:grid-cols-3">
-                        <div className="rounded-xl border border-gray-800 bg-gray-950/50 p-3">
+                        <div className="rounded-xl border border-border bg-background p-3">
                             <div className="flex items-center gap-2">
-                                <AlertTriangle className="h-4 w-4 text-amber-400" />
-                                <span className="text-xs font-medium text-gray-400">알레르기</span>
+                                <AlertTriangle className="h-4 w-4 text-protein" />
+                                <span className="text-xs font-medium text-muted-foreground">알레르기</span>
                             </div>
-                            <p className="mt-2 truncate text-sm font-semibold text-gray-300">
+                            <p className="mt-2 truncate text-sm font-semibold text-foreground">
                                 {aiPreference?.allergies?.length
                                     ? aiPreference.allergies.join(' · ')
                                     : '없음'}
                             </p>
                         </div>
 
-                        <div className="rounded-xl border border-gray-800 bg-gray-950/50 p-3">
+                        <div className="rounded-xl border border-border bg-background p-3">
                             <div className="flex items-center gap-2">
-                                <UtensilsCrossed className="h-4 w-4 text-red-400" />
-                                <span className="text-xs font-medium text-gray-400">먹지 않는 음식</span>
+                                <UtensilsCrossed className="h-4 w-4 text-destructive" />
+                                <span className="text-xs font-medium text-muted-foreground">먹지 않는 음식</span>
                             </div>
-                            <p className="mt-2 truncate text-sm font-semibold text-gray-300">
+                            <p className="mt-2 truncate text-sm font-semibold text-foreground">
                                 {aiPreference?.dislikedFoods?.length
                                     ? aiPreference.dislikedFoods.join(' · ')
                                     : '없음'}
                             </p>
                         </div>
 
-                        <div className="rounded-xl border border-gray-800 bg-gray-950/50 p-3">
+                        <div className="rounded-xl border border-border bg-background p-3">
                             <div className="flex items-center gap-2">
                                 <Heart className="h-4 w-4 text-pink-400" />
-                                <span className="text-xs font-medium text-gray-400">선호 음식</span>
+                                <span className="text-xs font-medium text-muted-foreground">선호 음식</span>
                             </div>
-                            <p className="mt-2 truncate text-sm font-semibold text-gray-300">
+                            <p className="mt-2 truncate text-sm font-semibold text-foreground">
                                 {aiPreference?.preferredFoods?.length
                                     ? aiPreference.preferredFoods.join(' · ')
                                     : '없음'}
@@ -124,13 +124,13 @@ export function MyAiSetting() {
             <button
                 type="button"
                 onClick={() => setOpen(true)}
-                className="mt-4 flex w-full cursor-pointer items-center justify-between rounded-xl bg-gray-800 px-4 py-3 text-sm font-medium text-white transition hover:bg-gray-700"
+                className="mt-4 flex w-full cursor-pointer items-center justify-between rounded-xl bg-muted px-4 py-3 text-sm font-medium text-foreground transition hover:bg-border"
             >
                 <span>AI 맞춤 설정 관리</span>
-                <ChevronRight className="h-4 w-4 text-gray-500" />
+                <ChevronRight className="h-4 w-4 text-muted-foreground" />
             </button>
 
-            <p className="mt-3 text-[11px] leading-relaxed text-gray-600">
+            <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
                 AI 추천은 입력한 정보를 기반으로 제공되는 참고용 정보입니다.
             </p>
 
