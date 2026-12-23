@@ -1,17 +1,24 @@
 'use client'
 
 import AddMenu from "@/app/components/AddMenu"
+import { SavedTable } from "@/app/components/save-page"
 import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerTitle, DrawerTrigger } from "@/components/ui/drawer"
-import { Heart, Plus, X } from "lucide-react"
-import Link from "next/link"
+import { cn } from "@/lib/utils"
+import { ChevronLeft, Heart, Plus, X } from "lucide-react"
 import { useState } from "react"
 
 // 하단 메뉴 가운데의 + 버튼. 어느 화면에서든 식단 화면과 같은 음식 추가를 창으로 연다.
 export default function AddFoodSheet() {
     const [open, setOpen] = useState(false)
+    const [showSaved, setShowSaved] = useState(false)
+
+    const handleOpenChange = (nextOpen: boolean) => {
+        setOpen(nextOpen)
+        if (nextOpen) setShowSaved(false)
+    }
 
     return (
-        <Drawer open={open} onOpenChange={setOpen}>
+        <Drawer open={open} onOpenChange={handleOpenChange}>
             <DrawerTrigger
                 aria-label="음식 추가"
                 className="-mt-5 grid size-[68px] min-[375px]:-mt-6 min-[375px]:size-[76px] shrink-0 cursor-pointer place-items-center rounded-full border-[5px] border-card bg-primary text-primary-foreground transition-transform active:scale-95 motion-reduce:transition-none"
@@ -20,17 +27,29 @@ export default function AddFoodSheet() {
             </DrawerTrigger>
 
             <DrawerContent className="h-[92dvh] data-[vaul-drawer-direction=bottom]:mt-0 data-[vaul-drawer-direction=bottom]:max-h-[92dvh]">
-                <div className="flex shrink-0 items-center gap-1 py-2 pl-5 pr-3">
-                    <DrawerTitle className="flex-1 tracking-tight">음식 추가</DrawerTitle>
+                <div className={cn("flex shrink-0 items-center gap-1 py-2 pr-3", showSaved ? "pl-4" : "pl-5")}>
+                    {showSaved && (
+                        <button
+                            type="button"
+                            onClick={() => setShowSaved(false)}
+                            className="mr-auto flex min-h-11 cursor-pointer items-center gap-1 rounded-full bg-muted pl-2.5 pr-4 text-sm font-semibold transition-colors hover:bg-border"
+                        >
+                            <ChevronLeft aria-hidden="true" className="size-5" />
+                            음식 추가로 돌아가기
+                        </button>
+                    )}
+                    <DrawerTitle className={showSaved ? "sr-only" : "flex-1 tracking-tight"}>{showSaved ? '즐겨찾기' : '음식 추가'}</DrawerTitle>
                     <DrawerDescription className="sr-only">먹은 음식을 찾아서 오늘 식단에 추가합니다</DrawerDescription>
-                    <Link
-                        href="/saved"
-                        onClick={() => setOpen(false)}
-                        className="flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-semibold transition-colors hover:bg-muted"
-                    >
-                        <Heart aria-hidden="true" className="size-5" fill="#EC4899" color="#EC4899" />
-                        즐겨찾기
-                    </Link>
+                    {!showSaved && (
+                        <button
+                            type="button"
+                            onClick={() => setShowSaved(true)}
+                            className="flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full px-3 text-sm font-semibold transition-colors hover:bg-muted"
+                        >
+                            <Heart aria-hidden="true" className="size-5" fill="#EC4899" color="#EC4899" />
+                            즐겨찾기
+                        </button>
+                    )}
                     <DrawerClose
                         aria-label="닫기"
                         className="grid size-11 cursor-pointer place-items-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
@@ -39,9 +58,15 @@ export default function AddFoodSheet() {
                     </DrawerClose>
                 </div>
 
-                <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-8 pt-1 [--food-list-height:none]">
+                {/* 돌아왔을 때 검색어와 탭이 남아 있도록 숨기기만 한다 */}
+                <div className={cn("min-h-0 flex-1 overflow-y-auto px-5 pb-[calc(32px+env(safe-area-inset-bottom))] pt-1 [--food-list-height:none]", showSaved && "hidden")}>
                     <AddMenu className="p-0 shadow-none lg:p-0" />
                 </div>
+                {showSaved && (
+                    <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-[calc(32px+env(safe-area-inset-bottom))] pt-1">
+                        <SavedTable className="px-0 shadow-none lg:px-0" />
+                    </div>
+                )}
             </DrawerContent>
         </Drawer>
     )
