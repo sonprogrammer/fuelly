@@ -16,33 +16,16 @@ export function GoalComponent({ goal, weight, activity, height }: GoalProps) {
 
     return (
         <>
-            <div className="overflow-hidden rounded-2xl border border-border bg-muted">
-                
-                <div className="flex items-start justify-between p-5">
-                    
-                    <div className="flex items-center gap-3">
-                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-secondary">
-                            <Target className="h-5 w-5 text-primary-text" />
-                        </div>
-                        <div>
-                            <p className="text-xs font-medium text-muted-foreground">현재 목표</p>
-                            <p className="mt-1 text-lg font-bold text-foreground">{goalName}</p>
-                        </div>
-                    </div>
-
-                    <button
-                        type="button"
-                        onClick={() => setEdit('goal')}
-                        aria-label="목표 수정"
-                        className="flex justify-center items-center h-8 w-8 cursor-pointer rounded-full text-muted-foreground transition hover:bg-secondary hover:text-foreground"
-                    >
-                        <Pencil className="h-4 w-4" />
-                    </button>
-
-                </div>
-
-                
-            </div>
+            <button
+                type="button"
+                onClick={() => setEdit('goal')}
+                aria-label={`현재 목표 ${goalName}, 목표 수정`}
+                className="flex min-h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-card px-4 text-sm font-semibold shadow-card transition hover:bg-muted"
+            >
+                <Target className="size-4 text-primary-text" />
+                {goalName}
+                <Pencil className="size-3.5 text-muted-foreground" />
+            </button>
 
             {edit && (
                 <div

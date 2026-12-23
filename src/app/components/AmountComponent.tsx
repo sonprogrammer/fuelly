@@ -14,42 +14,23 @@ function AmountComponent({ currentGrams, targetGrams, name, icon }: Props) {
     const percent = Math.min(100, Math.round((current / targetGrams) * 100))
     const remaining = targetGrams - currentGrams
 
-    const barColor =
-        percent >= 100 ? 'bg-destructive' :
-            percent >= 75 ? 'bg-protein' :
-                'bg-primary'
-
     return (
-        <div className="rounded-2xl p-5 flex flex-col gap-4">
-            <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                    {icon}
-                    <span className="text-sm font-semibold text-foreground">{name}</span>
-                </div>
-                <span className="text-xs text-muted-foreground">{percent}%</span>
+        <div>
+            <div className="flex items-center gap-1.5 whitespace-nowrap text-sm font-semibold text-muted-foreground">
+                {icon}
+                <span>{name}</span>
+                <span className="ml-auto">{percent}%</span>
             </div>
 
-            <div className="flex items-baseline justify-between">
-                <span className="text-2xl font-bold text-foreground">
-                    {current.toLocaleString()}
-                    <span className="text-sm font-normal text-muted-foreground ml-1">{unit}</span>
-                </span>
-                <span className="text-xs text-muted-foreground">
-                    목표 {targetGrams.toLocaleString()}{unit}
-                </span>
-            </div>
+            <p className="flex flex-wrap items-baseline gap-x-1.5">
+                <span className="text-[28px] font-extrabold leading-tight tracking-tight sm:text-[34px]">{current.toLocaleString()}</span>
+                <span className="whitespace-nowrap text-sm text-muted-foreground">/ {targetGrams.toLocaleString()}{unit}</span>
+            </p>
 
-            <div className="w-full bg-muted rounded-full h-2">
-                <div
-                    className={`h-2 rounded-full transition-all duration-500 ${barColor}`}
-                    style={{ width: `${percent}%` }}
-                />
-            </div>
-
-            <p className="text-xs text-muted-foreground">
+            <p className="text-sm font-semibold">
                 {remaining > 0
-                    ? <>남은 {name}: <span className="text-primary-text font-semibold">{remaining.toLocaleString()}{unit}</span></>
-                    : <>목표 초과: <span className="text-destructive font-semibold">+{Math.abs(remaining).toLocaleString()}{unit}</span></>
+                    ? <span className="text-muted-foreground">{remaining.toLocaleString()}{unit} 남았어요</span>
+                    : <span className="text-destructive">목표 초과 +{Math.abs(remaining).toLocaleString()}{unit}</span>
                 }
             </p>
         </div>
