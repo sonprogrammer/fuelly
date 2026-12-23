@@ -4,7 +4,6 @@ import { Button } from "@/components/ui/button"
 import { LandingHero } from '@/app/components/LandingHero'
 import { TermBottomSheet } from '@/app/components/term-bottomsheet'
 import { useAgreementStore } from '@/store/agreementsStore'
-import { MessageCircle } from 'lucide-react'
 
 export function LoginSection() {
 
@@ -41,7 +40,10 @@ export function LoginSection() {
                                 onClick={handleKakaoLogin}
                                 className="w-full bg-[#FEE500] text-[#191919] hover:bg-[#FEE500]/85"
                             >
-                                <MessageCircle className="fill-current" />
+                                {/* 카카오 공식 로그인 버튼의 심볼. 디자인 가이드에 따라 모양과 비율을 바꾸지 않는다 */}
+                                <svg viewBox="27 16.5 13 13" aria-hidden="true" className="size-4 fill-current">
+                                    <path d="m33.501 16.5225c-3.5788 0-6.4785 2.4812-6.4785 5.5416 0 1.9671 1.1994 3.6955 3.0067 4.6782l-.6111 2.469c-.0227.0737-.0049.1527.0438.2071.0356.0386.0842.0596.1312.0596.0406 0 .0811-.014.1151-.0439l2.6258-1.9197c.3777.0579.7667.0895 1.1654.0895 3.5773 0 6.4786-2.4813 6.4786-5.5416s-2.8997-5.5398-6.477-5.5398z" />
+                                </svg>
                                 카카오로 시작하기
                             </Button>
                             <Button asChild variant="secondary" className="w-full">
