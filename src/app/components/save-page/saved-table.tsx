@@ -1,12 +1,11 @@
 'use client'
 
-import { DesktopVersion } from "@/app/components/save-page/desktop-table";
-import { MobilVersion } from "@/app/components/save-page/mobile-table";
+import MenuItem from "@/app/components/MenuItem";
 import useGetSavedFood from "@/hooks/useGetSavedFood";
 import usePostFoodToDailyMeal from "@/hooks/usePostFoodToDailyMeal";
 import useToggleSaveFood from "@/hooks/useToggleSaveFood";
-import { Food } from "@/types/food";
-import { HeartOff } from "lucide-react";
+import { Food, SavedFood } from "@/types/food";
+import Image from "next/image";
 import toast from "react-hot-toast";
 
 export function SavedTable(){
@@ -49,22 +48,31 @@ export function SavedTable(){
 
     if (!savedFoods || savedFoods.length === 0) {
         return (
-            <div className="flex flex-col items-center justify-center py-20 px-5 text-center">
-                <div className="p-4 bg-muted rounded-full mb-4">
-                    <HeartOff className="w-8 h-8 text-muted-foreground" />
-                </div>
-                <p className="text-sm font-semibold text-muted-foreground mb-1">즐겨찾기한 음식이 없어요</p>
-                <p className="text-xs text-muted-foreground">자주 먹는 음식을 즐겨찾기에 추가하고 간편하게 식단을 구성해 보세요</p>
+            <div className="flex flex-col items-center rounded-card bg-card px-5 py-14 text-center shadow-card">
+                <Image src="/food/red_heart.png" alt="" width={192} height={192} className="mb-4 size-24" />
+                <p className="text-lg font-bold">즐겨찾기한 음식이 없어요</p>
+                <p className="mt-0.5 text-sm text-muted-foreground">자주 먹는 음식을 즐겨찾기에 추가하고 간편하게 식단을 구성해 보세요</p>
             </div>
         )
     }
     
     
     return(
-        <>
-            <MobilVersion savedFoods={savedFoods} addFood={addFood} deleteFood={deleteFood}/>
-            <DesktopVersion savedFoods={savedFoods} addFood={addFood} deleteFood={deleteFood}/>
-
-        </>
+        <section className="rounded-card bg-card p-5 shadow-card lg:p-6">
+            <h2 className="text-[17px] font-bold">즐겨찾기 {savedFoods.length}개</h2>
+            <p className="mb-2 text-sm text-muted-foreground">+ 버튼을 누르면 오늘 식단에 추가돼요</p>
+            <div className="grid grid-cols-1 gap-x-10 md:grid-cols-2">
+                {savedFoods.map((f: SavedFood) => (
+                    <MenuItem
+                        key={f._id}
+                        item={f.food}
+                        type="add"
+                        add={() => addFood(f.food)}
+                        handleSaveToggle={() => deleteFood(f.food._id)}
+                        isSaved
+                    />
+                ))}
+            </div>
+        </section>
     )
 }
