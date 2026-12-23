@@ -21,7 +21,7 @@ export function AiSearchHistoryPanel({ histories, isLoading, isDeleting, onDelet
     if (!container) return null
 
     return createPortal(
-        <div className="pointer-events-auto absolute inset-0">
+        <div className="pointer-events-auto fixed inset-0">
             <button
                 type="button"
                 aria-label="검색 기록 닫기"

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { House, Utensils, Heart, Search, ChartColumn } from 'lucide-react'
 import { useUserStore } from '@/store/userStore'
+import AddFoodSheet from '@/app/components/AddFoodSheet'
 
 const navItems = [
     { path: '/home', icon: House, label: '홈' },
@@ -42,23 +43,32 @@ export default function NavbarComponent({ position }: { position: 'top' | 'botto
         )
     }
 
+    // 가운데 + 버튼 자리를 내려고 즐겨찾기는 음식 추가 창 안으로 옮긴다.
+    const tabs = navItems.filter(({ path }) => path !== '/saved').map(({ path, icon: Icon, label }) => {
+        const isActive = pathname === path
+        return (
+            <Link
+                key={path}
+                href={path}
+                aria-current={isActive ? 'page' : undefined}
+                className={`group flex min-h-14 flex-1 flex-col items-center justify-center gap-1 whitespace-nowrap text-[13px] leading-none transition-colors
+                ${isActive ? 'font-bold text-primary-text' : 'font-semibold text-muted-foreground hover:text-foreground'}`}
+            >
+                <span className={`grid h-8 w-14 place-items-center rounded-full transition group-active:scale-90 motion-reduce:transition-none ${isActive ? 'bg-secondary' : ''}`}>
+                    <Icon aria-hidden="true" strokeWidth={2.1} className={`size-6 ${isActive ? 'fill-primary/30' : ''}`} />
+                </span>
+                {label}
+            </Link>
+        )
+    })
+
     return (
-        <nav aria-label="주 메뉴" className="flex flex-none border-t bg-card px-2 py-1.5 min-[900px]:hidden">
-            {navItems.map(({ path, icon: Icon, label }) => {
-                const isActive = pathname === path
-                return (
-                    <Link
-                        key={path}
-                        href={path}
-                        aria-current={isActive ? 'page' : undefined}
-                        className={`flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 rounded-2xl text-xs font-semibold transition-colors
-                        ${isActive ? 'text-primary-text' : 'text-muted-foreground hover:text-foreground'}`}
-                    >
-                        <Icon aria-hidden="true" strokeWidth={2.1} className={`size-6 ${isActive ? 'fill-primary/30' : ''}`} />
-                        {label}
-                    </Link>
-                )
-            })}
+        <nav aria-label="주 메뉴" className="relative z-10 flex flex-none rounded-t-card bg-card px-2 pb-2 pt-2.5 shadow-[0_-4px_24px_rgb(20_20_25/0.07)] min-[900px]:hidden">
+            {tabs.slice(0, 2)}
+            <div className="flex flex-1 justify-center">
+                <AddFoodSheet />
+            </div>
+            {tabs.slice(2)}
         </nav>
     )
 }
