@@ -1,9 +1,10 @@
 'use client'
 
+import { FoodImage } from "@/app/components/FoodImage"
 import { Button } from "@/components/ui/button"
 import { Food } from '@/types/food'
 import { AnimatePresence, motion } from 'framer-motion';
-import { Loader2, Trash2 } from 'lucide-react';
+import { Loader2 } from 'lucide-react';
 
 interface DeleteConfimModalProps {
     food: Food;
@@ -35,16 +36,14 @@ export function DeleteConfimModal({ food, open, onClose, onConfirm, deleting }: 
                     className="bg-card rounded-sheet p-6 shadow-2xl w-full max-w-[360px]"
                 >
                     <div className="flex justify-center mb-4">
-                        <div className="p-3 bg-destructive/10 rounded-full">
-                            <Trash2 className="w-6 h-6 text-destructive" />
-                        </div>
+                        <FoodImage name={food.name} className="w-20 rounded-[24px]" />
                     </div>
                     <div className="text-center mb-6">
-                        <h2 className="text-xl font-bold mb-1">음식 삭제</h2>
-                        <p className="text-sm text-muted-foreground">
-                            <span className="font-medium text-foreground">{`"${food.name}"`}</span>을(를) 삭제할까요?
+                        <h2 className="mb-1 text-xl font-bold tracking-tight">음식 삭제</h2>
+                        <p className="text-muted-foreground">
+                            <span className="font-bold text-foreground">{`"${food.name}"`}</span>을(를) 삭제할까요?
                         </p>
-                        <p className="text-xs text-muted-foreground mt-1">이 작업은 되돌릴 수 없습니다.</p>
+                        <p className="mt-0.5 text-sm text-muted-foreground">이 작업은 되돌릴 수 없습니다.</p>
                     </div>
                     <div className="flex gap-2">
                         <Button
@@ -62,7 +61,7 @@ export function DeleteConfimModal({ food, open, onClose, onConfirm, deleting }: 
                         >
                             {deleting ? (
                                 <>
-                                    <Loader2 className="w-4 h-4 animate-spin" />
+                                    <Loader2 className="size-5 animate-spin" />
                                     삭제 중...
                                 </>
                             ) : '삭제하기'}
