@@ -2,11 +2,11 @@
 
 
 import { useUserStore } from '@/store/userStore'
-import { LogOut } from 'lucide-react'
 import { useState } from 'react'
 import toast from 'react-hot-toast'
 import axios from 'axios'
 import { setLogoutInProgress } from '@/lib/auth/refresh-access-token'
+import { turnOffPush } from '@/lib/push/client'
 
 
 export default function LogoutComponent() {
@@ -18,6 +18,8 @@ export default function LogoutComponent() {
 
         if (isPending) return
         setIsPending(true)
+        // 로그아웃한 기기로는 알림을 보내지 않는다. 실패해도 로그아웃은 계속한다.
+        await turnOffPush().catch(err => console.error('알림 끄기 실패', err))
         setLogoutInProgress(true)
         try {
             await axios.post('/api/Logout', {})
@@ -36,10 +38,12 @@ export default function LogoutComponent() {
     return (
         <button
             onClick={handleLogout}
-            className="-mr-2.5 flex size-11 items-center justify-center rounded-full transition-colors hover:bg-card/25"
-            aria-label="로그아웃"
+            disabled={isPending}
+            className="group flex min-h-11 cursor-pointer items-center disabled:cursor-wait disabled:opacity-60"
         >
-            <LogOut className="size-[22px]" strokeWidth={2.1} aria-hidden="true" />
+            <span className="flex h-9 items-center rounded-full bg-header-foreground/10 px-3.5 text-sm font-semibold transition-colors group-hover:bg-header-foreground/20">
+                로그아웃
+            </span>
         </button>
     )
 }
