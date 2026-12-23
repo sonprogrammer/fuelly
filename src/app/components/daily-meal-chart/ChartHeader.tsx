@@ -1,55 +1,38 @@
 import { ChartHeaderProps } from "./types"
 
-export function ChartHeader({ metric, average, target, unit, percentage, onMetricChange }: ChartHeaderProps) {
+export function ChartHeader({ metric, summaries, onMetricChange }: ChartHeaderProps) {
     return (
-        <div className="mb-6 flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
-            <div>
-                <p className="text-xs font-medium text-muted-foreground">
-                    평균 섭취량
-                </p>
-
-                <div className="mt-1 flex items-end gap-2">
-                    <strong className="text-3xl font-bold text-foreground">
-                        {average.toLocaleString()}
-                    </strong>
-
-                    <span className="pb-1 text-sm font-medium text-muted-foreground">
-                        {unit}
-                    </span>
-                </div>
-
-                <p className="mt-1 text-xs text-muted-foreground">
-                    목표 {target.toLocaleString()}
-                    {unit} 대비{" "}
-                    <span className={percentage > 100 ? "font-semibold text-destructive" : "font-semibold text-primary-text"}>
-                        {percentage}%
-                    </span>
-                </p>
-            </div>
-
-            <div className="flex w-fit rounded-2xl bg-muted p-1">
+        <div role="group" aria-label="그래프로 볼 항목" className="mt-4 grid grid-cols-2 gap-2">
+            {summaries.map(({ key, label, average, unit, percentage, barColor }) => (
                 <button
+                    key={key}
                     type="button"
-                    onClick={() => onMetricChange("calorie")}
-                    className={`min-h-11 rounded-xl px-4 text-sm font-semibold transition-all ${metric === "calorie"
-                            ? "bg-card text-foreground"
-                            : "text-muted-foreground hover:text-foreground"
+                    aria-pressed={metric === key}
+                    onClick={() => onMetricChange(key)}
+                    style={metric === key ? { borderColor: barColor } : undefined}
+                    className={`cursor-pointer rounded-control border-[3px] px-3 py-3 text-left min-[375px]:px-3.5 transition-colors ${metric === key
+                        ? "bg-card"
+                        : "border-transparent bg-background hover:bg-muted"
                         }`}
                 >
-                    칼로리
+                    <span className="flex items-center gap-1.5 text-sm font-semibold text-muted-foreground">
+                        <i className="size-2.5 rounded-full" style={{ background: barColor }} />
+                        {label}
+                    </span>
+                    <span className="mt-0.5 flex flex-wrap items-baseline gap-x-0.5 min-[375px]:gap-x-1">
+                        <strong className="text-[22px] font-extrabold min-[375px]:text-[26px] leading-tight tracking-tight">
+                            {average.toLocaleString()}
+                        </strong>
+                        <span className="text-sm font-bold min-[375px]:text-base">{unit}</span>
+                    </span>
+                    <span className="block text-sm text-muted-foreground">
+                        목표의{" "}
+                        <span className={`font-semibold ${key === "calorie" && percentage > 100 ? "text-destructive" : "text-primary-text"}`}>
+                            {percentage}%
+                        </span>
+                    </span>
                 </button>
-
-                <button
-                    type="button"
-                    onClick={() => onMetricChange("protein")}
-                    className={`min-h-11 rounded-xl px-4 text-sm font-semibold transition-all ${metric === "protein"
-                            ? "bg-card text-foreground"
-                            : "text-muted-foreground hover:text-foreground"
-                        }`}
-                >
-                    단백질
-                </button>
-            </div>
+            ))}
         </div>
     )
 }
