@@ -4,6 +4,7 @@ import BirthDateModal from "@/app/components/home-page/birth-modal";
 import { HomeHeader } from "@/app/components/home-page/home-header";
 import { MyAiSetting } from "@/app/components/Ai-setting";
 import { HomeNutritionSummary } from "@/app/components/home-page/home-nutrition-section";
+import { HomeReminder } from "@/app/components/home-page/home-reminder";
 import { HomeTodayFoods } from "@/app/components/home-page/home-today-foods";
 import { useUserStore } from "@/store/userStore";
 
@@ -24,7 +25,10 @@ export function HomePageSection() {
                     <HomeTodayFoods />
                 </div>
 
-                <MyAiSetting />
+                <div className="grid grid-cols-1 gap-4">
+                    <MyAiSetting />
+                    <HomeReminder />
+                </div>
             </div >
             {showBirthModal && <BirthDateModal />}
         </>
