@@ -4,7 +4,7 @@ self.addEventListener('push', (event) => {
 
     event.waitUntil(self.registration.showNotification(title, {
         body,
-        icon: '/favicon_192.png',
+        icon: '/app-icon-192.png',
         tag: 'daily-reminder',
     }))
 })
