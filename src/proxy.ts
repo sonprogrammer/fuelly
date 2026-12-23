@@ -17,7 +17,8 @@ export async function proxy(req: NextRequest) {
     pathname === '/api/register' ||
     pathname === '/api/refresh' ||
     pathname === '/api/Logout' || 
-    pathname === '/api/clear-refresh'
+    pathname === '/api/clear-refresh' ||
+    pathname === '/api/cron/daily-reminder' // 자체 비밀 키(CRON_SECRET)로 확인한다
   ) {
     return NextResponse.next()
   }
