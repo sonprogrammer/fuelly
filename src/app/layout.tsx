@@ -77,7 +77,7 @@ export default function RootLayout({
           </div>
         </header>
 
-        <main className="relative isolate -mt-7 min-h-0 flex-1 overflow-hidden rounded-t-sheet bg-background">
+        <main className="relative isolate -mt-7 min-h-0 flex-1 overflow-hidden rounded-t-sheet bg-background has-data-hero:bg-header">
             <div className="h-full overflow-y-auto">
                 <QueryProviderWrapper>
                     {children}
