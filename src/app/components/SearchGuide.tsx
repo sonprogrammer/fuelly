@@ -16,7 +16,10 @@ export default function SearchGuide() {
                         <FoodImage name="치킨" />
                         <div>
                             <p className="font-bold">황금올리브치킨 <span className="text-sm font-medium text-muted-foreground">1마리</span></p>
-                            <p className="text-sm text-muted-foreground">약 1,860kcal&ensp;단백질 약 132g</p>
+                            <p className="flex flex-wrap gap-x-2.5 text-sm leading-snug text-muted-foreground">
+                                <span>약 1,860kcal</span>
+                                <span>단백질 약 132g</span>
+                            </p>
                         </div>
                     </div>
                 </div>
