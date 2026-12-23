@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     siteName: 'Fuelly',
     images: [
       {
-        url: 'https://res.cloudinary.com/dqrsksfho/image/upload/v1790594928/aavgn8uo61mu7teesndp.png',
+        url: 'https://fuelly-mauve.vercel.app/fuelly-og.jpg',
         width: 1200,
         height: 630,
         alt: 'Fuelly - AI 식단 관리 서비스 소개'
