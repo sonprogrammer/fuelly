@@ -1,6 +1,7 @@
 import { AiRecommendResultFood } from '@/types/ai'
 import AiRecommendProgressBar from './AiRecommendProgressBar'
-import { PlusCircle, BookmarkPlus } from 'lucide-react'
+import { FoodImage } from '@/app/components/FoodImage'
+import { Button } from '@/components/ui/button'
 
 interface AiRecommendMenuProps {
     data: AiRecommendResultFood
@@ -23,67 +24,62 @@ export default function AiRecommendMenu({
 }: AiRecommendMenuProps) {
 
     return (
-        <div className="flex flex-col gap-4 px-4 py-4 border-b border-border last:border-b-0 hover:bg-muted transition-colors">
-        <div className="flex items-center justify-between">
-            <div className="flex flex-col gap-1">
-                <div className="flex items-center gap-2">
-                    <h3 className="text-sm font-semibold text-foreground">{data.name}</h3>
-                    <button
-                        aria-label='즐겨찾기'
-                        onClick={() => handleSaveToggle(data)}
-                        className="p-1 rounded-md hover:bg-muted transition-colors cursor-pointer"
-                    >
-                        {icon}
-                    </button>
+        <div className="rounded-[22px] bg-background p-4">
+            <div className="flex items-center gap-3.5">
+                <FoodImage name={data.name} />
+                <div className="min-w-0 flex-1">
+                    <h3 className="font-bold">{data.name}</h3>
+                    <div className="flex flex-wrap gap-x-2.5 text-sm leading-snug text-muted-foreground">
+                        <span>{data.calorie}kcal</span>
+                        <span>단백질 {data.protein}g</span>
+                    </div>
                 </div>
-                <span className="text-xs text-muted-foreground">{data.amount} 기준</span>
+                <button
+                    aria-label='즐겨찾기'
+                    onClick={() => handleSaveToggle(data)}
+                    className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full transition-colors hover:bg-muted"
+                >
+                    {icon}
+                </button>
             </div>
-            <div className="flex items-center gap-3 text-right">
-                <div>
-                    <p className="text-xs text-muted-foreground">칼로리</p>
-                    <p className="text-sm font-semibold text-foreground">{data.calorie} kcal</p>
+
+            <p className="mt-3 text-sm text-muted-foreground">{data.amount} 기준</p>
+
+            <div className="mt-4 grid grid-cols-2 gap-4">
+                <div className="space-y-1.5">
+                    <div className="flex justify-between text-xs font-semibold text-muted-foreground">
+                        <span>남은 칼로리의</span>
+                        <span>{Math.round(caloriePercent)}%</span>
+                    </div>
+                    <AiRecommendProgressBar percent={caloriePercent} type='calorie' />
                 </div>
-                <div>
-                    <p className="text-xs text-muted-foreground">단백질</p>
-                    <p className="text-sm font-semibold text-primary-text">{data.protein}g</p>
+                <div className="space-y-1.5">
+                    <div className="flex justify-between text-xs font-semibold text-muted-foreground">
+                        <span>남은 단백질의</span>
+                        <span>{Math.round(proteinPercent)}%</span>
+                    </div>
+                    <AiRecommendProgressBar percent={proteinPercent} type='protein'/>
                 </div>
+            </div>
+
+            <div className="mt-4 grid grid-cols-2 gap-2">
+                <Button
+                    onClick={() => handleAddDaily(data)}
+                    size="sm"
+                    className="px-2"
+                >
+                    오늘 식단에 추가
+                </Button>
+                <Button
+                    onClick={() => handleAddCustom(data)}
+                    size="sm"
+                    variant="neutral"
+                    className="px-2"
+                >
+                    내 음식에 저장
+                </Button>
             </div>
         </div>
 
-        <div className="space-y-2">
-            <div className="space-y-1">
-                <div className="flex justify-between text-xs text-muted-foreground">
-                    <span>남은 칼로리 대비</span>
-                    <span>{Math.round(caloriePercent)}%</span>
-                </div>
-                <AiRecommendProgressBar percent={caloriePercent} type='calorie' />
-            </div>
-            <div className="space-y-1">
-                <div className="flex justify-between text-xs text-muted-foreground">
-                    <span>남은 단백질 대비</span>
-                    <span>{Math.round(proteinPercent)}%</span>
-                </div>
-                <AiRecommendProgressBar percent={proteinPercent} type='protein'/>
-            </div>
-        </div>
-
-        <div className="flex gap-2">
-            <button
-                onClick={() => handleAddDaily(data)}
-                className="flex-1 flex items-center justify-center gap-1.5 py-2 bg-primary text-primary-foreground text-xs font-medium rounded-lg hover:bg-primary/85 active:scale-[0.98] transition-all cursor-pointer"
-            >
-                <PlusCircle className="w-3.5 h-3.5" />
-                오늘 식단에 추가
-            </button>
-            <button
-                onClick={() => handleAddCustom(data)}
-                className="flex-1 flex items-center justify-center gap-1.5 py-2 border border-border text-muted-foreground text-xs font-medium rounded-lg hover:bg-border active:scale-[0.98] transition-all cursor-pointer"
-            >
-                <BookmarkPlus className="w-3.5 h-3.5" />
-                내 음식함에 저장
-            </button>
-        </div>
-    </div>
-  
     )
 }

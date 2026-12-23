@@ -4,13 +4,9 @@ import AddMenu from '../../components/AddMenu'
 export default function MealsPage() {
 
     return (
-        <div className='flex flex-col lg:flex-row gap-6 p-6 max-w-6xl mx-auto mb-10 sm:mb-0'>
-        <section className='lg:w-2/5'>
+        <div className='mx-auto grid max-w-[1080px] grid-cols-1 gap-4 px-5 pb-10 pt-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:items-start lg:pt-9'>
             <TodayMenuComponent />
-        </section>
-        <section className='lg:w-3/5'>
             <AddMenu />
-        </section>
-    </div>
+        </div>
     )
 }
