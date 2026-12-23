@@ -49,23 +49,23 @@ export function GoalEditModal({ onClose, recentGoal, recentHeight, recentWeight,
             transition={{ duration: 0.16 }}
             className="w-[calc(100vw-2rem)] max-w-[400px] overflow-hidden rounded-card bg-card shadow-2xl"
         >
-            <div className="flex items-center justify-between border-b border-border px-5 py-4">
+            <div className="flex items-center justify-between gap-2 px-5 pt-5">
                 <div className="flex items-center gap-2">
                     {editStep && (
                         <button
                             type="button"
                             onClick={() => setEditStep(null)}
-                            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-muted-foreground transition hover:bg-background hover:text-foreground"
+                            className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full text-muted-foreground transition hover:bg-muted hover:text-foreground"
                         >
-                            <ChevronLeft className="h-4 w-4" />
+                            <ChevronLeft className="size-6" />
                         </button>
                     )}
                     <div>
-                        <h2 className="text-base font-semibold text-foreground">
+                        <h2 className="text-xl font-bold tracking-tight">
                             {!editStep ? '내 정보 수정' : `${title} 수정`}
                         </h2>
                         {editStep === null && (
-                            <p className="mt-0.5 text-xs text-muted-foreground">
+                            <p className="text-sm text-muted-foreground">
                                 수정할 항목을 선택해주세요.
                             </p>
                         )}
@@ -75,9 +75,9 @@ export function GoalEditModal({ onClose, recentGoal, recentHeight, recentWeight,
                 <button
                     type="button"
                     onClick={onClose}
-                    className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-muted-foreground transition hover:bg-background hover:text-foreground"
+                    className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full text-muted-foreground transition hover:bg-muted hover:text-foreground"
                 >
-                    <X className="h-4 w-4" />
+                    <X className="size-6" />
                 </button>
             </div>
 
@@ -100,20 +100,20 @@ export function GoalEditModal({ onClose, recentGoal, recentHeight, recentWeight,
                                         key={item.key}
                                         type="button"
                                         onClick={() => setEditStep(item.key)}
-                                        className="flex w-full cursor-pointer items-center justify-between rounded-xl border border-border bg-background px-4 py-4 text-left transition hover:bg-background"
+                                        className="flex w-full cursor-pointer items-center justify-between rounded-[22px] bg-background p-3 pr-4 text-left transition hover:bg-muted"
                                     >
                                         <div className="flex items-center gap-3">
-                                            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-muted">
+                                            <div className="grid size-12 place-items-center rounded-2xl bg-secondary">
                                                 <Icon className="h-5 w-5 text-primary-text" />
                                             </div>
                                             <div>
-                                                <p className="text-xs text-muted-foreground">{item.label}</p>
-                                                <p className="mt-0.5 text-sm font-semibold text-foreground">
+                                                <p className="text-sm text-muted-foreground">{item.label}</p>
+                                                <p className="font-bold">
                                                     {item.value}
                                                 </p>
                                             </div>
                                         </div>
-                                        <ChevronRight className="h-4 w-4 text-muted-foreground" />
+                                        <ChevronRight className="size-5 text-muted-foreground" />
                                     </button>
                                 )
                             })}
