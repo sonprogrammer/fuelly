@@ -96,18 +96,15 @@ export default function SurveyComponent() {
 }
 
     return (
-        <section className="w-full max-w-md rounded-card bg-card p-6 sm:p-8">
-            <div className="mb-8">
-                <div className="mb-5 flex items-center justify-between">
-                    <p className="text-xs font-semibold tracking-[0.2em] text-primary-text">FUELLY</p>
-                    <span className="text-xs font-medium text-muted-foreground">{step + 1} / {TOTAL_STEP}</span>
-                </div>
-                <div className="h-1.5 overflow-hidden rounded-full bg-muted">
+        <section className="flex flex-1 flex-col px-5 pb-[max(24px,env(safe-area-inset-bottom))] pt-6 sm:flex-none sm:pt-12">
+            <div className="mb-7 flex items-center gap-3 px-1">
+                <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-muted">
                     <div className="h-full rounded-full bg-primary transition-all duration-300" style={{ width: `${progress}%` }} />
                 </div>
+                <span className="text-sm font-bold text-muted-foreground">{step + 1} / {TOTAL_STEP}</span>
             </div>
 
-            <div className="min-h-[330px]">
+            <div className="flex-1 sm:min-h-[360px]">
                 {step === 0 && (
                     <div>
                         <QuestionHeader title={`${user?.nickName || user?.name || ""}님은 어떤 목표가 있으신가요?`} description="목표에 맞춰 하루 권장 섭취량을 계산해드릴게요." />
@@ -118,6 +115,8 @@ export default function SurveyComponent() {
                                     selected={survey.goal === goal.label}
                                     title={goal.title}
                                     description={goal.description}
+                                    image={goal.image}
+                                    tileClassName={goal.tileClassName}
                                     onClick={() => setSurveyValue("goal", goal.label)}
                                 />
                             ))}
@@ -155,9 +154,9 @@ export default function SurveyComponent() {
 
                                     setSurveyValue("birthDate", formatted)
                                 }}
-                                className="w-full border-b-2 border-border bg-transparent px-3 py-4 text-center text-3xl font-bold tracking-wider text-foreground outline-none transition focus:border-primary"
+                                className="h-24 w-full rounded-card border-[3px] border-transparent bg-card px-3 text-center text-[34px] font-extrabold tracking-tight text-foreground shadow-card outline-none transition-colors placeholder:text-input focus:border-ring"
                             />
-                            <p className="mt-3 text-center text-xs text-muted-foreground">생년월일 8자리를 입력해주세요. 예: 19970126</p>
+                            <p className="mt-3 text-center text-sm text-muted-foreground">생년월일 8자리를 입력해주세요. 예: 19970126</p>
                         </div>
                     </div>
                 )}
@@ -194,6 +193,8 @@ export default function SurveyComponent() {
                                     selected={survey.activity === activity.label}
                                     title={activity.title}
                                     description={activity.description}
+                                    image={activity.image}
+                                    tileClassName={activity.tileClassName}
                                     onClick={() => setSurveyValue("activity", activity.label)}
                                 />
                             ))}
@@ -209,6 +210,7 @@ export default function SurveyComponent() {
                         onClick={handlePrev}
                         disabled={isPending}
                         variant="neutral"
+                        aria-label="이전 질문"
                         className="w-14 px-0"
                     >
                         <ArrowLeft />
