@@ -26,7 +26,7 @@ export default function HomeComponent() {
             className="cursor-pointer flex items-center gap-2 font-bold tracking-tight text-emerald-500 hover:opacity-70 transition-opacity"
 
         >
-            <Image src='/fuellyRun.png' width={40} height={40} alt='로고'/>
+            <Image src='/fuelly-logo.png' width={40} height={40} alt='로고'/>
             <h1>FUELLY</h1>
         </button>
     )
