@@ -43,7 +43,7 @@ export function AISearchSection() {
     const { mutate: saveAiFood } = usePostAiFood()
 
     // *ai 응답 요청 훅 
-    const { mutateAsync: aiSearch, data: result, isPending: isAnalyzing, } = usePostAiSearch()
+    const { mutateAsync: aiSearch, data: result, isPending: isAnalyzing, variables } = usePostAiSearch()
 
     // *ai search history
     const { data: searchHistory = [], isPending: isHistoryLoading } = useGetUserAiHistory()
@@ -56,6 +56,7 @@ export function AISearchSection() {
 
     const selectedHistory = searchHistory.find(item => item._id === selectedHistoryId)
     const displayRes = selectedHistory?.answer ?? result
+    const question = isAnalyzing ? variables?.prompt : selectedHistory?.prompt ?? variables?.prompt
 
 
 
@@ -139,21 +140,17 @@ export function AISearchSection() {
 
     return (
         <>
-            <div className=" flex justify-end">
-                <AiSearchHistoryPanel
-                    histories={searchHistory}
-                    open={historyOpen}
-                    isLoading={isHistoryLoading}
-                    isDeleting={deletingHistory}
-                    onSelect={setSelectedHistoryId}
-                    onDelete={deleteHistory}
-                    onClose={() => setHistoryOpen(false)}
-                />
-            </div>
+            <AiSearchHistoryPanel
+                histories={searchHistory}
+                open={historyOpen}
+                isLoading={isHistoryLoading}
+                isDeleting={deletingHistory}
+                onSelect={setSelectedHistoryId}
+                onDelete={deleteHistory}
+                onClose={() => setHistoryOpen(false)}
+            />
 
-            <section className='w-full md:w-[90%] flex flex-col gap-3'>
-
-
+            <section className="grid grid-cols-1 gap-2">
                 <SearchInputSection isAnalyzing={isAnalyzing} onSearch={handleSearch} />
 
                 {!isHistoryLoading && searchHistory.length > 0 && (
@@ -166,6 +163,11 @@ export function AISearchSection() {
                 )}
             </section>
 
+            {(displayRes || isAnalyzing) && question && (
+                <p className="max-w-[85%] justify-self-end break-words rounded-[22px] rounded-br-md bg-primary px-[18px] py-3 font-semibold text-primary-foreground">
+                    {question}
+                </p>
+            )}
             {!displayRes && !isAnalyzing && <SearchGuide />}
             {isAnalyzing && <SearchLoading />}
             {displayRes && !isAnalyzing && (

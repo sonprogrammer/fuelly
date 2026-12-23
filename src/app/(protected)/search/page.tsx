@@ -3,22 +3,17 @@ import { AISearchSection } from "@/app/components/search-page";
 export default function AISearchPage() {
    
     return (
-        <div className="relative min-h-full  flex flex-col items-center">
-            <div className="p-5 sm:p-6 lg:px-8 flex flex-col h-full gap-3 w-full  items-center relative z-10 mx-auto">
-                <header className="">
-                    <h1 className="text-title font-bold tracking-tight text-center">
-                        AI 식단 가이드
-                    </h1>
-                    <p className="text-center text-muted-foreground mt-2">
-                        AI가 영양 성분을 분석 및 추천을 도와드립니다.
-                    </p>
-                </header>
+        <div className="mx-auto grid max-w-[680px] grid-cols-1 gap-4 px-5 pb-10 pt-7 lg:pt-9">
+            <header className="px-1 pb-1">
+                <p className="text-sm font-semibold text-muted-foreground">
+                    AI가 영양 성분을 분석하고 메뉴를 추천해요
+                </p>
+                <h1 className="mt-1 text-title font-bold tracking-tight">
+                    뭐 먹을지<br />같이 골라볼까요?
+                </h1>
+            </header>
 
-                <AISearchSection />
-
-                
-                
-            </div>
+            <AISearchSection />
         </div>
 
     )

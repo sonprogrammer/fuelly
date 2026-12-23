@@ -31,14 +31,14 @@ export function AiSearchHistoryPanel({ histories, isLoading, isDeleting, onDelet
 
             <aside
                 aria-label="최근 AI 검색 기록"
-                className="absolute inset-y-0 right-0 flex w-full max-w-sm flex-col bg-card p-5 shadow-2xl"
+                className="absolute inset-y-0 right-0 flex w-full flex-col bg-card p-5 sm:max-w-sm sm:rounded-l-sheet"
             >
-                <div className="mb-5 flex shrink-0 items-center justify-between">
+                <div className="mb-4 flex shrink-0 items-center justify-between gap-2">
                     <div>
-                        <h2 className="text-base font-bold text-foreground">
+                        <h2 className="text-xl font-bold tracking-tight">
                             최근 AI 검색
                         </h2>
-                        <p className="mt-1 text-xs text-muted-foreground">
+                        <p className="text-sm text-muted-foreground">
                             최근 10개의 검색 기록입니다
                         </p>
                     </div>
@@ -47,9 +47,9 @@ export function AiSearchHistoryPanel({ histories, isLoading, isDeleting, onDelet
                         type="button"
                         aria-label="검색 기록 닫기"
                         onClick={onClose}
-                        className="rounded-lg p-2 text-muted-foreground hover:bg-muted"
+                        className="-mr-2 grid size-11 shrink-0 cursor-pointer place-items-center rounded-full text-muted-foreground transition hover:bg-muted hover:text-foreground"
                     >
-                        <X className="h-5 w-5" />
+                        <X className="size-6" />
                     </button>
                 </div>
 
@@ -67,7 +67,7 @@ export function AiSearchHistoryPanel({ histories, isLoading, isDeleting, onDelet
                             {histories.map(item => (
                                 <div
                                     key={item._id}
-                                    className="flex items-center gap-2 rounded-xl border border-border p-3 hover:bg-muted"
+                                    className="flex items-center gap-1 rounded-[22px] bg-background pr-2 transition-colors hover:bg-muted"
                                 >
                                     <button
                                         type="button"
@@ -75,12 +75,12 @@ export function AiSearchHistoryPanel({ histories, isLoading, isDeleting, onDelet
                                             onSelect(item._id)
                                             onClose()
                                         }}
-                                        className="min-w-0 flex-1 text-left"
+                                        className="min-h-16 min-w-0 flex-1 cursor-pointer py-3 pl-4 text-left"
                                     >
-                                        <p className="truncate text-sm font-medium text-foreground">
+                                        <p className="truncate font-semibold">
                                             {item.prompt}
                                         </p>
-                                        <p className="mt-1 text-xs text-muted-foreground">
+                                        <p className="text-sm text-muted-foreground">
                                             {new Date(item.createdAt).toLocaleString('ko-KR')}
                                         </p>
                                     </button>
@@ -90,9 +90,9 @@ export function AiSearchHistoryPanel({ histories, isLoading, isDeleting, onDelet
                                         aria-label={`${item.prompt} 기록 삭제`}
                                         disabled={isDeleting}
                                         onClick={() => onDelete(item._id)}
-                                        className="shrink-0 rounded-lg p-2 text-muted-foreground hover:bg-destructive/10 hover:text-destructive disabled:cursor-not-allowed disabled:opacity-40"
+                                        className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive disabled:cursor-not-allowed disabled:opacity-40"
                                     >
-                                        <Trash2 className="h-4 w-4" />
+                                        <Trash2 className="size-5" />
                                     </button>
                                 </div>
                             ))}
