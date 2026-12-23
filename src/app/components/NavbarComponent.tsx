@@ -63,7 +63,7 @@ export default function NavbarComponent({ position }: { position: 'top' | 'botto
     })
 
     return (
-        <nav aria-label="주 메뉴" className="relative z-10 flex flex-none rounded-t-card bg-card px-2 pb-2 pt-2.5 shadow-[0_-4px_24px_rgb(20_20_25/0.07)] min-[900px]:hidden">
+        <nav aria-label="주 메뉴" className="relative z-10 flex flex-none rounded-t-card bg-card px-2 pb-[max(8px,env(safe-area-inset-bottom))] pt-2.5 shadow-[0_-4px_24px_rgb(20_20_25/0.07)] min-[900px]:hidden">
             {tabs.slice(0, 2)}
             <div className="flex flex-1 justify-center">
                 <AddFoodSheet />
