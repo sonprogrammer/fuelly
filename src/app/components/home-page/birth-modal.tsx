@@ -84,7 +84,7 @@ export default function BirthDateModal({ onClose }: BirthDateModalProps) {
                         onChange={(e) => handleBirthDateChange(e.target.value)}
                         className="text-center font-semibold tracking-wider"
                     />
-                    <p className="mt-2 text-xs text-muted-foreground">생년월일 8자리를 입력해주세요.</p>
+                    <p className="mt-2 text-sm text-muted-foreground">생년월일 8자리를 입력해주세요.</p>
                 </div>
 
                 <Button
