@@ -1,9 +1,11 @@
 "use client";
 
+import { FoodImage } from "@/app/components/FoodImage"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
+import Image from "next/image";
 import { useState } from 'react'
 import { FoodInfo } from '@/types/food'
 import { toast } from 'react-hot-toast'
@@ -108,13 +110,10 @@ export default function AddCustomMenuModal({ open, onClose, handleSaveDaily, dai
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.95 }}
                         transition={{ duration: 0.2, ease: "easeOut" }}
-                        className="relative flex flex-col bg-card rounded-sheet p-6 shadow-2xl w-full max-w-[420px]"
+                        className="relative flex max-h-full w-full max-w-[420px] flex-col overflow-y-auto rounded-sheet bg-card p-6 shadow-2xl"
                     >
-                        <div className="flex items-center justify-between mb-6">
-                            <div>
-                                <h2 className="text-xl font-bold tracking-tight">직접 입력하기</h2>
-                                <p className="text-sm text-muted-foreground">음식 정보를 입력하세요</p>
-                            </div>
+                        <div className="mb-5 flex items-center justify-between gap-2">
+                            <h2 className="text-xl font-bold tracking-tight">어떤 음식을 드셨어요?</h2>
                             <button
                                 type="button"
                                 aria-label="닫기"
@@ -125,59 +124,76 @@ export default function AddCustomMenuModal({ open, onClose, handleSaveDaily, dai
                             </button>
                         </div>
 
-                        <div className="space-y-4">
-                            <div>
-                                <div className="text-sm font-semibold mb-1.5 flex justify-between items-center">
-                                    <span>음식 이름</span>
-                                    <Button
-                                        type="button"
-                                        onClick={handleAiAutoFill}
-                                        disabled={isFetching || foodName.length === 0}
-                                        size="sm"
-                                        variant="secondary"
-                                        className="shrink-0"
-                                    >
-                                        {isFetching ? '분석 중...' : 'AI 자동 채우기'}
-                                    </Button>
-                                </div>
-                                <Input
-                                    type="text"
-                                    placeholder="예: 닭가슴살 샐러드"
-                                    value={foodName}
-                                    onChange={(e) => setFoodName(e.target.value)}
-                                />
+                        <div className="space-y-3">
+                            <div className="flex items-end gap-3">
+                                <FoodImage name={foodName} className="w-[84px] rounded-[24px]" />
+                                <label className="min-w-0 flex-1">
+                                    <span className="mb-1.5 ml-1 block text-sm font-semibold">음식 이름</span>
+                                    <Input
+                                        type="text"
+                                        placeholder="예: 닭가슴살 샐러드"
+                                        value={foodName}
+                                        onChange={(e) => setFoodName(e.target.value)}
+                                    />
+                                </label>
                             </div>
+
+                            <Button
+                                type="button"
+                                onClick={handleAiAutoFill}
+                                disabled={isFetching || foodName.length === 0}
+                                size="sm"
+                                variant="secondary"
+                                className="w-full"
+                            >
+                                <Image src="/fuelly-doctor.webp" alt="" width={56} height={56} className="size-7 object-contain" />
+                                {isFetching ? '분석 중...' : 'AI 자동 채우기'}
+                            </Button>
 
                             <div className="grid grid-cols-2 gap-3">
-                                <div>
-                                    <label className="text-sm font-semibold mb-1.5 block">칼로리 (kcal)</label>
-                                    <Input
-                                        type="number"
-                                        placeholder="0"
-                                        value={calorie}
-                                        onChange={(e) => setCalorie(e.target.value)}
-                                    />
-                                </div>
-                                <div>
-                                    <label className="text-sm font-semibold mb-1.5 block">단백질 (g)</label>
-                                    <Input
-                                        type="number"
-                                        placeholder="0"
-                                        value={protein}
-                                        onChange={(e) => setProtein(e.target.value)}
-                                    />
-                                </div>
+                                <label className="block rounded-control border-2 border-transparent bg-background px-3 py-3 min-[375px]:px-4 transition-colors focus-within:border-ring">
+                                    <span className="flex items-center gap-1.5 text-sm font-semibold text-muted-foreground">
+                                        <i className="size-2.5 rounded-full bg-primary" />
+                                        칼로리
+                                    </span>
+                                    <span className="flex items-baseline gap-1">
+                                        <input
+                                            type="number"
+                                            placeholder="0"
+                                            value={calorie}
+                                            onChange={(e) => setCalorie(e.target.value)}
+                                            className="w-full min-w-0 bg-transparent text-[22px] font-extrabold min-[375px]:text-[28px] leading-tight tracking-tight outline-none placeholder:text-muted-foreground/50 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                                        />
+                                        <span className="shrink-0 whitespace-nowrap text-sm font-bold text-muted-foreground min-[375px]:text-base">kcal</span>
+                                    </span>
+                                </label>
+                                <label className="block rounded-control border-2 border-transparent bg-background px-3 py-3 min-[375px]:px-4 transition-colors focus-within:border-ring">
+                                    <span className="flex items-center gap-1.5 text-sm font-semibold text-muted-foreground">
+                                        <i className="size-2.5 rounded-full bg-protein" />
+                                        단백질
+                                    </span>
+                                    <span className="flex items-baseline gap-1">
+                                        <input
+                                            type="number"
+                                            placeholder="0"
+                                            value={protein}
+                                            onChange={(e) => setProtein(e.target.value)}
+                                            className="w-full min-w-0 bg-transparent text-[22px] font-extrabold min-[375px]:text-[28px] leading-tight tracking-tight outline-none placeholder:text-muted-foreground/50 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                                        />
+                                        <span className="shrink-0 whitespace-nowrap text-sm font-bold text-muted-foreground min-[375px]:text-base">g</span>
+                                    </span>
+                                </label>
                             </div>
 
-                            <div>
-                                <label className="text-sm font-semibold mb-1.5 block">제공량</label>
+                            <label className="block">
+                                <span className="mb-1.5 ml-1 block text-sm font-semibold">제공량</span>
                                 <Input
                                     type="text"
                                     placeholder="예: 100g 또는 1개"
                                     value={unit}
                                     onChange={(e) => setUnit(e.target.value)}
                                 />
-                            </div>
+                            </label>
                         </div>
 
                         {source && 
