@@ -7,6 +7,7 @@ import checkEmail from '@/lib/checkEmail'
 import { useState } from "react"
 import { CheckCircle2, XCircle, Loader2 } from 'lucide-react'
 import { toast } from 'react-hot-toast'
+import Image from 'next/image'
 import { registerForm } from '@/schemas/user/login/registerForm'
 
 const SignUpPage = () => {
@@ -48,18 +49,18 @@ const SignUpPage = () => {
     }
 
     return (
-         <div className="h-full flex flex-col justify-center items-center bg-background px-4">
-        <div className="w-full max-w-sm flex flex-col">
-
-            <div className="text-center mb-8">
-                <p className="text-xs font-medium tracking-widest text-muted-foreground uppercase mb-4">FUELLY</p>
-                <h1 className="text-2xl font-bold text-foreground mb-2">회원가입</h1>
-                <p className="text-sm text-muted-foreground">FUELLY와 함께 건강한 식단을 시작하세요</p>
-            </div>
+        <div className="mx-auto flex min-h-full w-full max-w-[440px] flex-col px-5 pb-[max(32px,env(safe-area-inset-bottom))] pt-7 sm:justify-center">
+            <header className="mb-7 flex items-end justify-between gap-3 px-1">
+                <div>
+                    <p className="text-sm font-semibold text-muted-foreground">건강한 식단, 같이 시작해요</p>
+                    <h1 className="mt-1 text-title font-bold tracking-tight">어떻게<br />불러드릴까요?</h1>
+                </div>
+                <Image src="/fuelly-logo.png" width={192} height={192} alt="" priority className="size-20 shrink-0 object-contain min-[375px]:size-24" />
+            </header>
 
             <div className="space-y-4 mb-6">
 
-                <div className="space-y-1.5">
+                <div className="space-y-2">
                     <label className="text-sm font-semibold ml-1">사용할 이름</label>
                     <div className="relative group">
                         <Input
@@ -80,18 +81,18 @@ const SignUpPage = () => {
                             variant="secondary"
                             className="absolute right-1.5 top-1/2 -translate-y-1/2"
                         >
-                            {isChecking ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : '중복 확인'}
+                            {isChecking ? <Loader2 className="size-4 animate-spin" /> : '중복 확인'}
                         </Button>
                     </div>
                     {emailValid !== null && (
-                        <div className={`flex items-center gap-1.5 ml-1 text-xs ${emailValid ? 'text-primary-text' : 'text-destructive'}`}>
-                            {emailValid ? <CheckCircle2 className="w-3.5 h-3.5" /> : <XCircle className="w-3.5 h-3.5" />}
+                        <div className={`flex items-center gap-1.5 ml-1 text-sm font-semibold ${emailValid ? 'text-primary-text' : 'text-destructive'}`}>
+                            {emailValid ? <CheckCircle2 className="size-4" /> : <XCircle className="size-4" />}
                             {emailValid ? '사용 가능한 이름입니다' : '이미 사용 중인 이름입니다'}
                         </div>
                     )}
                 </div>
 
-                <div className="space-y-1.5">
+                <div className="space-y-2">
                     <label className="text-sm font-semibold ml-1">비밀번호</label>
                     <Input
                         type="password"
@@ -103,19 +104,20 @@ const SignUpPage = () => {
                     />
                 </div>
 
-                <div className="space-y-1.5">
+                <div className="space-y-2">
                     <label className="text-sm font-semibold ml-1">비밀번호 확인</label>
                     <Input
                         type="password"
                         placeholder="비밀번호를 한 번 더 입력하세요"
                         value={checkPassword}
                         onChange={(e) => setCheckPassword(e.target.value)}
-                        className={`bg-card ${passwordMatched === false ? 'border-destructive focus:border-destructive' : ''}`}
+                        aria-invalid={passwordMatched === false}
+                        className="bg-card"
                         required
                     />
                     {passwordMatched === false && (
-                        <div className="flex items-center gap-1.5 ml-1 text-xs text-destructive">
-                            <XCircle className="w-3.5 h-3.5" />
+                        <div className="flex items-center gap-1.5 ml-1 text-sm font-semibold text-destructive">
+                            <XCircle className="size-4" />
                             비밀번호가 일치하지 않습니다
                         </div>
                     )}
@@ -129,14 +131,13 @@ const SignUpPage = () => {
                 시작하기
             </Button>
 
-            <p className="text-center text-xs text-muted-foreground mt-6">
-                이미 계정이 있으신가요?{' '}
-                <a href="/login" className="text-primary-text hover:text-primary-text transition-colors">
+            <p className="mt-4 flex items-center justify-center text-muted-foreground">
+                이미 계정이 있으신가요?
+                <a href="/login" className="flex min-h-11 items-center px-2 font-bold text-primary-text">
                     로그인
                 </a>
             </p>
         </div>
-    </div>
     )
 }
 
