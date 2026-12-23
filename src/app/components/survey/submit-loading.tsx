@@ -18,7 +18,7 @@ export function SubmitLoading() {
                     className="absolute inset-3 rounded-full bg-emerald-500/15 blur-2xl"
                 />
                 <Image
-                    src="/fuellyRun.png"
+                    src="/fuelly-logo.png"
                     alt="Fuelly 로고"
                     width={144}
                     height={144}

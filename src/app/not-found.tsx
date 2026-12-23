@@ -9,7 +9,7 @@ export default function NotFound() {
             <div className="mx-auto flex min-h-[calc(100dvh-64px)] w-full max-w-lg flex-col items-center justify-center text-center">
                 <div className="mb-6 flex h-24 w-24 items-center justify-center rounded-3xl border border-emerald-500/20 bg-emerald-500/10 shadow-lg shadow-emerald-500/10">
                     <Image
-                        src="/favicon.png"
+                        src="/fuelly-logo.png"
                         alt="Fuelly"
                         width={72}
                         height={72}

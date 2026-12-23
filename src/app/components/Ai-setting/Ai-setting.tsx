@@ -26,7 +26,7 @@ export function MyAiSetting() {
                 <div className="flex min-w-0 items-center gap-3">
                     <div className="shrink-0">
                         <Image
-                            src="/fuelly-check.png"
+                            src="/fuelly-logo.png"
                             width={40}
                             height={40}
                             alt="로고"
