@@ -47,7 +47,7 @@ export function LoginSection() {
                                 카카오로 시작하기
                             </Button>
                             <Button asChild variant="secondary" className="w-full">
-                                <a href="/login">닉네임으로 로그인</a>
+                                <a href="/login">로그인</a>
                             </Button>
                             <a
                                 href="/signup"
