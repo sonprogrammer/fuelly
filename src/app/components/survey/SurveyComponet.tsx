@@ -1,5 +1,6 @@
 'use client'
 
+import { Button } from "@/components/ui/button"
 import { NumberQuestion } from "@/app/components/survey/NumberQuestion"
 import { QuestionHeader } from "@/app/components/survey/QuestionHeader"
 import { SelectCard } from "@/app/components/survey/SelectCard"
@@ -95,14 +96,14 @@ export default function SurveyComponent() {
 }
 
     return (
-        <section className="w-full max-w-md rounded-3xl border border-gray-800 bg-gray-900 p-6 sm:p-8">
+        <section className="w-full max-w-md rounded-card bg-card p-6 sm:p-8">
             <div className="mb-8">
                 <div className="mb-5 flex items-center justify-between">
-                    <p className="text-xs font-semibold tracking-[0.2em] text-emerald-500">FUELLY</p>
-                    <span className="text-xs font-medium text-gray-500">{step + 1} / {TOTAL_STEP}</span>
+                    <p className="text-xs font-semibold tracking-[0.2em] text-primary-text">FUELLY</p>
+                    <span className="text-xs font-medium text-muted-foreground">{step + 1} / {TOTAL_STEP}</span>
                 </div>
-                <div className="h-1.5 overflow-hidden rounded-full bg-gray-800">
-                    <div className="h-full rounded-full bg-emerald-500 transition-all duration-300" style={{ width: `${progress}%` }} />
+                <div className="h-1.5 overflow-hidden rounded-full bg-muted">
+                    <div className="h-full rounded-full bg-primary transition-all duration-300" style={{ width: `${progress}%` }} />
                 </div>
             </div>
 
@@ -154,9 +155,9 @@ export default function SurveyComponent() {
 
                                     setSurveyValue("birthDate", formatted)
                                 }}
-                                className="w-full border-b-2 border-gray-700 bg-transparent px-3 py-4 text-center text-3xl font-bold tracking-wider text-white outline-none transition focus:border-emerald-500"
+                                className="w-full border-b-2 border-border bg-transparent px-3 py-4 text-center text-3xl font-bold tracking-wider text-foreground outline-none transition focus:border-primary"
                             />
-                            <p className="mt-3 text-center text-xs text-gray-500">생년월일 8자리를 입력해주세요. 예: 19970126</p>
+                            <p className="mt-3 text-center text-xs text-muted-foreground">생년월일 8자리를 입력해주세요. 예: 19970126</p>
                         </div>
                     </div>
                 )}
@@ -203,24 +204,25 @@ export default function SurveyComponent() {
 
             <div className="mt-8 flex gap-3">
                 {step > 0 && (
-                    <button
+                    <Button
                         type="button"
                         onClick={handlePrev}
                         disabled={isPending}
-                        className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-gray-700 bg-gray-800 text-gray-300 transition hover:bg-gray-700 disabled:cursor-not-allowed disabled:opacity-50"
+                        variant="neutral"
+                        className="w-14 px-0"
                     >
-                        <ArrowLeft className="h-4 w-4" />
-                    </button>
+                        <ArrowLeft />
+                    </Button>
                 )}
-                <button
+                <Button
                     type="button"
                     onClick={handleNext}
                     disabled={isPending}
-                    className="flex h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-emerald-500 text-sm font-semibold text-white transition hover:bg-emerald-400 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
+                    className="flex-1"
                 >
                     {isPending ? "저장 중..." : step === TOTAL_STEP - 1 ? "Fuelly 시작하기" : "다음"}
-                    {!isPending && (step === TOTAL_STEP - 1 ? '' : <ArrowRight className="h-4 w-4" />)}
-                </button>
+                    {!isPending && (step === TOTAL_STEP - 1 ? '' : <ArrowRight />)}
+                </Button>
             </div>
         </section>
     )

@@ -40,7 +40,10 @@ export const metadata: Metadata = {
   }
 }
 export const viewport: Viewport = {
-  themeColor: "#10b981",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#5bd693" },
+    { media: "(prefers-color-scheme: dark)", color: "#242427" },
+  ],
   width: "device-width",
   initialScale: 1,
   maximumScale: 1,
@@ -54,16 +57,27 @@ export default function RootLayout({
 }>) {
 
   return (
-    <html lang="en">
-      <body className="h-screen flex flex-col w-full bg-gray-950">
-        <header className="flex-none px-5 py-4 flex items-center justify-center bg-gray-900 border-b border-gray-800 relative">
-          <HomeComponent />
-          <div className='absolute right-5'>
-            <LogoutComponent />
+    <html lang="ko">
+      <head>
+        <link
+          rel="stylesheet"
+          href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+        />
+      </head>
+      <body className="flex h-dvh w-full flex-col">
+        <header className="flex-none bg-header pb-7 text-header-foreground">
+          <div className="mx-auto grid h-16 max-w-[1080px] grid-cols-[1fr_auto_1fr] items-center px-5">
+            <div className="justify-self-start">
+              <HomeComponent />
+            </div>
+            <NavbarComponent position="top" />
+            <div className="col-start-3 justify-self-end">
+              <LogoutComponent />
+            </div>
           </div>
         </header>
 
-        <main className="relative isolate min-h-0 flex-1 overflow-hidden">
+        <main className="relative isolate -mt-7 min-h-0 flex-1 overflow-hidden rounded-t-sheet bg-background">
             <div className="h-full overflow-y-auto">
                 <QueryProviderWrapper>
                     {children}
@@ -77,10 +91,21 @@ export default function RootLayout({
         </main>
 
 
-        <Toaster position="top-center" reverseOrder={false} />
+        <Toaster
+          position="top-center"
+          reverseOrder={false}
+          toastOptions={{
+            style: {
+              background: 'var(--foreground)',
+              color: 'var(--card)',
+              borderRadius: 18,
+              padding: '10px 16px',
+              fontWeight: 600,
+            },
+          }}
+        />
 
-
-        <NavbarComponent />
+        <NavbarComponent position="bottom" />
         <KakaoScript />
 
       </body>

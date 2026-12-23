@@ -1,5 +1,7 @@
 "use client";
 
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from 'react'
 import { FoodInfo } from '@/types/food'
@@ -98,23 +100,23 @@ export default function AddCustomMenuModal({ open, onClose, handleSaveDaily, dai
             {open && (
                 <div
                     onClick={handleOverlayClick}
-                    className="fixed inset-0 flex items-center justify-center bg-black/70 z-50 p-4"
+                    className="fixed inset-0 flex items-center justify-center bg-black/50 z-50 p-4"
                 >
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.95 }}
                         transition={{ duration: 0.2, ease: "easeOut" }}
-                        className="relative flex flex-col bg-gray-900 border border-gray-700 rounded-2xl p-6 shadow-2xl w-full max-w-[420px]"
+                        className="relative flex flex-col bg-card rounded-card p-6 shadow-2xl w-full max-w-[420px]"
                     >
                         <div className="flex items-center justify-between mb-6">
                             <div>
-                                <h2 className="text-base font-semibold text-white">직접 입력하기</h2>
-                                <p className="text-xs text-gray-600 mt-0.5">음식 정보를 입력하세요</p>
+                                <h2 className="text-xl font-bold">직접 입력하기</h2>
+                                <p className="text-xs text-muted-foreground mt-0.5">음식 정보를 입력하세요</p>
                             </div>
                             <button
                                 onClick={onClose}
-                                className="p-1.5 rounded-lg hover:bg-gray-800 transition-colors text-gray-500 hover:text-gray-300 cursor-pointer"
+                                className="flex size-11 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                             >
                                 ✕
                             </button>
@@ -122,24 +124,20 @@ export default function AddCustomMenuModal({ open, onClose, handleSaveDaily, dai
 
                         <div className="space-y-4">
                             <div>
-                                <div className="text-xs font-medium text-gray-500 mb-1.5 flex justify-between items-center">
+                                <div className="text-sm font-semibold mb-1.5 flex justify-between items-center">
                                     <span>음식 이름</span>
-                                    <button
+                                    <Button
                                         type="button"
                                         onClick={handleAiAutoFill}
                                         disabled={isFetching || foodName.length === 0}
-                                        className="text-emerald-400 hover:text-emerald-300 hover:bg-gray-400 transition-colors 
-                                        text-[10px] p-2 border rounded-2xl bg-gray-50/10 font-bold cursor-pointer
-                                        disabled:text-gray-500 disabled:bg-gray-800/30 disabled:border-gray-700
-                                        disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:text-gray-500
-                                        disabled:hover:bg-gray-800/30
-                                        "
+                                        size="sm"
+                                        variant="secondary"
+                                        className="shrink-0"
                                     >
                                         {isFetching ? '분석 중...' : 'AI 자동 채우기'}
-                                    </button>
+                                    </Button>
                                 </div>
-                                <input
-                                    className="w-full bg-gray-800 border border-gray-700 px-3 py-2.5 text-sm text-white placeholder:text-gray-600 rounded-lg focus:outline-none focus:border-emerald-500 transition-all"
+                                <Input
                                     type="text"
                                     placeholder="예: 닭가슴살 샐러드"
                                     value={foodName}
@@ -149,9 +147,8 @@ export default function AddCustomMenuModal({ open, onClose, handleSaveDaily, dai
 
                             <div className="grid grid-cols-2 gap-3">
                                 <div>
-                                    <label className="text-xs font-medium text-orange-400 mb-1.5 block">칼로리 (kcal)</label>
-                                    <input
-                                        className="w-full bg-gray-800 border border-gray-700 px-3 py-2.5 text-sm text-white placeholder:text-gray-600 rounded-lg focus:outline-none focus:border-orange-500 transition-all"
+                                    <label className="text-sm font-semibold mb-1.5 block">칼로리 (kcal)</label>
+                                    <Input
                                         type="number"
                                         placeholder="0"
                                         value={calorie}
@@ -159,9 +156,8 @@ export default function AddCustomMenuModal({ open, onClose, handleSaveDaily, dai
                                     />
                                 </div>
                                 <div>
-                                    <label className="text-xs font-medium text-emerald-400 mb-1.5 block">단백질 (g)</label>
-                                    <input
-                                        className="w-full bg-gray-800 border border-gray-700 px-3 py-2.5 text-sm text-white placeholder:text-gray-600 rounded-lg focus:outline-none focus:border-emerald-500 transition-all"
+                                    <label className="text-sm font-semibold mb-1.5 block">단백질 (g)</label>
+                                    <Input
                                         type="number"
                                         placeholder="0"
                                         value={protein}
@@ -171,9 +167,8 @@ export default function AddCustomMenuModal({ open, onClose, handleSaveDaily, dai
                             </div>
 
                             <div>
-                                <label className="text-xs font-medium text-gray-500 mb-1.5 block">제공량</label>
-                                <input
-                                    className="w-full bg-gray-800 border border-gray-700 px-3 py-2.5 text-sm text-white placeholder:text-gray-600 rounded-lg focus:outline-none focus:border-emerald-500 transition-all"
+                                <label className="text-sm font-semibold mb-1.5 block">제공량</label>
+                                <Input
                                     type="text"
                                     placeholder="예: 100g 또는 1개"
                                     value={unit}
@@ -183,26 +178,27 @@ export default function AddCustomMenuModal({ open, onClose, handleSaveDaily, dai
                         </div>
 
                         {source && 
-                            <p className="text-gray-500 mt-3 pl-2 text-sm">
+                            <p className="text-muted-foreground mt-3 pl-2 text-sm">
                                 *출처 :{source}
                             </p>
                         }
 
                         <div className="mt-6 flex flex-col gap-2">
-                            <button
+                            <Button
                                 onClick={handleDailyFoodSubmit}
                                 disabled={dailyPending}
-                                className="w-full bg-emerald-500 text-white text-sm font-medium py-2.5 rounded-lg hover:bg-emerald-400 active:scale-[0.98] transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                                className="w-full"
                             >
                                 {dailyPending ? '추가 중...' : '오늘 식단에 바로 추가'}
-                            </button>
-                            <button
+                            </Button>
+                            <Button
                                 onClick={handleNomalFoodSubmit}
                                 disabled={addNomalFoodPending}
-                                className="w-full border border-gray-700 text-gray-400 text-sm font-medium py-2.5 rounded-lg hover:bg-gray-800 active:scale-[0.98] transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                                variant="neutral"
+                                className="w-full"
                             >
                                 {addNomalFoodPending ? '저장 중...' : '자주 먹는 음식으로 저장'}
-                            </button>
+                            </Button>
                         </div>
                     </motion.div>
                 </div>

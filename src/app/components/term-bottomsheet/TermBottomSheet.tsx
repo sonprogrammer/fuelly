@@ -108,7 +108,7 @@ export function TermBottomSheet({ open }: TermBottomSheetProps) {
 
         <DrawerFooter className="border-t">
           <Button
-            className="w-full bg-emerald-500 hover:bg-emerald-700 active:scale-95"
+            className="w-full"
             disabled={!agreements.termsOfService || !agreements.privacyPolicy || isPending}
             onClick={handleAgree}
           >

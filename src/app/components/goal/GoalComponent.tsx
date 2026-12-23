@@ -16,17 +16,17 @@ export function GoalComponent({ goal, weight, activity, height }: GoalProps) {
 
     return (
         <>
-            <div className="min-w-[290px] overflow-hidden rounded-2xl border border-gray-700 bg-gray-800">
+            <div className="overflow-hidden rounded-2xl border border-border bg-muted">
                 
                 <div className="flex items-start justify-between p-5">
                     
                     <div className="flex items-center gap-3">
-                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10">
-                            <Target className="h-5 w-5 text-emerald-400" />
+                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-secondary">
+                            <Target className="h-5 w-5 text-primary-text" />
                         </div>
                         <div>
-                            <p className="text-xs font-medium text-gray-500">현재 목표</p>
-                            <p className="mt-1 text-lg font-bold text-white">{goalName}</p>
+                            <p className="text-xs font-medium text-muted-foreground">현재 목표</p>
+                            <p className="mt-1 text-lg font-bold text-foreground">{goalName}</p>
                         </div>
                     </div>
 
@@ -34,7 +34,7 @@ export function GoalComponent({ goal, weight, activity, height }: GoalProps) {
                         type="button"
                         onClick={() => setEdit('goal')}
                         aria-label="목표 수정"
-                        className="flex justify-center items-center h-8 w-8 cursor-pointer rounded-full text-gray-500 transition hover:bg-emerald-500/10 hover:text-white"
+                        className="flex justify-center items-center h-8 w-8 cursor-pointer rounded-full text-muted-foreground transition hover:bg-secondary hover:text-foreground"
                     >
                         <Pencil className="h-4 w-4" />
                     </button>
@@ -47,7 +47,7 @@ export function GoalComponent({ goal, weight, activity, height }: GoalProps) {
             {edit && (
                 <div
                     onClick={() => setEdit(null)}
-                    className="fixed inset-0 z-50 flex items-center justify-center bg-black/60"
+                    className="fixed inset-0 z-50 flex items-center justify-center bg-black/50"
                 >
                     <div onClick={(e) => e.stopPropagation()}>
                         <GoalEditModal

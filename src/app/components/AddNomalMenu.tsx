@@ -1,5 +1,7 @@
 'use client'
 
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
 import { Search, Database, Loader2, AlertCircle, RotateCcw, Plus, X } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react';
 import MenuItem from './MenuItem'
@@ -111,56 +113,58 @@ export default function AddNomalMenu() {
         <>
             <div className="flex items-start justify-between mb-4">
                 <div className="flex items-center gap-2">
-                    <div className="p-2 bg-emerald-500/10 rounded-lg">
-                        <Database className="w-4 h-4 text-emerald-400" />
+                    <div className="p-2 bg-secondary rounded-lg">
+                        <Database className="w-4 h-4 text-primary-text" />
                     </div>
                     <div>
-                        <h2 className="text-sm font-semibold text-white">음식 검색</h2>
-                        <p className="text-xs text-gray-600">자주 먹는 음식을 빠르게 추가하세요</p>
+                        <h2 className="text-sm font-semibold text-foreground">음식 검색</h2>
+                        <p className="text-xs text-muted-foreground">자주 먹는 음식을 빠르게 추가하세요</p>
                     </div>
                 </div>
-                <button
+                <Button
                     onClick={handleModalOpenClick}
-                    className="flex items-center gap-1.5 px-3 py-2 bg-gray-700 text-gray-200 text-xs font-medium rounded-lg hover:bg-gray-600 transition-colors cursor-pointer"
+                    size="sm"
+                    variant="secondary"
+                    className="shrink-0"
                 >
                     <Plus className="w-3.5 h-3.5" />
                     직접 입력
-                </button>
+                </Button>
             </div>
 
             <div className="relative mb-4">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-600" />
-                <input
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 size-5 text-muted-foreground" />
+                <Input
                     type="text"
                     placeholder="음식 이름으로 검색"
-                    className="w-full pl-9 pr-4 py-2.5 text-sm bg-gray-800 border border-gray-700 rounded-xl text-white placeholder:text-gray-600 focus:outline-none focus:border-emerald-500 transition-all"
+                    className="px-12"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                 />
                 {searchQuery.length !== 0 &&
                     <X onClick={() => setSearchQuery('')}
-                        className='text-gray-600 absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 hover:text-white cursor-pointer' />
+                        className='text-muted-foreground absolute right-4 top-1/2 -translate-y-1/2 size-5 hover:text-foreground cursor-pointer' />
                 }
             </div>
 
-            <div className="flex gap-1 mb-4 bg-gray-800 p-1 rounded-lg">
+            <div className="flex gap-1 mb-4 bg-muted p-1 rounded-2xl">
                 <button
                     onClick={() => setTab('all')}
-                    className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 text-xs font-medium rounded-md transition-all
-                    ${tab === 'all' ? 'bg-gray-700 text-white' : 'text-gray-500 hover:text-gray-400'}`}
+                    className={`flex-1 flex items-center justify-center gap-1.5 min-h-11 text-sm font-semibold rounded-xl transition-all
+                    ${tab === 'all' ? 'bg-card text-foreground' : 'text-muted-foreground hover:text-foreground'}`}
                 >
                     전체
-                    <span className={`text-[10px] px-1.5 py-0.5 rounded-full ${tab === 'all' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-gray-700 text-gray-500'}`}>
+                    <span className={`text-xs px-1.5 py-0.5 rounded-full ${tab === 'all' ? 'bg-secondary text-primary-text' : 'bg-card text-muted-foreground'}`}>
                         {allFoodsCount}
                     </span>
                 </button>
                 <button
                     onClick={() => setTab('mine')}
-                    className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 text-xs font-medium rounded-md transition-all
-                    ${tab === 'mine' ? 'bg-gray-700 text-white' : 'text-gray-500 hover:text-gray-400'}`}
+                    className={`flex-1 flex items-center justify-center gap-1.5 min-h-11 text-sm font-semibold rounded-xl transition-all
+                    ${tab === 'mine' ? 'bg-card text-foreground' : 'text-muted-foreground hover:text-foreground'}`}
                 >
                     내가 추가한 목록
-                    <span className={`text-[10px] px-1.5 py-0.5 rounded-full ${tab === 'mine' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-gray-700 text-gray-500'}`}>
+                    <span className={`text-xs px-1.5 py-0.5 rounded-full ${tab === 'mine' ? 'bg-secondary text-primary-text' : 'bg-card text-muted-foreground'}`}>
                         {myFoodsCount}
                     </span>
                 </button>
@@ -168,18 +172,18 @@ export default function AddNomalMenu() {
 
             {isPending && (
                 <div className='w-full flex justify-center py-10'>
-                    <Loader2 className="w-8 h-8 text-emerald-500 animate-spin" />
+                    <Loader2 className="w-8 h-8 text-primary-text animate-spin" />
                 </div>
             )}
 
             {isError && (
-                <div className="flex flex-col items-center justify-center py-10 px-5 text-center border border-dashed border-red-500/30 rounded-xl bg-red-500/5">
-                    <AlertCircle className="w-10 h-10 text-red-400 mb-3" />
-                    <p className="text-sm font-medium text-red-400">데이터를 불러오지 못했습니다</p>
-                    <p className="text-xs text-red-500/70 mt-1 mb-4">네트워크 상태를 확인하거나 다시 시도해주세요.</p>
+                <div className="flex flex-col items-center justify-center py-10 px-5 text-center border border-dashed border-destructive/40 rounded-xl bg-destructive/10">
+                    <AlertCircle className="w-10 h-10 text-destructive mb-3" />
+                    <p className="text-sm font-medium text-destructive">데이터를 불러오지 못했습니다</p>
+                    <p className="text-xs text-destructive mt-1 mb-4">네트워크 상태를 확인하거나 다시 시도해주세요.</p>
                     <button
                         onClick={() => refetch()}
-                        className="flex items-center gap-2 px-4 py-2 bg-red-500 text-white text-sm rounded-lg hover:bg-red-400 transition-colors"
+                        className="flex items-center gap-2 px-4 py-2 bg-destructive text-destructive-foreground text-sm rounded-lg hover:bg-destructive/85 transition-colors"
                     >
                         <RotateCcw className="w-3.5 h-3.5" />
                         다시 시도
@@ -188,12 +192,12 @@ export default function AddNomalMenu() {
             )}
 
             {!isPending && !isError && (
-                <div className="border border-gray-800 rounded-xl overflow-hidden">
-                    <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-gray-800 max-h-96 overflow-y-auto">
+                <div className="border border-border rounded-xl overflow-hidden">
+                    <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-border max-h-96 overflow-y-auto">
                         {filteredFoods?.length === 0 ? (
                             <div className="col-span-2 flex flex-col items-center justify-center py-10 text-center">
-                                <Search className="w-8 h-8 text-gray-700 mb-2" />
-                                <p className="text-sm text-gray-600">검색 결과가 없습니다</p>
+                                <Search className="w-8 h-8 text-muted-foreground mb-2" />
+                                <p className="text-sm text-muted-foreground">검색 결과가 없습니다</p>
                             </div>
                         ) : (
                             filteredFoods?.map((food: Food) => {

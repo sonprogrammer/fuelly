@@ -10,14 +10,14 @@ export default function AddMenu() {
 
     
     return (
-        <div className="rounded-2xl border border-gray-800 bg-gray-900 overflow-hidden">
-        <div className="flex border-b border-gray-800">
+        <div className="rounded-card bg-card overflow-hidden">
+        <div className="flex border-b border-border">
             <button
                 onClick={() => setChoice('manual')}
                 className={`flex-1 flex items-center justify-center gap-2 py-4 text-sm font-medium transition-colors
                     ${choice === 'manual'
-                        ? 'text-blue-400 border-b-2 border-blue-400 bg-blue-500/5'
-                        : 'text-gray-600 hover:text-gray-400'
+                        ? 'text-primary-text border-b-2 border-primary bg-secondary'
+                        : 'text-muted-foreground hover:text-muted-foreground'
                     }`}
             >
                 <ClipboardList className="w-4 h-4" />
@@ -27,8 +27,8 @@ export default function AddMenu() {
                 onClick={() => setChoice('ai')}
                 className={`flex-1 flex items-center justify-center gap-2 py-4 text-sm font-medium transition-colors
                     ${choice === 'ai'
-                        ? 'text-purple-400 border-b-2 border-purple-400 bg-purple-500/5'
-                        : 'text-gray-600 hover:text-gray-400'
+                        ? 'text-primary-text border-b-2 border-primary bg-secondary'
+                        : 'text-muted-foreground hover:text-muted-foreground'
                     }`}
             >
                 <Sparkles className="w-4 h-4" />

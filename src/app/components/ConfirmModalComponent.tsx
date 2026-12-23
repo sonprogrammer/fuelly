@@ -1,4 +1,5 @@
 
+import { Button } from "@/components/ui/button"
 import { motion } from "framer-motion";
 interface ModalProps {
     title: string,
@@ -21,34 +22,36 @@ export function ConfirmModalComponent({ title, content, onConfirm, onClose, isPe
                     ease: [0.22, 1, 0.36, 1]
                 }}
                 onClick={(e) => e.stopPropagation()}
-                className="relative w-[90%] max-w-md rounded-xl border border-gray-800 bg-gray-900 p-5 shadow-xl"
+                className="relative w-[90%] max-w-[400px] rounded-sheet bg-card p-6 shadow-2xl"
             >
-                <h1 className="text-lg font-semibold text-white">
+                <h1 className="text-xl font-bold">
                     {title}
                 </h1>
 
-                <p className="mt-2 text-sm leading-relaxed text-gray-400">
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                     {content}
                 </p>
 
-                <div className="mt-6 flex justify-end gap-2">
-                    <button
+                <div className="mt-6 flex gap-2">
+                    <Button
                         type="button"
                         onClick={onClose}
                         disabled={isPending}
-                        className="cursor-pointer rounded-lg bg-gray-800 px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 disabled:cursor-not-allowed"
+                        variant="neutral"
+                        className="flex-1"
                     >
                         취소
-                    </button>
+                    </Button>
 
-                    <button
+                    <Button
                         type="button"
                         onClick={onConfirm}
                         disabled={isPending}
-                        className="cursor-pointer rounded-lg bg-red-500 px-4 py-2 text-sm font-medium text-white hover:bg-red-600 disabled:cursor-not-allowed disabled:opacity-50"
+                        variant="destructive"
+                        className="flex-1"
                     >
                         {isPending ? '초기화 중...' : '초기화'}
-                    </button>
+                    </Button>
                 </div>
             </motion.div>
         </div>
