@@ -4,11 +4,13 @@ import { SavedTable } from "@/app/components/save-page";
 export default function FoodTable() {
     
     return (
-        <div className="p-5 max-w-5xl mx-auto">
-            <div className="flex items-center justify-between mb-5">
-                <h2 className="text-base font-semibold text-foreground">즐겨찾기한 음식</h2>
-                <p className="text-xs text-muted-foreground">달력 아이콘으로 오늘 식단에 추가</p>
-            </div>
+        <div className="mx-auto max-w-[1080px] px-5 pb-10 pt-7 lg:pt-9">
+            <header className="mb-5 px-1">
+                <p className="text-sm font-semibold text-muted-foreground">즐겨찾기한 음식</p>
+                <h1 className="mt-1 text-title font-bold tracking-tight">
+                    좋아하는 음식을<br />오늘 식단에 담아보세요
+                </h1>
+            </header>
 
             <SavedTable />
         </div>
