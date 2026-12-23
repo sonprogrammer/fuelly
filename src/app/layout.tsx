@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description: "나에게 딱 맞는 영양 목표와 식단을 추천받으세요.",
   icons: {
     icon: '/favicon.png',
-    apple: '/favicon_192.png'
+    apple: '/app-icon-180.png'
   },
   openGraph: {
     title: 'Fuelly - 스마트한 식단 관리',
