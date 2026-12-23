@@ -1,9 +1,9 @@
 import { Button } from "@/components/ui/button"
 import dbConnect from "@/lib/mongoose"
 import SharedMealModel from "@/models/sharedMealModel"
-import { Beef, Flame, Utensils } from "lucide-react"
 import Link from "next/link"
 import { notFound } from "next/navigation"
+import { FoodImage } from "@/app/components/FoodImage";
 import Image from "next/image"
 
 interface SharedMealPageProps {
@@ -25,142 +25,85 @@ export default async function SharedMealPage({ params }: SharedMealPageProps) {
     }
 
     return (
-        <main className="h-dvh overflow-hidden bg-background px-4 py-5 text-foreground sm:py-8">
-            <div className="mx-auto flex h-full w-full max-w-2xl flex-col gap-4">
-                <header className="shrink-0 text-center">
-                    <div className="flex items-center justify-center gap-2">
-                        <Image
-                            src="/fuelly-logo.png"
-                            alt="Fuelly"
-                            width={32}
-                            height={32}
-                            className="h-8 w-8"
-                            priority
-                        />
+        <main className="mx-auto grid w-full max-w-[560px] grid-cols-1 gap-4 px-5 pb-[max(40px,env(safe-area-inset-bottom))] pt-7 lg:pt-9">
+            <header className="px-1 pb-1">
+                <p className="text-sm font-semibold text-muted-foreground">
+                    Fuelly에서 기록한 하루 식단을 공유했어요
+                </p>
+                <h1 className="mt-1 text-title font-bold tracking-tight">
+                    {sharedMeal.displayName}님의<br />오늘 식단
+                </h1>
+            </header>
 
-                        <p className="text-sm font-bold tracking-[0.2em] text-primary-text">
-                            FUELLY
+            <section className="rounded-card bg-card p-5 shadow-card lg:p-6">
+                <div className="grid grid-cols-2 gap-2">
+                    <div>
+                        <p className="flex items-center gap-1.5 text-sm font-semibold text-muted-foreground">
+                            <i className="size-2.5 rounded-full bg-primary" />
+                            총 칼로리
                         </p>
-                    </div>
-
-                    <h1 className="mt-3 text-2xl font-bold sm:text-3xl">
-                        {sharedMeal.displayName}님의 오늘 식단
-                    </h1>
-
-                    <p className="mt-1 text-xs text-muted-foreground sm:text-sm">
-                        Fuelly에서 기록한 하루 식단을 공유했어요.
-                    </p>
-                </header>
-
-                <section className="grid shrink-0 grid-cols-2 gap-3">
-                    <div className="rounded-card bg-card p-4">
-                        <div className="mb-2 flex items-center gap-2">
-                            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-secondary">
-                                <Flame className="h-4 w-4 text-foreground" />
-                            </div>
-
-                            <span className="text-xs text-muted-foreground">
-                                총 칼로리
-                            </span>
-                        </div>
-
-                        <p className="text-xl font-bold text-foreground sm:text-2xl">
+                        <p className="text-[28px] font-extrabold leading-tight tracking-tight">
                             {sharedMeal.totalCalorie.toLocaleString()}
-                            <span className="ml-1 text-xs font-normal text-muted-foreground">
-                                kcal
-                            </span>
+                            <span className="ml-0.5 text-base font-bold">kcal</span>
                         </p>
                     </div>
-
-                    <div className="rounded-card bg-card p-4">
-                        <div className="mb-2 flex items-center gap-2">
-                            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-destructive/10">
-                                <Beef className="h-4 w-4 text-destructive" />
-                            </div>
-
-                            <span className="text-xs text-muted-foreground">
-                                총 단백질
-                            </span>
-                        </div>
-
-                        <p className="text-xl font-bold text-destructive sm:text-2xl">
+                    <div>
+                        <p className="flex items-center gap-1.5 text-sm font-semibold text-muted-foreground">
+                            <i className="size-2.5 rounded-full bg-protein" />
+                            총 단백질
+                        </p>
+                        <p className="text-[28px] font-extrabold leading-tight tracking-tight">
                             {sharedMeal.totalProtein.toLocaleString()}
-                            <span className="ml-1 text-xs font-normal text-muted-foreground">
-                                g
-                            </span>
+                            <span className="ml-0.5 text-base font-bold">g</span>
                         </p>
                     </div>
-                </section>
+                </div>
 
-                <section className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-card bg-card">
-                    <div className="flex shrink-0 items-center justify-between border-b border-border px-5 py-3.5">
-                        <div className="flex items-center gap-2">
-                            <Utensils className="h-4 w-4 text-primary-text" />
-
-                            <h2 className="text-sm font-semibold text-foreground">
-                                오늘 먹은 음식
-                            </h2>
-                        </div>
-
-                        <span className="text-xs text-muted-foreground">
-                            {sharedMeal.meals.length}개
-                        </span>
-                    </div>
-
-                    <div className="min-h-0 flex-1 divide-y divide-border overflow-y-auto">
-                        {sharedMeal.meals.map(food => (
-                            <div
-                                key={`${food.name}-${food.unit}`}
-                                className="flex items-center justify-between gap-4 px-5 py-4"
-                            >
-                                <div className="min-w-0">
-                                    <p className="truncate text-sm font-semibold text-foreground">
-                                        {food.name}
-                                    </p>
-
-                                    <p className="mt-1 text-xs text-muted-foreground">
+                <h2 className="mt-6 text-[17px] font-bold">오늘 먹은 음식 {sharedMeal.meals.length}개</h2>
+                <ul className="mt-1">
+                    {sharedMeal.meals.map(food => (
+                        <li
+                            key={`${food.name}-${food.unit}`}
+                            className="flex items-center gap-3.5 py-2.5"
+                        >
+                            <FoodImage name={food.name} />
+                            <div className="min-w-0 flex-1">
+                                <p className="font-bold">
+                                    {food.name}{' '}
+                                    <span className="text-sm font-medium text-muted-foreground">
                                         {food.unit}
                                         {food.quantity > 1 && ` · ${food.quantity}회`}
-                                    </p>
-                                </div>
-
-                                <div className="shrink-0 text-right">
-                                    <p className="text-sm font-semibold text-foreground">
-                                        {(food.calorie * food.quantity).toLocaleString()}
-                                        <span className="ml-0.5 text-xs font-normal text-muted-foreground">
-                                            kcal
-                                        </span>
-                                    </p>
-
-                                    <p className="mt-1 text-xs font-medium text-primary-text">
-                                        단백질 {(food.protein * food.quantity).toLocaleString()}g
-                                    </p>
-                                </div>
+                                    </span>
+                                </p>
+                                <p className="flex flex-wrap gap-x-2.5 text-sm leading-snug text-muted-foreground">
+                                    <span>{(food.calorie * food.quantity).toLocaleString()}kcal</span>
+                                    <span>단백질 {(food.protein * food.quantity).toLocaleString()}g</span>
+                                </p>
                             </div>
-                        ))}
-                    </div>
-                </section>
+                        </li>
+                    ))}
+                </ul>
+            </section>
 
-                <section className="shrink-0 rounded-2xl border border-transparent bg-secondary p-4">
-                    <div className="mb-3 text-center">
-                        <p className="text-sm font-semibold text-foreground">
+            <section className="rounded-card bg-secondary p-5 lg:p-6">
+                <div className="mb-4 flex items-center gap-3">
+                    <Image src="/fuelly-logo.png" alt="" width={128} height={128} className="size-16 shrink-0 object-contain" />
+                    <div>
+                        <p className="text-[17px] font-bold leading-snug">
                             나도 오늘 먹은 음식을 기록해볼까요?
                         </p>
-
-                        <p className="mt-1 text-xs text-muted-foreground">
-                            칼로리와 단백질을 간편하게 기록하고 관리해보세요.
+                        <p className="mt-0.5 text-sm text-muted-foreground">
+                            칼로리와 단백질을 간편하게 기록해보세요
                         </p>
                     </div>
+                </div>
 
-                    <Button asChild className="w-full">
-                        <Link
-                        href="/signup"
-                    >
+                <Button asChild className="w-full">
+                    <Link href="/signup">
                         Fuelly 시작하기
                     </Link>
-                    </Button>
-                </section>
-            </div>
+                </Button>
+            </section>
         </main>
     )
 }
