@@ -9,9 +9,10 @@ interface SelectCardProps {
     image?: string
     tileClassName?: string
     onClick: () => void
+    className?: string
 }
 
-export function SelectCard({ selected, title, description, image, tileClassName, onClick }: SelectCardProps) {
+export function SelectCard({ selected, title, description, image, tileClassName, onClick, className }: SelectCardProps) {
     return (
         <button
             type="button"
@@ -20,7 +21,8 @@ export function SelectCard({ selected, title, description, image, tileClassName,
             className={cn(
                 "flex w-full cursor-pointer items-center gap-3.5 rounded-card border-[3px] bg-card text-left shadow-card transition-colors",
                 image ? "p-3 pr-4" : "min-h-24 px-5",
-                selected ? "border-primary bg-secondary" : "border-transparent hover:bg-muted"
+                selected ? "border-primary bg-secondary" : "border-transparent hover:bg-muted",
+                className
             )}
         >
             {image && (
