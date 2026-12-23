@@ -106,7 +106,7 @@ export function TermBottomSheet({ open }: TermBottomSheetProps) {
         ))}
 
 
-        <DrawerFooter className="border-t">
+        <DrawerFooter className="border-t pb-[max(16px,env(safe-area-inset-bottom))]">
           <Button
             className="w-full"
             disabled={!agreements.termsOfService || !agreements.privacyPolicy || isPending}

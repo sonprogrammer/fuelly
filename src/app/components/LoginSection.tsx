@@ -24,7 +24,7 @@ export function LoginSection() {
             <section data-hero className="flex min-h-full flex-col bg-header min-[900px]:flex-row">
                 <LandingHero />
 
-                <div className="relative -mt-7 flex flex-col justify-center rounded-t-sheet bg-card px-6 dark:bg-background pb-6 pt-8 min-[900px]:mt-0 min-[900px]:w-[44%] min-[900px]:rounded-t-none min-[900px]:rounded-tl-[36px] min-[900px]:px-8 xl:px-12 min-[900px]:pb-20">
+                <div className="relative -mt-7 flex flex-col justify-center rounded-t-sheet bg-card px-6 dark:bg-background pb-[max(24px,env(safe-area-inset-bottom))] pt-8 min-[900px]:mt-0 min-[900px]:w-[44%] min-[900px]:rounded-t-none min-[900px]:rounded-tl-[36px] min-[900px]:px-8 xl:px-12 min-[900px]:pb-20">
                     <div className="mx-auto w-full max-w-[440px]">
                         <h1 className="text-[clamp(1.6875rem,3.4vw,2.125rem)] font-bold leading-[1.32] tracking-tight">
                             먹은 것만 알려주세요<br />
@@ -47,13 +47,13 @@ export function LoginSection() {
                                 카카오로 시작하기
                             </Button>
                             <Button asChild variant="secondary" className="w-full">
-                                <a href="/signup">닉네임으로 가입하기</a>
+                                <a href="/login">로그인</a>
                             </Button>
                             <a
-                                href="/login"
+                                href="/signup"
                                 className="flex min-h-12 items-center justify-center gap-1 font-semibold text-muted-foreground"
                             >
-                                이미 쓰고 있어요, <span className="font-bold text-primary-text">로그인</span>
+                                처음 오셨나요? <span className="font-bold text-primary-text underline underline-offset-4">회원가입</span>
                             </a>
                         </div>
                     </div>

@@ -131,21 +131,21 @@ export default function TodayMenuComponent() {
 
                     <div className="mb-5 mt-3 grid grid-cols-3 gap-2">
                         <div>
-                            <p className="text-sm font-semibold text-muted-foreground">먹은 칼로리</p>
-                            <p className="mt-0.5 text-[22px] font-extrabold leading-tight tracking-tight">
-                                {consumed.dailyCalorie.toLocaleString()}<span className="ml-0.5 text-sm font-semibold text-muted-foreground">kcal</span>
+                            <p className="whitespace-nowrap text-[13px] font-semibold text-muted-foreground min-[375px]:text-sm">먹은 칼로리</p>
+                            <p className="mt-0.5 whitespace-nowrap text-[18px] font-extrabold min-[375px]:text-[22px] leading-tight tracking-tight">
+                                {consumed.dailyCalorie.toLocaleString()}<span className="ml-0.5 text-xs font-semibold min-[375px]:text-sm text-muted-foreground">kcal</span>
                             </p>
                         </div>
                         <div>
-                            <p className="flex items-center gap-1.5 text-sm font-semibold text-muted-foreground"><i className="size-2 shrink-0 rounded-full bg-primary" />남은 칼로리</p>
-                            <p className={`mt-0.5 text-[22px] font-extrabold leading-tight tracking-tight ${remain.calorie < 0 ? 'text-destructive' : ''}`}>
-                                {remain.calorie.toLocaleString()}<span className="ml-0.5 text-sm font-semibold text-muted-foreground">kcal</span>
+                            <p className="flex items-center gap-1 whitespace-nowrap text-[13px] font-semibold min-[375px]:gap-1.5 min-[375px]:text-sm text-muted-foreground"><i className="size-2 shrink-0 rounded-full bg-primary" />남은 칼로리</p>
+                            <p className={`mt-0.5 whitespace-nowrap text-[18px] font-extrabold min-[375px]:text-[22px] leading-tight tracking-tight ${remain.calorie < 0 ? 'text-destructive' : ''}`}>
+                                {remain.calorie.toLocaleString()}<span className="ml-0.5 text-xs font-semibold min-[375px]:text-sm text-muted-foreground">kcal</span>
                             </p>
                         </div>
                         <div>
-                            <p className="flex items-center gap-1.5 text-sm font-semibold text-muted-foreground"><i className="size-2 shrink-0 rounded-full bg-protein" />남은 단백질</p>
-                            <p className={`mt-0.5 text-[22px] font-extrabold leading-tight tracking-tight ${remain.protein < 0 ? 'text-destructive' : ''}`}>
-                                {remain.protein.toLocaleString()}<span className="ml-0.5 text-sm font-semibold text-muted-foreground">g</span>
+                            <p className="flex items-center gap-1 whitespace-nowrap text-[13px] font-semibold min-[375px]:gap-1.5 min-[375px]:text-sm text-muted-foreground"><i className="size-2 shrink-0 rounded-full bg-protein" />남은 단백질</p>
+                            <p className={`mt-0.5 whitespace-nowrap text-[18px] font-extrabold min-[375px]:text-[22px] leading-tight tracking-tight ${remain.protein < 0 ? 'text-destructive' : ''}`}>
+                                {remain.protein.toLocaleString()}<span className="ml-0.5 text-xs font-semibold min-[375px]:text-sm text-muted-foreground">g</span>
                             </p>
                         </div>
                     </div>
