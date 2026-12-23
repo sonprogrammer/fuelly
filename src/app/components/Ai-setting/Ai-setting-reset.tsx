@@ -36,7 +36,7 @@ export function AiSettingResetBtn({disabled}: AiSettingResetBtnProps) {
                 type="button"
                 onClick={handleClickResetBtn}
                 disabled={isPending || disabled}
-                className="flex shrink-0 cursor-pointer items-center gap-1 rounded-lg border border-transparent bg-destructive/10 px-3 py-2 text-xs font-medium text-destructive transition hover:bg-destructive/10 disabled:cursor-not-allowed! disabled:opacity-50"
+                className="mx-auto mt-1 flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full px-4 text-sm font-semibold text-muted-foreground transition hover:text-destructive disabled:cursor-not-allowed! disabled:opacity-50 disabled:hover:text-muted-foreground"
             >
                 <RotateCcw className={`h-4 w-4 ${isPending ? 'animate-spin' : ''}`} />
                 {isPending ? '초기화 중...' : 'AI 맞춤 설정 초기화'}
