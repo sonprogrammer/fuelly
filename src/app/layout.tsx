@@ -48,6 +48,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 1,
   userScalable: false,
+  viewportFit: "cover",
 }
 
 export default function RootLayout({
@@ -64,7 +65,7 @@ export default function RootLayout({
           href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
         />
       </head>
-      <body className="flex h-dvh w-full flex-col">
+      <body className="flex h-dvh w-full flex-col pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]">
         <QueryProviderWrapper>
         <header className="flex-none bg-header pb-7 text-header-foreground">
           <div className="mx-auto grid h-16 max-w-[1080px] grid-cols-[1fr_auto_1fr] items-center px-5">
