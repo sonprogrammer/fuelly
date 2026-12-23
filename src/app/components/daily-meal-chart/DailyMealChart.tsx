@@ -69,7 +69,7 @@ export function DailyMealChart({ sortedMeals, CAL_LIMIT, PRO_LIMIT }: DailyMealC
   }
 
   return (
-    <section className="w-full rounded-2xl border border-gray-800 bg-gray-900 p-5 sm:p-6">
+    <section className="w-full rounded-card bg-card p-5 sm:p-6">
       <ChartHeader
         metric={metric}
         average={average}
@@ -90,13 +90,13 @@ export function DailyMealChart({ sortedMeals, CAL_LIMIT, PRO_LIMIT }: DailyMealC
               margin={{
                 top: 20,
                 right: 10,
-                left: -10,
+                left: 0,
                 bottom: 0,
               }}
             >
               <CartesianGrid
                 vertical={false}
-                stroke="#1f2937"
+                stroke="var(--border)"
                 strokeDasharray="4 4"
               />
 
@@ -105,8 +105,8 @@ export function DailyMealChart({ sortedMeals, CAL_LIMIT, PRO_LIMIT }: DailyMealC
                 axisLine={false}
                 tickLine={false}
                 tick={{
-                  fill: "#6b7280",
-                  fontSize: 11,
+                  fill: "var(--muted-foreground)",
+                  fontSize: 13,
                 }}
                 tickFormatter={(value) =>
                   format(parseISO(value),"M.d")
@@ -118,8 +118,8 @@ export function DailyMealChart({ sortedMeals, CAL_LIMIT, PRO_LIMIT }: DailyMealC
                 axisLine={false}
                 tickLine={false}
                 tick={{
-                  fill: "#6b7280",
-                  fontSize: 11,
+                  fill: "var(--muted-foreground)",
+                  fontSize: 13,
                 }}
                 domain={[
                   0,
@@ -131,7 +131,7 @@ export function DailyMealChart({ sortedMeals, CAL_LIMIT, PRO_LIMIT }: DailyMealC
 
               <Tooltip
                 cursor={{
-                  fill: "#1f2937",
+                  fill: "var(--border)",
                   opacity: 0.35,
                 }}
                 content={
@@ -141,14 +141,14 @@ export function DailyMealChart({ sortedMeals, CAL_LIMIT, PRO_LIMIT }: DailyMealC
 
               <ReferenceLine
                 y={current.target}
-                stroke="#6b7280"
+                stroke="var(--muted-foreground)"
                 strokeDasharray="4 4"
                 strokeWidth={1}
                 label={{
                   value: `목표 ${current.target.toLocaleString()}${current.unit}`,
                   position: "insideTopRight",
-                  fill: "#9ca3af",
-                  fontSize: 11,
+                  fill: "var(--muted-foreground)",
+                  fontSize: 13,
                 }}
               />
 
@@ -164,7 +164,7 @@ export function DailyMealChart({ sortedMeals, CAL_LIMIT, PRO_LIMIT }: DailyMealC
         </div>
       ) : (
         <div className="flex h-[280px] items-center justify-center">
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-muted-foreground">
             표시할 식단 기록이 없습니다.
           </p>
         </div>

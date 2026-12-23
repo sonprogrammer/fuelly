@@ -47,25 +47,25 @@ export function GoalEditModal({ onClose, recentGoal, recentHeight, recentWeight,
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.98 }}
             transition={{ duration: 0.16 }}
-            className="w-[calc(100vw-2rem)] max-w-[400px] overflow-hidden rounded-2xl border border-gray-800 bg-gray-950 shadow-2xl"
+            className="w-[calc(100vw-2rem)] max-w-[400px] overflow-hidden rounded-card bg-card shadow-2xl"
         >
-            <div className="flex items-center justify-between border-b border-gray-800 px-5 py-4">
+            <div className="flex items-center justify-between border-b border-border px-5 py-4">
                 <div className="flex items-center gap-2">
                     {editStep && (
                         <button
                             type="button"
                             onClick={() => setEditStep(null)}
-                            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-gray-400 transition hover:bg-gray-900 hover:text-white"
+                            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-muted-foreground transition hover:bg-background hover:text-foreground"
                         >
                             <ChevronLeft className="h-4 w-4" />
                         </button>
                     )}
                     <div>
-                        <h2 className="text-base font-semibold text-white">
+                        <h2 className="text-base font-semibold text-foreground">
                             {!editStep ? '내 정보 수정' : `${title} 수정`}
                         </h2>
                         {editStep === null && (
-                            <p className="mt-0.5 text-xs text-gray-500">
+                            <p className="mt-0.5 text-xs text-muted-foreground">
                                 수정할 항목을 선택해주세요.
                             </p>
                         )}
@@ -75,7 +75,7 @@ export function GoalEditModal({ onClose, recentGoal, recentHeight, recentWeight,
                 <button
                     type="button"
                     onClick={onClose}
-                    className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-gray-500 transition hover:bg-gray-900 hover:text-white"
+                    className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-muted-foreground transition hover:bg-background hover:text-foreground"
                 >
                     <X className="h-4 w-4" />
                 </button>
@@ -100,20 +100,20 @@ export function GoalEditModal({ onClose, recentGoal, recentHeight, recentWeight,
                                         key={item.key}
                                         type="button"
                                         onClick={() => setEditStep(item.key)}
-                                        className="flex w-full cursor-pointer items-center justify-between rounded-xl border border-gray-800 bg-gray-900/50 px-4 py-4 text-left transition hover:bg-gray-900"
+                                        className="flex w-full cursor-pointer items-center justify-between rounded-xl border border-border bg-background px-4 py-4 text-left transition hover:bg-background"
                                     >
                                         <div className="flex items-center gap-3">
-                                            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gray-800">
-                                                <Icon className="h-5 w-5 text-emerald-400" />
+                                            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-muted">
+                                                <Icon className="h-5 w-5 text-primary-text" />
                                             </div>
                                             <div>
-                                                <p className="text-xs text-gray-500">{item.label}</p>
-                                                <p className="mt-0.5 text-sm font-semibold text-white">
+                                                <p className="text-xs text-muted-foreground">{item.label}</p>
+                                                <p className="mt-0.5 text-sm font-semibold text-foreground">
                                                     {item.value}
                                                 </p>
                                             </div>
                                         </div>
-                                        <ChevronRight className="h-4 w-4 text-gray-600" />
+                                        <ChevronRight className="h-4 w-4 text-muted-foreground" />
                                     </button>
                                 )
                             })}

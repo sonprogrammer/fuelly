@@ -5,16 +5,16 @@ export function StatsMealsSection({ isPendingMeal, range, setRange, filteredData
     return (
         <>
             <section className="px-5">
-                <div className="inline-flex gap-1 rounded-2xl bg-emerald-50 p-1.5">
+                <div className="inline-flex gap-1 rounded-2xl bg-muted p-1">
                     {([7, 30] as const).map(days => (
                         <button
                             key={days}
                             type="button"
                             aria-pressed={range === days}
                             onClick={() => setRange(days)}
-                            className={`cursor-pointer rounded-xl px-5 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 ${range === days
-                                    ? "bg-emerald-500 text-white shadow-sm"
-                                    : "text-emerald-700 hover:bg-emerald-100"
+                            className={`cursor-pointer rounded-xl px-5 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${range === days
+                                    ? "bg-card text-foreground"
+                                    : "text-muted-foreground hover:text-foreground"
                                 }`}
                         >
                             최근 {days}일
@@ -25,7 +25,7 @@ export function StatsMealsSection({ isPendingMeal, range, setRange, filteredData
 
 
             {isPendingMeal ? (
-                <div className="py-12 text-center text-gray-500 animate-pulse">
+                <div className="py-12 text-center text-muted-foreground animate-pulse">
                     식단 기록 불러오는 중...
                 </div>
             ) : (
@@ -41,7 +41,7 @@ export function StatsMealsSection({ isPendingMeal, range, setRange, filteredData
                         ))
                     ) : (
                         <section className="items-center">
-                            <p className='text-gray-400 text-center p-5'>
+                            <p className='text-muted-foreground text-center p-5'>
                                 해당 날짜 기록이 없습니다.
                             </p>
                         </section>

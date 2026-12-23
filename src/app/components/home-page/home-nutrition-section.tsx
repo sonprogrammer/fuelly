@@ -19,21 +19,21 @@ export function HomeNutritionSummary() {
                 )
                     : (
                         <>
-                            <div className="bg-gray-900 rounded-2xl p-1 border border-gray-800 hover:border-gray-700 transition-colors">
+                            <div className="rounded-card bg-card p-1 shadow-card">
 
                                 <AmountComponent
                                     name='칼로리'
                                     targetGrams={recommended.calorie ?? 0}
-                                    icon={<Flame className="h-5 w-5 text-orange-500" />}
+                                    icon={<Flame className="h-5 w-5 text-primary-text" />}
                                     currentGrams={consumed.dailyCalorie}
                                     exceed={exceed.calorie}
                                 />
                             </div>
-                            <div className="bg-gray-900 rounded-2xl p-1 border border-gray-800 hover:border-gray-700 transition-colors">
+                            <div className="rounded-card bg-card p-1 shadow-card">
                                 <AmountComponent
                                     name='단백질'
                                     targetGrams={recommended.protein ?? 0}
-                                    icon={<Beef className="h-5 w-5 text-red-500" />}
+                                    icon={<Beef className="h-5 w-5 text-protein" />}
                                     currentGrams={consumed.dailyProtein}
                                     exceed={exceed.protein}
                                 />

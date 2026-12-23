@@ -123,30 +123,30 @@ export default function AiMenu() {
     return (
         <>
             <div className="flex items-center gap-2 mb-4">
-                <div className="p-2 bg-purple-500/10 rounded-lg">
-                    <Sparkles className="w-4 h-4 text-purple-400" />
+                <div className="p-2 bg-secondary rounded-lg">
+                    <Sparkles className="w-4 h-4 text-primary-text" />
                 </div>
                 <div>
-                    <h2 className="text-sm font-semibold text-white">AI 맞춤 식단 추천</h2>
-                    <p className="text-xs text-gray-600">남은 영양 목표에 맞춰 최적의 식사를 추천해드립니다</p>
+                    <h2 className="text-sm font-semibold text-foreground">AI 맞춤 식단 추천</h2>
+                    <p className="text-xs text-muted-foreground">남은 영양 목표에 맞춰 최적의 식사를 추천해드립니다</p>
                 </div>
             </div>
 
             <div className="grid grid-cols-2 gap-3 mb-4">
-                <div className="bg-blue-500/10 rounded-xl p-3 text-center">
-                    <p className="text-xs text-blue-400 mb-1">남은 칼로리</p>
-                    <p className="text-lg font-bold text-blue-400 leading-tight">{remain.calorie.toLocaleString()}</p>
-                    <p className="text-xs text-blue-500/50">kcal</p>
+                <div className="bg-secondary rounded-xl p-3 text-center">
+                    <p className="text-xs text-primary-text mb-1">남은 칼로리</p>
+                    <p className="text-lg font-bold text-primary-text leading-tight">{remain.calorie.toLocaleString()}</p>
+                    <p className="text-xs text-primary-text">kcal</p>
                 </div>
-                <div className="bg-emerald-500/10 rounded-xl p-3 text-center">
-                    <p className="text-xs text-emerald-400 mb-1">남은 단백질</p>
-                    <p className="text-lg font-bold text-emerald-400 leading-tight">{remain.protein.toLocaleString()}</p>
-                    <p className="text-xs text-emerald-500/50">g</p>
+                <div className="bg-secondary rounded-xl p-3 text-center">
+                    <p className="text-xs text-primary-text mb-1">남은 단백질</p>
+                    <p className="text-lg font-bold text-primary-text leading-tight">{remain.protein.toLocaleString()}</p>
+                    <p className="text-xs text-primary-text">g</p>
                 </div>
             </div>
 
             <div className="mb-4">
-                <p className="text-xs font-medium text-gray-400 mb-2">어디서 먹을까요?</p>
+                <p className="text-xs font-medium text-muted-foreground mb-2">어디서 먹을까요?</p>
                 <div className="flex gap-2">
                     {categories.map((item) => {
                         const selected = category === item.value
@@ -157,8 +157,8 @@ export default function AiMenu() {
                                 type="button"
                                 onClick={() => setCategory(item.value)}
                                 className={`flex-1 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer ${selected
-                                    ? 'bg-emerald-500 text-white'
-                                    : 'bg-gray-800 text-gray-400 hover:bg-gray-700 hover:text-gray-200'
+                                    ? 'bg-primary text-primary-foreground'
+                                    : 'bg-muted text-muted-foreground hover:bg-border hover:text-foreground'
                                     }`}
                             >
                                 {item.label}
@@ -178,7 +178,7 @@ export default function AiMenu() {
             />
 
             {recommendation && (
-                <div className="border border-gray-800 rounded-xl overflow-hidden my-4">
+                <div className="border border-border rounded-xl overflow-hidden my-4">
                     {recommendation.meals.map((food) => {
                         const savedFoodId = savedFoodMap.get(getRecommendFoodKey(food))
                         const isSaved = Boolean(savedFoodId)
@@ -197,7 +197,7 @@ export default function AiMenu() {
                                     <Heart
                                         className="w-4 h-4"
                                         fill={isSaved ? "#EC4899" : "none"}
-                                        color={isSaved ? "#EC4899" : "#4B5563"}
+                                        color={isSaved ? "#EC4899" : "var(--muted-foreground)"}
                                     />
                                 }
                             />
