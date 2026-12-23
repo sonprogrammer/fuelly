@@ -65,6 +65,7 @@ export default function RootLayout({
         />
       </head>
       <body className="flex h-dvh w-full flex-col">
+        <QueryProviderWrapper>
         <header className="flex-none bg-header pb-7 text-header-foreground">
           <div className="mx-auto grid h-16 max-w-[1080px] grid-cols-[1fr_auto_1fr] items-center px-5">
             <div className="justify-self-start">
@@ -77,11 +78,9 @@ export default function RootLayout({
           </div>
         </header>
 
-        <main className="relative isolate -mt-7 min-h-0 flex-1 overflow-hidden rounded-t-sheet bg-background has-data-hero:bg-header">
+        <main className="relative -mt-7 min-h-0 flex-1 overflow-hidden rounded-t-sheet bg-background has-data-hero:bg-header">
             <div className="h-full overflow-y-auto">
-                <QueryProviderWrapper>
-                    {children}
-                </QueryProviderWrapper>
+                {children}
             </div>
 
             <div
@@ -108,6 +107,7 @@ export default function RootLayout({
         <NavbarComponent position="bottom" />
         <KakaoScript />
 
+        </QueryProviderWrapper>
       </body>
     </html>
   );
