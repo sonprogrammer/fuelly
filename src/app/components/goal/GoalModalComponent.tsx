@@ -1,12 +1,14 @@
 'use client'
 
-import { Check} from "lucide-react"
+import Image from "next/image"
 import { useState } from "react"
 import { toast } from "react-hot-toast"
 import useUpdatedUserInfo from "@/hooks/useUpdateUserInfo"
 import { ActivityLevel, GoalLabel } from "@/types/goal"
 import { ACTIVITIES, GOALS } from "@/config/survey-goals"
 import { SubmitBtn } from "@/app/components/submit-button"
+import { SelectCard } from "@/app/components/survey/SelectCard"
+import { goalMap } from "@/app/components/goal/goalEditItems"
 
 interface ModalProps {
     type: 'height' | 'weight' | 'goal' | 'activity' | null
@@ -78,65 +80,62 @@ export default function GoalModalComponent({ type, onClose, recentGoal, recentWe
 
             {type === 'goal' && (
                 <section className="flex flex-col gap-2">
-                    {GOALS.map((goal) => {
-                        const selected = updatedGoal === goal.label
+                    {GOALS.map((item) => {
+                        const selected = updatedGoal === item.label
 
                         return (
-                            <button
-                                key={goal.label}
-                                type="button"
-                                onClick={() => setUpdatedGoal(goal.label)}
-                                className={`w-full cursor-pointer rounded-[22px] border-[3px] px-4 py-3 text-left transition ${selected ? 'border-primary bg-secondary' : 'border-transparent bg-background hover:bg-muted'}`}
-                            >
-                                <div className="flex items-center justify-between gap-4">
-                                    <div>
-                                        <p className={`font-bold ${selected ? 'text-primary-text' : 'text-foreground'}`}>
-                                            {goal.label === 'bulk' && '근육 증가'}
-                                            {goal.label === 'diet' && '체지방 감소'}
-                                            {goal.label === 'maintain' && '유지'}
-                                        </p>
-                                        <p className="mt-0.5 text-sm leading-snug text-muted-foreground">{goal.description}</p>
-                                    </div>
-
-                                    <div className={`grid size-6 shrink-0 place-items-center rounded-full border-2 ${selected ? 'border-primary bg-primary' : 'border-input'}`}>
-                                        {selected && <Check className="size-4 text-primary-foreground" strokeWidth={3} />}
-                                    </div>
-                                </div>
-                            </button>
+                            <SelectCard
+                                key={item.label}
+                                selected={selected}
+                                title={goalMap[item.label]}
+                                description={item.description}
+                                image={item.image}
+                                tileClassName={item.tileClassName}
+                                onClick={() => setUpdatedGoal(item.label)}
+                                className={selected ? 'shadow-none' : 'bg-background shadow-none'}
+                            />
                         )
                     })}
                 </section>
             )}
 
             {type === 'height' && (
-                <section className="py-5">
-                    <div className="flex items-end justify-center gap-2">
+                <section>
+                    <div className="mx-auto mb-4 grid size-20 place-items-center rounded-[24px] bg-food-lemon">
+                        <Image src="/food/straight_ruler.png" alt="" width={112} height={112} className="size-14" />
+                    </div>
+                    <label className="flex items-baseline justify-center gap-1.5 rounded-card border-[3px] border-transparent bg-background px-5 py-3 transition-colors focus-within:border-ring">
                         <input
                             type="number"
                             inputMode="decimal"
+                            aria-label="키"
                             value={height}
                             onChange={(e) => setHeight(e.target.value)}
-                            className="w-40 border-b-4 border-border bg-transparent pb-1 text-center text-[56px] font-extrabold leading-tight tracking-tight outline-none focus:border-primary"
+                            className="w-36 min-w-0 bg-transparent text-right text-[56px] font-extrabold leading-tight tracking-tight outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                             autoFocus
                         />
-                        <span className="mb-4 text-xl font-bold text-muted-foreground">cm</span>
-                    </div>
+                        <span className="w-20 text-2xl font-bold text-muted-foreground">cm</span>
+                    </label>
                 </section>
             )}
 
             {type === 'weight' && (
-                <section className="py-5">
-                    <div className="flex items-end justify-center gap-2">
+                <section>
+                    <div className="mx-auto mb-4 grid size-20 place-items-center rounded-[24px] bg-food-sky">
+                        <Image src="/icons/scale.svg" alt="" width={112} height={112} className="size-14" />
+                    </div>
+                    <label className="flex items-baseline justify-center gap-1.5 rounded-card border-[3px] border-transparent bg-background px-5 py-3 transition-colors focus-within:border-ring">
                         <input
                             type="number"
                             inputMode="decimal"
+                            aria-label="체중"
                             value={weight}
                             onChange={(e) => setWeight(e.target.value)}
-                            className="w-40 border-b-4 border-border bg-transparent pb-1 text-center text-[56px] font-extrabold leading-tight tracking-tight outline-none focus:border-primary"
+                            className="w-36 min-w-0 bg-transparent text-right text-[56px] font-extrabold leading-tight tracking-tight outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                             autoFocus
                         />
-                        <span className="mb-4 text-xl font-bold text-muted-foreground">kg</span>
-                    </div>
+                        <span className="w-20 text-2xl font-bold text-muted-foreground">kg</span>
+                    </label>
                 </section>
             )}
 
@@ -146,23 +145,16 @@ export default function GoalModalComponent({ type, onClose, recentGoal, recentWe
                         const selected = activity === item.label
 
                         return (
-                            <button
+                            <SelectCard
                                 key={item.label}
-                                type="button"
+                                selected={selected}
+                                title={item.title}
+                                description={item.description}
+                                image={item.image}
+                                tileClassName={item.tileClassName}
                                 onClick={() => setActivity(item.label)}
-                                className={`w-full cursor-pointer rounded-[22px] border-[3px] px-4 py-3 text-left transition ${selected ? 'border-primary bg-secondary' : 'border-transparent bg-background hover:bg-muted'}`}
-                            >
-                                <div className="flex items-center justify-between gap-4">
-                                    <div>
-                                        <p className={`font-bold ${selected ? 'text-primary-text' : 'text-foreground'}`}>{item.title}</p>
-                                        <p className="mt-0.5 text-sm leading-snug text-muted-foreground">{item.description}</p>
-                                    </div>
-
-                                    <div className={`grid size-6 shrink-0 place-items-center rounded-full border-2 ${selected ? 'border-primary bg-primary' : 'border-input'}`}>
-                                        {selected && <Check className="size-4 text-primary-foreground" strokeWidth={3} />}
-                                    </div>
-                                </div>
-                            </button>
+                                className={selected ? 'shadow-none' : 'bg-background shadow-none'}
+                            />
                         )
                     })}
                 </section>
