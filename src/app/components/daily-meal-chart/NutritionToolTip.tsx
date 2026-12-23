@@ -11,12 +11,12 @@ export function NutritionTooltip({ active, payload, label, unit }: TooltipProps)
     const formattedDate = format(parseISO(label), "yyyy년 M월 d일")
 
     return (
-        <div className="rounded-xl border border-border bg-background px-4 py-3 shadow-xl">
-            <p className="mb-1 text-xs text-muted-foreground">
+        <div className="rounded-2xl bg-foreground px-4 py-2.5 text-card">
+            <p className="text-xs opacity-80">
                 {formattedDate}
             </p>
 
-            <p className="text-sm font-bold text-foreground">
+            <p className="font-bold">
                 {value?.toLocaleString()}
                 {unit}
             </p>
