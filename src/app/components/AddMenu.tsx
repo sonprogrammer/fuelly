@@ -1,16 +1,17 @@
 'use client'
 
 import { useState } from 'react';
+import { cn } from '@/lib/utils'
 import AiMenu from './AiMenu'
 import AddNomalMenu from './AddNomalMenu'
 import { ClipboardList, Sparkles } from 'lucide-react';
 
-export default function AddMenu() {
+export default function AddMenu({ className }: { className?: string }) {
     const [choice, setChoice] = useState<'manual' | 'ai' >('manual');
 
     
     return (
-        <section className="rounded-card bg-card p-5 shadow-card lg:p-6">
+        <section className={cn("rounded-card bg-card p-5 shadow-card lg:p-6", className)}>
             <div className="mb-6 flex rounded-control bg-muted p-1">
                 <button
                     onClick={() => setChoice('manual')}
