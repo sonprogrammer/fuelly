@@ -2,37 +2,37 @@
 
 
 import { GoalComponent } from "@/app/components/goal";
+import useRemainNutrition from "@/hooks/useRemainNutrition";
 import { useUserStore } from "@/store/userStore";
 
 export function HomeHeader() {
     const user = useUserStore(state => state.user)
-    return (
-        <header className="rounded-card bg-card p-4 sm:p-6">
-      <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
-        <div className="min-w-0">
-          <p className="mb-2 text-xs font-medium tracking-widest text-primary-text uppercase">
-            FUELLY
-          </p>
-          <h1 className="text-xl font-bold leading-snug text-foreground sm:text-2xl">
-            <span className="text-primary-text">
-              {user?.nickName || user?.name}
-            </span>
-            님, 환영합니다.
-          </h1>
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            오늘도 기록을 쌓고 목표에 한 걸음 더 가까워져 보세요.
-          </p>
-        </div>
+    const { consumed, remain, exceed, isPending } = useRemainNutrition(user)
 
-        <div className="w-full md:w-auto md:min-w-[300px]">
-          <GoalComponent
-            goal={user?.goal}
-            weight={user?.weight}
-            activity={user?.activity}
-            height={user?.height}
-          />
-        </div>
-      </div>
-    </header>
+    return (
+        <header className="px-1 pb-1 lg:col-span-2">
+            <div className="flex items-center justify-between gap-3">
+                <p className="min-w-0 truncate text-sm font-semibold min-[375px]:text-base text-muted-foreground">
+                    {user?.nickName || user?.name}님, 안녕하세요
+                </p>
+                <GoalComponent
+                    goal={user?.goal}
+                    weight={user?.weight}
+                    activity={user?.activity}
+                    height={user?.height}
+                />
+            </div>
+            <h1 className="mt-2 text-title font-bold tracking-tight">
+                {isPending ? (
+                    <>오늘도 한 끼씩<br />기록해볼까요?</>
+                ) : consumed.dailyCalorie === 0 ? (
+                    <>오늘 첫 끼,<br />같이 기록해볼까요?</>
+                ) : exceed.calorie > 0 ? (
+                    <>오늘은 목표보다<br /><span className="text-destructive">{exceed.calorie.toLocaleString()}kcal</span> 더 먹었어요</>
+                ) : (
+                    <>오늘은 <span className="text-primary-text">{remain.calorie.toLocaleString()}kcal</span><br />더 먹어도 돼요</>
+                )}
+            </h1>
+        </header>
     )
 }

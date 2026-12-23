@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <radialGradient id="shell" cx=".34" cy=".2" r=".95"><stop stop-color="#ffe3b0"/><stop offset=".42" stop-color="#eeb067"/><stop offset=".8" stop-color="#cf7f3f"/><stop offset="1" stop-color="#b05a45"/></radialGradient>
+    <linearGradient id="sign" x1="47" y1="34" x2="47" y2="60" gradientUnits="userSpaceOnUse"><stop stop-color="#ffe15a"/><stop offset=".6" stop-color="#ffbe1f"/><stop offset="1" stop-color="#f58a1f"/></linearGradient>
+    <clipPath id="body"><path d="M30 3c9 0 14.5 6.5 14.5 14 0 5.5-3.5 8-3.5 11.5S46.5 34.5 46.5 43 39 58.5 30 58.5 13.5 51.5 13.5 43 19 32 19 28.5s-3.5-6-3.5-11.5C15.5 9.5 21 3 30 3Z"/></clipPath>
+  </defs>
+  <g transform="rotate(32 30 31) translate(-1 -1)">
+    <g clip-path="url(#body)">
+      <path fill="url(#shell)" d="M12 2h36v58H12z"/>
+      <g stroke="#b26a30" stroke-opacity=".5" stroke-width="2" stroke-linecap="round">
+        <path d="M23 7c-3 7-2 14 1 21-5 8-6 18-2 29M30 3v56M37 7c3 7 2 14-1 21 5 8 6 18 2 29"/>
+        <path d="M16 13c9 4 19 4 28 0M16 21c9 3 19 3 28 0M14 38c10 4 22 4 32 0M14 48c10 4 22 4 32 0"/>
+      </g>
+      <ellipse cx="22.5" cy="13" rx="4" ry="6.5" fill="#fff" fill-opacity=".5" transform="rotate(24 22.5 13)"/>
+      <ellipse cx="20.5" cy="40" rx="3.5" ry="6" fill="#fff" fill-opacity=".38" transform="rotate(14 20.5 40)"/>
+    </g>
+  </g>
+  <path d="m47 41.6 9.5 16h-19z" stroke="#8a3d12" stroke-opacity=".28" stroke-width="8" stroke-linejoin="round"/>
+  <path d="m47 40 9.5 16h-19z" fill="url(#sign)" stroke="url(#sign)" stroke-width="7.5" stroke-linejoin="round"/>
+  <path d="M47 42.5V49" stroke="#4a2a08" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="47" cy="55" r="2.3" fill="#4a2a08"/>
+</svg>

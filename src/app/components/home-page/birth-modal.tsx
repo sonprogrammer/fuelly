@@ -64,17 +64,17 @@ export default function BirthDateModal({ onClose }: BirthDateModalProps) {
                 className="w-full max-w-[400px] rounded-card bg-card p-6 shadow-2xl"
             >
                 <div className="mb-6">
-                    <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-secondary">
-                        <CalendarDays className="h-5 w-5 text-primary-text" />
+                    <div className="mb-4 grid size-12 place-items-center rounded-2xl bg-secondary">
+                        <CalendarDays className="size-6 text-primary-text" />
                     </div>
-                    <h2 className="text-lg font-bold text-foreground">생년월일을 알려주세요</h2>
+                    <h2 className="text-xl font-bold tracking-tight">생년월일을 알려주세요</h2>
                     <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                         나이에 따라 하루 권장 칼로리가 달라져요. 생년월일을 기준으로 나이를 자동 계산할게요.
                     </p>
                 </div>
 
                 <div>
-                    <label htmlFor="birthDate" className="mb-2 block text-xs font-medium text-muted-foreground">생년월일</label>
+                    <label htmlFor="birthDate" className="mb-2 block text-sm font-semibold">생년월일</label>
                     <Input
                         type="text"
                         inputMode="numeric"

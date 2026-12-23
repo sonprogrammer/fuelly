@@ -2,7 +2,8 @@
 
 import { SettingContent } from '@/app/components/Ai-setting/setting-content'
 import { AiPreference } from '@/types/ai'
-import { AlertTriangle, ChevronLeft, ChevronRight, Heart, MessageSquareText, UtensilsCrossed, X } from 'lucide-react'
+import { ChevronLeft, ChevronRight, X } from 'lucide-react'
+import Image from 'next/image'
 import { useState } from 'react'
 
 type SettingStep =
@@ -22,29 +23,29 @@ const settingItems = [
     key: 'allergies',
     label: '알레르기',
     description: '피해야 하는 음식이나 재료를 등록해요.',
-    icon: AlertTriangle,
-    iconClassName: 'text-protein'
+    image: '/icons/allergy.svg',
+    tileClassName: 'bg-food-peach'
   },
   {
     key: 'dislikedFoods',
     label: '먹지 않는 음식',
     description: '선호하지 않거나 피하고 싶은 음식을 등록해요.',
-    icon: UtensilsCrossed,
-    iconClassName: 'text-destructive'
+    image: '/icons/not-eat.svg',
+    tileClassName: 'bg-food-pink'
   },
   {
     key: 'preferredFoods',
     label: '선호 음식',
     description: 'AI가 추천할 때 우선 참고할 취향이에요.',
-    icon: Heart,
-    iconClassName: 'text-pink-400'
+    image: '/food/face_savoring_food.png',
+    tileClassName: 'bg-food-lemon'
   },
   {
     key: 'customRequest',
     label: '추가 요청사항',
     description: 'AI에게 따로 알려주고 싶은 내용을 작성해요.',
-    icon: MessageSquareText,
-    iconClassName: 'text-primary-text'
+    image: '/food/memo.png',
+    tileClassName: 'bg-food-sky'
   }
 ] as const
 
@@ -60,23 +61,23 @@ export function MyAiSettingModal({ onClose, initialPreference }: MyAiSettingModa
         onClick={(e) => e.stopPropagation()}
         className="w-full max-w-[420px] overflow-hidden rounded-card bg-card shadow-2xl"
       >
-        <div className="flex items-center justify-between border-b border-border px-5 py-4">
+        <div className="flex items-center justify-between gap-2 px-5 pt-5">
           <div className="flex items-center gap-2">
             {step !== 'menu' && (
               <button
                 type="button"
                 onClick={() => setStep('menu')}
-                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-muted-foreground transition hover:bg-background hover:text-foreground"
+                className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full text-muted-foreground transition hover:bg-muted hover:text-foreground"
               >
-                <ChevronLeft className="h-4 w-4" />
+                <ChevronLeft className="size-6" />
               </button>
             )}
             <div>
-              <h2 className="text-base font-semibold text-foreground">
+              <h2 className="text-xl font-bold tracking-tight">
                 {step === 'menu' ? 'AI 맞춤 설정' : getStepTitle(step)}
               </h2>
               {step === 'menu' && (
-                <p className="mt-1 text-xs text-muted-foreground">
+                <p className="text-sm text-muted-foreground">
                   AI가 음식 추천 시 참고할 정보를 관리해요.
                 </p>
               )}
@@ -86,9 +87,9 @@ export function MyAiSettingModal({ onClose, initialPreference }: MyAiSettingModa
           <button
             type="button"
             onClick={onClose}
-            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-muted-foreground transition hover:bg-background hover:text-foreground"
+            className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full text-muted-foreground transition hover:bg-muted hover:text-foreground"
           >
-            <X className="h-4 w-4" />
+            <X className="size-6" />
           </button>
         </div>
 
@@ -96,31 +97,29 @@ export function MyAiSettingModal({ onClose, initialPreference }: MyAiSettingModa
           {step === 'menu' && (
             <div className="space-y-2">
               {settingItems.map((item) => {
-                const Icon = item.icon
-
                 return (
                   <button
                     key={item.key}
                     type="button"
                     onClick={() => setStep(item.key)}
-                    className="flex w-full cursor-pointer items-center justify-between rounded-xl border border-border bg-background px-4 py-4 text-left transition hover:border-border hover:bg-background"
+                    className="flex w-full cursor-pointer items-center justify-between gap-2 rounded-[22px] bg-background p-3 pr-4 text-left transition hover:bg-muted"
                   >
                     <div className="flex items-center gap-3">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-muted">
-                        <Icon className={`h-5 w-5 ${item.iconClassName}`} />
+                      <div className={`grid size-12 shrink-0 place-items-center rounded-2xl ${item.tileClassName}`}>
+                        <Image src={item.image} alt="" width={72} height={72} className="size-8" />
                       </div>
 
                       <div>
-                        <p className="text-sm font-semibold text-foreground">
+                        <p className="font-bold">
                           {item.label}
                         </p>
-                        <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                        <p className="text-sm leading-snug text-muted-foreground">
                           {item.description}
                         </p>
                       </div>
                     </div>
 
-                    <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
+                    <ChevronRight className="size-5 shrink-0 text-muted-foreground" />
                   </button>
                 )
               })}

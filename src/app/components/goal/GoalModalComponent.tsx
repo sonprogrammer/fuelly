@@ -86,20 +86,20 @@ export default function GoalModalComponent({ type, onClose, recentGoal, recentWe
                                 key={goal.label}
                                 type="button"
                                 onClick={() => setUpdatedGoal(goal.label)}
-                                className={`w-full cursor-pointer rounded-xl border px-4 py-3 text-left transition ${selected ? 'border-primary bg-secondary' : 'border-border bg-background hover:border-border hover:bg-muted'}`}
+                                className={`w-full cursor-pointer rounded-[22px] border-[3px] px-4 py-3 text-left transition ${selected ? 'border-primary bg-secondary' : 'border-transparent bg-background hover:bg-muted'}`}
                             >
                                 <div className="flex items-center justify-between gap-4">
                                     <div>
-                                        <p className={`text-sm font-semibold ${selected ? 'text-primary-text' : 'text-foreground'}`}>
+                                        <p className={`font-bold ${selected ? 'text-primary-text' : 'text-foreground'}`}>
                                             {goal.label === 'bulk' && '근육 증가'}
                                             {goal.label === 'diet' && '체지방 감소'}
                                             {goal.label === 'maintain' && '유지'}
                                         </p>
-                                        <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{goal.description}</p>
+                                        <p className="mt-0.5 text-sm leading-snug text-muted-foreground">{goal.description}</p>
                                     </div>
 
-                                    <div className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${selected ? 'border-primary bg-primary' : 'border-input'}`}>
-                                        {selected && <Check className="h-3 w-3 text-primary-foreground" />}
+                                    <div className={`grid size-6 shrink-0 place-items-center rounded-full border-2 ${selected ? 'border-primary bg-primary' : 'border-input'}`}>
+                                        {selected && <Check className="size-4 text-primary-foreground" strokeWidth={3} />}
                                     </div>
                                 </div>
                             </button>
@@ -116,10 +116,10 @@ export default function GoalModalComponent({ type, onClose, recentGoal, recentWe
                             inputMode="decimal"
                             value={height}
                             onChange={(e) => setHeight(e.target.value)}
-                            className="w-36 border-b border-border bg-transparent pb-2 text-center text-5xl font-bold text-foreground outline-none focus:border-primary"
+                            className="w-40 border-b-4 border-border bg-transparent pb-1 text-center text-[56px] font-extrabold leading-tight tracking-tight outline-none focus:border-primary"
                             autoFocus
                         />
-                        <span className="mb-2 text-sm text-muted-foreground">cm</span>
+                        <span className="mb-4 text-xl font-bold text-muted-foreground">cm</span>
                     </div>
                 </section>
             )}
@@ -132,10 +132,10 @@ export default function GoalModalComponent({ type, onClose, recentGoal, recentWe
                             inputMode="decimal"
                             value={weight}
                             onChange={(e) => setWeight(e.target.value)}
-                            className="w-36 border-b border-border bg-transparent pb-2 text-center text-5xl font-bold text-foreground outline-none focus:border-primary"
+                            className="w-40 border-b-4 border-border bg-transparent pb-1 text-center text-[56px] font-extrabold leading-tight tracking-tight outline-none focus:border-primary"
                             autoFocus
                         />
-                        <span className="mb-2 text-sm text-muted-foreground">kg</span>
+                        <span className="mb-4 text-xl font-bold text-muted-foreground">kg</span>
                     </div>
                 </section>
             )}
@@ -150,16 +150,16 @@ export default function GoalModalComponent({ type, onClose, recentGoal, recentWe
                                 key={item.label}
                                 type="button"
                                 onClick={() => setActivity(item.label)}
-                                className={`w-full cursor-pointer rounded-xl border px-4 py-3 text-left transition ${selected ? 'border-primary bg-secondary' : 'border-border bg-background hover:border-border hover:bg-muted'}`}
+                                className={`w-full cursor-pointer rounded-[22px] border-[3px] px-4 py-3 text-left transition ${selected ? 'border-primary bg-secondary' : 'border-transparent bg-background hover:bg-muted'}`}
                             >
                                 <div className="flex items-center justify-between gap-4">
                                     <div>
-                                        <p className={`text-sm font-semibold ${selected ? 'text-primary-text' : 'text-foreground'}`}>{item.title}</p>
-                                        <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{item.description}</p>
+                                        <p className={`font-bold ${selected ? 'text-primary-text' : 'text-foreground'}`}>{item.title}</p>
+                                        <p className="mt-0.5 text-sm leading-snug text-muted-foreground">{item.description}</p>
                                     </div>
 
-                                    <div className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${selected ? 'border-primary bg-primary' : 'border-input'}`}>
-                                        {selected && <Check className="h-3 w-3 text-primary-foreground" />}
+                                    <div className={`grid size-6 shrink-0 place-items-center rounded-full border-2 ${selected ? 'border-primary bg-primary' : 'border-input'}`}>
+                                        {selected && <Check className="size-4 text-primary-foreground" strokeWidth={3} />}
                                     </div>
                                 </div>
                             </button>

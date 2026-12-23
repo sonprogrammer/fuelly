@@ -45,7 +45,7 @@ export function PreferenceChipEditor({ description, suggestions, values, onChang
             </p>
 
             <div className="mt-5">
-                <p className="mb-2 text-xs font-medium text-muted-foreground">
+                <p className="mb-2 text-sm font-semibold">
                     자주 선택하는 항목
                 </p>
 
@@ -58,9 +58,9 @@ export function PreferenceChipEditor({ description, suggestions, values, onChang
                                 key={item}
                                 type="button"
                                 onClick={() => handleToggleSuggestion(item)}
-                                className={`cursor-pointer rounded-full border px-3 py-2 text-xs font-medium transition ${selected
-                                        ? 'border-primary bg-secondary text-primary-text'
-                                        : 'border-border bg-background text-muted-foreground hover:border-border hover:text-foreground'
+                                className={`min-h-11 cursor-pointer rounded-full px-4 text-sm font-semibold transition ${selected
+                                        ? 'bg-foreground text-card'
+                                        : 'bg-background text-muted-foreground hover:text-foreground'
                                     }`}
                             >
                                 {item}
@@ -71,7 +71,7 @@ export function PreferenceChipEditor({ description, suggestions, values, onChang
             </div>
 
             <div className="mt-5">
-                <p className="mb-2 text-xs font-medium text-muted-foreground">
+                <p className="mb-2 text-sm font-semibold">
                     직접 입력
                 </p>
 
@@ -103,7 +103,7 @@ export function PreferenceChipEditor({ description, suggestions, values, onChang
 
             {values.length > 0 && (
                 <div className="mt-5">
-                    <p className="mb-2 text-xs font-medium text-muted-foreground">
+                    <p className="mb-2 text-sm font-semibold">
                         선택한 항목
                     </p>
 
@@ -111,15 +111,15 @@ export function PreferenceChipEditor({ description, suggestions, values, onChang
                         {values.map(item => (
                             <div
                                 key={item}
-                                className="flex items-center gap-1.5 rounded-full bg-muted px-3 py-2 text-xs font-medium text-foreground"
+                                className="flex min-h-11 items-center rounded-full bg-secondary pl-4 text-sm font-semibold text-secondary-foreground"
                             >
                                 <span>{item}</span>
                                 <button
                                     type="button"
                                     onClick={() => handleRemove(item)}
-                                    className="cursor-pointer text-muted-foreground transition hover:text-foreground"
+                                    className="grid size-11 cursor-pointer place-items-center transition hover:text-foreground"
                                 >
-                                    <X className="h-3.5 w-3.5" />
+                                    <X className="size-4" />
                                 </button>
                             </div>
                         ))}
