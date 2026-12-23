@@ -3,6 +3,7 @@
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { motion, AnimatePresence } from "framer-motion";
+import { X } from "lucide-react";
 import { useState } from 'react'
 import { FoodInfo } from '@/types/food'
 import { toast } from 'react-hot-toast'
@@ -107,18 +108,20 @@ export default function AddCustomMenuModal({ open, onClose, handleSaveDaily, dai
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.95 }}
                         transition={{ duration: 0.2, ease: "easeOut" }}
-                        className="relative flex flex-col bg-card rounded-card p-6 shadow-2xl w-full max-w-[420px]"
+                        className="relative flex flex-col bg-card rounded-sheet p-6 shadow-2xl w-full max-w-[420px]"
                     >
                         <div className="flex items-center justify-between mb-6">
                             <div>
-                                <h2 className="text-xl font-bold">직접 입력하기</h2>
-                                <p className="text-xs text-muted-foreground mt-0.5">음식 정보를 입력하세요</p>
+                                <h2 className="text-xl font-bold tracking-tight">직접 입력하기</h2>
+                                <p className="text-sm text-muted-foreground">음식 정보를 입력하세요</p>
                             </div>
                             <button
+                                type="button"
+                                aria-label="닫기"
                                 onClick={onClose}
-                                className="flex size-11 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                                className="-mr-2 flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                             >
-                                ✕
+                                <X aria-hidden="true" className="size-6" />
                             </button>
                         </div>
 
