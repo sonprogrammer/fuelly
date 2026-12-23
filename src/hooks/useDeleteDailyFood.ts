@@ -16,6 +16,8 @@ const useDeleteDailyFood = () => {
         mutationFn: deleteDailyFood,
         onSuccess: () => {
             queryClient.invalidateQueries({queryKey: ['todayMeal', user?._id]})
+            // 통계는 7일, 30일을 모두 새로 불러온다
+            queryClient.invalidateQueries({queryKey: ['allMeals']})
         }
     })
 }
