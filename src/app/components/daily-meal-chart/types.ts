@@ -20,10 +20,14 @@ export type Metric = "calorie" | "protein"
 
 export interface ChartHeaderProps {
   metric: Metric
-  average: number
-  target: number
-  unit: string
-  percentage: number
+  summaries: {
+    key: Metric
+    label: string
+    average: number
+    unit: string
+    percentage: number
+    barColor: string
+  }[]
   onMetricChange: (metric: Metric) => void
 }
 

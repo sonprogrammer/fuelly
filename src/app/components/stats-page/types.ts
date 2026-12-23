@@ -18,15 +18,12 @@ export interface GroupedMealData extends Omit<MealData, 'meals'> {
 
 export interface StatsChartSectionProps{
     isPendingMeal: boolean;
-    range: 7 | 30
     allMeal: DailyMealRes[] | undefined
     PRO_LIMIT: number;
     CAL_LIMIT: number
 }
 
 export interface StatsMealsSectionProps{
-    range: 7 | 30
-    setRange: (range: 7 | 30) => void
     filteredData:GroupDailyMeal[]
     PRO_LIMIT: number;
     CAL_LIMIT: number

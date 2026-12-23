@@ -3,32 +3,10 @@
 import AmountComponent from "@/app/components/AmountComponent"
 import { FoodImage } from "@/app/components/FoodImage"
 import { ProgressBarSkeleton } from "@/app/components/ProgressBarSkeleton"
+import { Ring } from "@/app/components/Ring"
 import useGetDailyMeal from "@/hooks/useGetDailyMeal"
 import useRemainNutrition from "@/hooks/useRemainNutrition"
 import { useUserStore } from "@/store/userStore"
-
-interface RingProps {
-    radius: number
-    percent: number
-    className: string
-}
-
-function Ring({ radius, percent, className }: RingProps) {
-    return (
-        <g className={className} fill="none" stroke="currentColor" strokeWidth={17} strokeLinecap="round">
-            <circle cx={80} cy={80} r={radius} opacity={0.16} />
-            <circle
-                cx={80}
-                cy={80}
-                r={radius}
-                pathLength={100}
-                strokeDasharray={`${Math.min(100, percent)} 200`}
-                opacity={percent > 0 ? 1 : 0}
-                className="transition-[stroke-dasharray] duration-700 motion-reduce:transition-none"
-            />
-        </g>
-    )
-}
 
 export function HomeNutritionSummary() {
     const user = useUserStore(state => state.user)
