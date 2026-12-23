@@ -2,7 +2,8 @@
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Search, Database, Loader2, AlertCircle, RotateCcw, Plus, X } from 'lucide-react'
+import { Search, Loader2, AlertCircle, RotateCcw, Plus, X } from 'lucide-react'
+import Image from 'next/image'
 import { useEffect, useMemo, useState } from 'react';
 import MenuItem from './MenuItem'
 import AddCustomMenuModal from './AddCustomMenuModal'
@@ -111,15 +112,10 @@ export default function AddNomalMenu() {
 
     return (
         <>
-            <div className="flex items-start justify-between mb-4">
-                <div className="flex items-center gap-2">
-                    <div className="p-2 bg-secondary rounded-lg">
-                        <Database className="w-4 h-4 text-primary-text" />
-                    </div>
-                    <div>
-                        <h2 className="text-sm font-semibold text-foreground">음식 검색</h2>
-                        <p className="text-xs text-muted-foreground">자주 먹는 음식을 빠르게 추가하세요</p>
-                    </div>
+            <div className="mb-4 flex items-center justify-between gap-3">
+                <div>
+                    <h2 className="text-xl font-bold tracking-tight">뭐 드셨어요?</h2>
+                    <p className="text-sm text-muted-foreground">먹은 음식을 찾아서 추가하세요</p>
                 </div>
                 <Button
                     onClick={handleModalOpenClick}
@@ -127,12 +123,12 @@ export default function AddNomalMenu() {
                     variant="secondary"
                     className="shrink-0"
                 >
-                    <Plus className="w-3.5 h-3.5" />
+                    <Plus />
                     직접 입력
                 </Button>
             </div>
 
-            <div className="relative mb-4">
+            <div className="relative mb-3">
                 <Search className="absolute left-4 top-1/2 -translate-y-1/2 size-5 text-muted-foreground" />
                 <Input
                     type="text"
@@ -147,24 +143,26 @@ export default function AddNomalMenu() {
                 }
             </div>
 
-            <div className="flex gap-1 mb-4 bg-muted p-1 rounded-2xl">
+            <div className="mb-3 flex gap-2">
                 <button
                     onClick={() => setTab('all')}
-                    className={`flex-1 flex items-center justify-center gap-1.5 min-h-11 text-sm font-semibold rounded-xl transition-all
-                    ${tab === 'all' ? 'bg-card text-foreground' : 'text-muted-foreground hover:text-foreground'}`}
+                    aria-pressed={tab === 'all'}
+                    className={`min-h-11 rounded-full px-4 text-sm font-semibold transition-colors
+                    ${tab === 'all' ? 'bg-foreground text-card' : 'bg-background text-muted-foreground hover:text-foreground'}`}
                 >
                     전체
-                    <span className={`text-xs px-1.5 py-0.5 rounded-full ${tab === 'all' ? 'bg-secondary text-primary-text' : 'bg-card text-muted-foreground'}`}>
+                    <span className="ml-1.5">
                         {allFoodsCount}
                     </span>
                 </button>
                 <button
                     onClick={() => setTab('mine')}
-                    className={`flex-1 flex items-center justify-center gap-1.5 min-h-11 text-sm font-semibold rounded-xl transition-all
-                    ${tab === 'mine' ? 'bg-card text-foreground' : 'text-muted-foreground hover:text-foreground'}`}
+                    aria-pressed={tab === 'mine'}
+                    className={`min-h-11 rounded-full px-4 text-sm font-semibold transition-colors
+                    ${tab === 'mine' ? 'bg-foreground text-card' : 'bg-background text-muted-foreground hover:text-foreground'}`}
                 >
                     내가 추가한 목록
-                    <span className={`text-xs px-1.5 py-0.5 rounded-full ${tab === 'mine' ? 'bg-secondary text-primary-text' : 'bg-card text-muted-foreground'}`}>
+                    <span className="ml-1.5">
                         {myFoodsCount}
                     </span>
                 </button>
@@ -177,27 +175,29 @@ export default function AddNomalMenu() {
             )}
 
             {isError && (
-                <div className="flex flex-col items-center justify-center py-10 px-5 text-center border border-dashed border-destructive/40 rounded-xl bg-destructive/10">
-                    <AlertCircle className="w-10 h-10 text-destructive mb-3" />
-                    <p className="text-sm font-medium text-destructive">데이터를 불러오지 못했습니다</p>
-                    <p className="text-xs text-destructive mt-1 mb-4">네트워크 상태를 확인하거나 다시 시도해주세요.</p>
-                    <button
+                <div className="flex flex-col items-center rounded-control bg-destructive/10 px-5 py-10 text-center text-destructive">
+                    <AlertCircle className="mb-3 size-10" />
+                    <p className="font-bold">데이터를 불러오지 못했습니다</p>
+                    <p className="mb-4 mt-1 text-sm">네트워크 상태를 확인하거나 다시 시도해주세요.</p>
+                    <Button
                         onClick={() => refetch()}
-                        className="flex items-center gap-2 px-4 py-2 bg-destructive text-destructive-foreground text-sm rounded-lg hover:bg-destructive/85 transition-colors"
+                        size="sm"
+                        variant="destructive"
                     >
-                        <RotateCcw className="w-3.5 h-3.5" />
+                        <RotateCcw />
                         다시 시도
-                    </button>
+                    </Button>
                 </div>
             )}
 
             {!isPending && !isError && (
-                <div className="border border-border rounded-xl overflow-hidden">
-                    <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-border max-h-96 overflow-y-auto">
+                <div>
+                    <div className="grid max-h-[480px] grid-cols-1 gap-x-6 overflow-y-auto md:grid-cols-2 lg:grid-cols-1">
                         {filteredFoods?.length === 0 ? (
-                            <div className="col-span-2 flex flex-col items-center justify-center py-10 text-center">
-                                <Search className="w-8 h-8 text-muted-foreground mb-2" />
-                                <p className="text-sm text-muted-foreground">검색 결과가 없습니다</p>
+                            <div className="col-span-full flex flex-col items-center py-8 text-center">
+                                <Image src="/food/fork_and_knife_with_plate.png" alt="" width={192} height={192} className="mb-3 size-24" />
+                                <p className="text-lg font-bold">검색 결과가 없습니다</p>
+                                <p className="mt-0.5 text-sm text-muted-foreground">직접 입력으로 새 음식을 추가할 수 있어요</p>
                             </div>
                         ) : (
                             filteredFoods?.map((food: Food) => {

@@ -10,35 +10,35 @@ export default function AddMenu() {
 
     
     return (
-        <div className="rounded-card bg-card overflow-hidden">
-        <div className="flex border-b border-border">
-            <button
-                onClick={() => setChoice('manual')}
-                className={`flex-1 flex items-center justify-center gap-2 py-4 text-sm font-medium transition-colors
+        <section className="rounded-card bg-card p-5 shadow-card lg:p-6">
+            <div className="mb-6 flex rounded-control bg-muted p-1">
+                <button
+                    onClick={() => setChoice('manual')}
+                    aria-pressed={choice === 'manual'}
+                    className={`flex min-h-12 flex-1 items-center justify-center gap-2 rounded-[14px] font-semibold transition-colors
                     ${choice === 'manual'
-                        ? 'text-primary-text border-b-2 border-primary bg-secondary'
-                        : 'text-muted-foreground hover:text-muted-foreground'
+                        ? 'bg-card text-foreground'
+                        : 'text-muted-foreground hover:text-foreground'
                     }`}
-            >
-                <ClipboardList className="w-4 h-4" />
-                직접 추가
-            </button>
-            <button
-                onClick={() => setChoice('ai')}
-                className={`flex-1 flex items-center justify-center gap-2 py-4 text-sm font-medium transition-colors
+                >
+                    <ClipboardList className="size-5" />
+                    직접 추가
+                </button>
+                <button
+                    onClick={() => setChoice('ai')}
+                    aria-pressed={choice === 'ai'}
+                    className={`flex min-h-12 flex-1 items-center justify-center gap-2 rounded-[14px] font-semibold transition-colors
                     ${choice === 'ai'
-                        ? 'text-primary-text border-b-2 border-primary bg-secondary'
-                        : 'text-muted-foreground hover:text-muted-foreground'
+                        ? 'bg-card text-foreground'
+                        : 'text-muted-foreground hover:text-foreground'
                     }`}
-            >
-                <Sparkles className="w-4 h-4" />
-                AI 추천
-            </button>
-        </div>
-        <div className="p-5">
+                >
+                    <Sparkles className="size-5" />
+                    AI 추천
+                </button>
+            </div>
             {choice === 'manual' ? <AddNomalMenu /> : <AiMenu />}
-        </div>
-    </div>
- 
+        </section>
+
     )
 }
