@@ -1,9 +1,10 @@
 'use client'
 
 import { Button } from "@/components/ui/button"
+import { LandingHero } from '@/app/components/LandingHero'
 import { TermBottomSheet } from '@/app/components/term-bottomsheet'
 import { useAgreementStore } from '@/store/agreementsStore'
-import { MoveRight } from 'lucide-react'
+import { MessageCircle } from 'lucide-react'
 
 export function LoginSection() {
 
@@ -21,52 +22,38 @@ export function LoginSection() {
 
     return (
         <>
-            <section className="h-full flex flex-col justify-center items-center text-center px-6 bg-background">
-                <div className="max-w-md w-full flex flex-col items-center">
+            <section data-hero className="flex min-h-full flex-col bg-header min-[900px]:flex-row">
+                <LandingHero />
 
-                    <p className="text-sm font-medium tracking-widest text-primary-text uppercase mb-8 animate-bounce">FUELLY</p>
+                <div className="relative -mt-7 flex flex-col justify-center rounded-t-sheet bg-card px-6 dark:bg-background pb-6 pt-8 min-[900px]:mt-0 min-[900px]:w-[44%] min-[900px]:rounded-t-none min-[900px]:rounded-tl-[36px] min-[900px]:px-8 xl:px-12 min-[900px]:pb-20">
+                    <div className="mx-auto w-full max-w-[440px]">
+                        <h1 className="text-[clamp(1.6875rem,3.4vw,2.125rem)] font-bold leading-[1.32] tracking-tight">
+                            먹은 것만 알려주세요<br />
+                            계산은 저희가 할게요
+                        </h1>
 
-                    <h1 className="text-4xl md:text-5xl font-bold text-foreground leading-tight mb-4">
-                        건강한 식단,<br />
-                        <span className="text-primary-text">쉽게 시작하세요</span>
-                    </h1>
+                        <p className="mt-2.5 text-[17px] text-muted-foreground">
+                            오늘 더 먹어도 되는 양을 바로 알려드려요.
+                        </p>
 
-                    <p className="text-sm text-muted-foreground leading-relaxed mb-10 max-w-xs">
-                        맞춤 영양 목표와 AI 식단 추천으로<br />
-                        체계적인 식단 관리를 시작해보세요
-                    </p>
-
-                    <div className="flex flex-col gap-3 w-full max-w-xs">
-                        <Button asChild className="w-full">
+                        <div className="mt-8 grid gap-2.5">
+                            <Button
+                                onClick={handleKakaoLogin}
+                                className="w-full bg-[#FEE500] text-[#191919] hover:bg-[#FEE500]/85"
+                            >
+                                <MessageCircle className="fill-current" />
+                                카카오로 시작하기
+                            </Button>
+                            <Button asChild variant="secondary" className="w-full">
+                                <a href="/signup">닉네임으로 가입하기</a>
+                            </Button>
                             <a
-                            href="/signup"
-                        >
-                            지금 시작하기
-                            <MoveRight />
-                        </a>
-                        </Button>
-
-                        <Button asChild variant="secondary" className="w-full">
-                            <a
-                            href="/login"
-                        >
-                            로그인
-                        </a>
-                        </Button>
-                        <Button
-                            onClick={handleKakaoLogin}
-                            className="mt-3 w-full bg-[#FEE500] text-[#191919] hover:bg-[#FEE500]/85"
-                        >
-                            카카오로 시작하기
-                        </Button>
-                    </div>
-
-                    <div className="flex items-center gap-6 mt-12 text-xs text-muted-foreground">
-                        <span>AI 식단 추천</span>
-                        <span className="w-px h-3 bg-border inline-block" />
-                        <span>영양 목표 관리</span>
-                        <span className="w-px h-3 bg-border inline-block" />
-                        <span>즐겨찾기</span>
+                                href="/login"
+                                className="flex min-h-12 items-center justify-center gap-1 font-semibold text-muted-foreground"
+                            >
+                                이미 쓰고 있어요, <span className="font-bold text-primary-text">로그인</span>
+                            </a>
+                        </div>
                     </div>
                 </div>
             </section>

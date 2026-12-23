@@ -35,6 +35,48 @@
   --radius-sheet: 28px;
 
   --shadow-card: 0 1px 2px rgb(20 20 25 / 0.04);
+
+  /* 시작 화면: 트랙을 달리며 음식을 먹는 캐릭터 */
+  --animate-hero-run: hero-run 0.5s ease-in-out infinite alternate;
+  --animate-hero-ground: hero-ground 10.5s linear infinite;
+  --animate-hero-food: hero-food 10.5s linear infinite;
+  --animate-hero-eat: hero-eat 10.5s linear infinite;
+
+  @keyframes hero-run {
+    from {
+      transform: rotate(-2deg);
+    }
+    to {
+      transform: translateY(-5%) rotate(3deg);
+    }
+  }
+
+  @keyframes hero-ground {
+    to {
+      rotate: -30deg;
+    }
+  }
+
+  @keyframes hero-food {
+    from {
+      rotate: 34deg;
+    }
+    to {
+      rotate: 4deg;
+    }
+  }
+
+  @keyframes hero-eat {
+    0%,
+    94% {
+      transform: none;
+      opacity: 1;
+    }
+    100% {
+      transform: translate(-40%, -70%) scale(0.2);
+      opacity: 0;
+    }
+  }
 }
 
 :root {
