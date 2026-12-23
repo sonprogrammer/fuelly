@@ -18,6 +18,11 @@
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--primary-text);
   --color-protein: var(--protein);
+  --color-food-peach: var(--food-peach);
+  --color-food-lemon: var(--food-lemon);
+  --color-food-mint: var(--food-mint);
+  --color-food-sky: var(--food-sky);
+  --color-food-pink: var(--food-pink);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
 }
@@ -97,6 +102,11 @@
   --primary-text: #0a7a45;
   --secondary: #e1f7ea;
   --protein: #e96a1e;
+  --food-peach: #ffe8da;
+  --food-lemon: #fff1c2;
+  --food-mint: #ddf4e4;
+  --food-sky: #ddeefb;
+  --food-pink: #ffe3e6;
   --destructive: #c0362a;
   --destructive-foreground: #ffffff;
 }
@@ -117,6 +127,11 @@
     --primary-text: #6bdda2;
     --secondary: #1b3227;
     --protein: #ff9a5e;
+    --food-peach: #4c4746;
+    --food-lemon: #4c4941;
+    --food-mint: #454a48;
+    --food-sky: #45484d;
+    --food-pink: #4c4648;
     --destructive: #ff9488;
     --destructive-foreground: #3a0905;
   }

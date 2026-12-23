@@ -122,31 +122,22 @@ export default function AiMenu() {
 
     return (
         <>
-            <div className="flex items-center gap-2 mb-4">
-                <div className="p-2 bg-secondary rounded-lg">
-                    <Sparkles className="w-4 h-4 text-primary-text" />
+            <h2 className="text-xl font-bold tracking-tight">뭐 먹을지 골라드릴까요?</h2>
+            <p className="text-sm text-muted-foreground">오늘 남은 양에 맞춰 메뉴를 추천해요</p>
+
+            <div className="my-5 grid grid-cols-2 gap-2">
+                <div>
+                    <p className="flex items-center gap-1.5 text-sm font-semibold text-muted-foreground"><i className="size-2 shrink-0 rounded-full bg-primary" />남은 칼로리</p>
+                    <p className="mt-0.5 text-[22px] font-extrabold leading-tight tracking-tight">{remain.calorie.toLocaleString()}<span className="ml-0.5 text-sm font-semibold text-muted-foreground">kcal</span></p>
                 </div>
                 <div>
-                    <h2 className="text-sm font-semibold text-foreground">AI 맞춤 식단 추천</h2>
-                    <p className="text-xs text-muted-foreground">남은 영양 목표에 맞춰 최적의 식사를 추천해드립니다</p>
+                    <p className="flex items-center gap-1.5 text-sm font-semibold text-muted-foreground"><i className="size-2 shrink-0 rounded-full bg-protein" />남은 단백질</p>
+                    <p className="mt-0.5 text-[22px] font-extrabold leading-tight tracking-tight">{remain.protein.toLocaleString()}<span className="ml-0.5 text-sm font-semibold text-muted-foreground">g</span></p>
                 </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 mb-4">
-                <div className="bg-secondary rounded-xl p-3 text-center">
-                    <p className="text-xs text-primary-text mb-1">남은 칼로리</p>
-                    <p className="text-lg font-bold text-primary-text leading-tight">{remain.calorie.toLocaleString()}</p>
-                    <p className="text-xs text-primary-text">kcal</p>
-                </div>
-                <div className="bg-secondary rounded-xl p-3 text-center">
-                    <p className="text-xs text-primary-text mb-1">남은 단백질</p>
-                    <p className="text-lg font-bold text-primary-text leading-tight">{remain.protein.toLocaleString()}</p>
-                    <p className="text-xs text-primary-text">g</p>
-                </div>
-            </div>
-
-            <div className="mb-4">
-                <p className="text-xs font-medium text-muted-foreground mb-2">어디서 먹을까요?</p>
+            <div>
+                <p className="mb-2 text-sm font-semibold">어디서 먹을까요?</p>
                 <div className="flex gap-2">
                     {categories.map((item) => {
                         const selected = category === item.value
@@ -156,9 +147,10 @@ export default function AiMenu() {
                                 key={item.value}
                                 type="button"
                                 onClick={() => setCategory(item.value)}
-                                className={`flex-1 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer ${selected
-                                    ? 'bg-primary text-primary-foreground'
-                                    : 'bg-muted text-muted-foreground hover:bg-border hover:text-foreground'
+                                aria-pressed={selected}
+                                className={`min-h-11 flex-1 cursor-pointer rounded-full text-sm font-semibold transition-colors ${selected
+                                    ? 'bg-foreground text-card'
+                                    : 'bg-background text-muted-foreground hover:text-foreground'
                                     }`}
                             >
                                 {item.label}
@@ -173,12 +165,12 @@ export default function AiMenu() {
                 isPending={recommending}
                 pendingText='AI 분석 중...'
                 defaultText={recommendation ? '다시 추천받기' : 'AI 맞춤 추천 받기'}
-                icon={<Sparkles className='w-4 h-4' />}
+                icon={<Sparkles />}
 
             />
 
             {recommendation && (
-                <div className="border border-border rounded-xl overflow-hidden my-4">
+                <div className="mt-5 grid grid-cols-1 gap-3">
                     {recommendation.meals.map((food) => {
                         const savedFoodId = savedFoodMap.get(getRecommendFoodKey(food))
                         const isSaved = Boolean(savedFoodId)
@@ -195,7 +187,7 @@ export default function AiMenu() {
                                 handleSaveToggle={handleSaveToggle}
                                 icon={
                                     <Heart
-                                        className="w-4 h-4"
+                                        className="size-5"
                                         fill={isSaved ? "#EC4899" : "none"}
                                         color={isSaved ? "#EC4899" : "var(--muted-foreground)"}
                                     />
