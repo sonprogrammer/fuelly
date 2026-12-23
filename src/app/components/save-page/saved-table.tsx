@@ -42,7 +42,7 @@ export function SavedTable(){
     if (isPending) {
         return (
             <div className="flex justify-center items-center py-20">
-                <div className="w-8 h-8 border-2 border-gray-700 border-t-emerald-500 rounded-full animate-spin" />
+                <div className="w-8 h-8 border-2 border-border border-t-primary rounded-full animate-spin" />
             </div>
         )
     }
@@ -50,11 +50,11 @@ export function SavedTable(){
     if (!savedFoods || savedFoods.length === 0) {
         return (
             <div className="flex flex-col items-center justify-center py-20 px-5 text-center">
-                <div className="p-4 bg-gray-800 rounded-full mb-4">
-                    <HeartOff className="w-8 h-8 text-gray-600" />
+                <div className="p-4 bg-muted rounded-full mb-4">
+                    <HeartOff className="w-8 h-8 text-muted-foreground" />
                 </div>
-                <p className="text-sm font-semibold text-gray-400 mb-1">즐겨찾기한 음식이 없어요</p>
-                <p className="text-xs text-gray-600">자주 먹는 음식을 즐겨찾기에 추가하고 간편하게 식단을 구성해 보세요</p>
+                <p className="text-sm font-semibold text-muted-foreground mb-1">즐겨찾기한 음식이 없어요</p>
+                <p className="text-xs text-muted-foreground">자주 먹는 음식을 즐겨찾기에 추가하고 간편하게 식단을 구성해 보세요</p>
             </div>
         )
     }

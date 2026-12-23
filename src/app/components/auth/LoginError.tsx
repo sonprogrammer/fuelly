@@ -1,5 +1,6 @@
 'use client'
 
+import { Button } from "@/components/ui/button"
 import { useState } from 'react'
 import { useUserStore } from '@/store/userStore'
 import axios from 'axios'
@@ -25,19 +26,19 @@ export function LoginError({ requiresRelogin }: { requiresRelogin: boolean }) {
         }
     }
     return (
-        <div className="fixed inset-0 z-100 flex flex-col gap-3 items-center justify-center bg-white/10 backdrop-blur-md">
-            <p className='text-red-800 text-2xl font-bold'>{requiresRelogin ? '로그인 상태를 복구하지 못했습니다.' : '일시적으로 연결에 문제가 발생했습니다.'}</p>
-            <p className="text-sm text-red-500">
+        <div className="fixed inset-0 z-100 flex flex-col gap-3 items-center justify-center bg-background px-6 text-center">
+            <p className='text-xl font-bold'>{requiresRelogin ? '로그인 상태를 복구하지 못했습니다.' : '일시적으로 연결에 문제가 발생했습니다.'}</p>
+            <p className="text-sm text-muted-foreground">
                 {requiresRelogin ? <span>다시 로그인해 주세요.</span>  : <span className='animate-pulse'>자동으로 연결을 다시 확인하고 있습니다.</span>}
             </p>
             {requiresRelogin && (
-                <button
+                <Button
                     onClick={handleRelogin}
                     disabled={isPending}
-                    className="rounded-lg bg-emerald-500 px-4 py-2 text-white disabled:opacity-50"
+                    className="mt-2"
                 >
                     {isPending ? '처리 중...' : '다시 로그인'}
-                </button>
+                </Button>
             )}
         </div>
     )

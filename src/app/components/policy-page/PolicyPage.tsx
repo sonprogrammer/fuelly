@@ -8,12 +8,12 @@ export function PolicyPage({ title, effectiveDate, sections }: PolicyPageProps) 
     const router = useRouter()
 
     return (
-        <main className="mx-auto min-h-screen w-full max-w-3xl px-5 py-10 text-white">
+        <main className="mx-auto min-h-screen w-full max-w-3xl px-5 py-10 text-foreground">
             <section className="flex items-center relative justify-center  w-full border-b pb-6">
                 <button
                     type="button"
                     onClick={() => router.back()}
-                    className="absolute left-0 flex gap-2 text-sm text-gray-500 transition-colors hover:text-white"
+                    className="absolute left-0 flex gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
                 >
                     <ArrowLeft className="h-4 w-4" />
                     뒤로가기
@@ -21,7 +21,7 @@ export function PolicyPage({ title, effectiveDate, sections }: PolicyPageProps) 
                 <header className="text-center w-full">
                     <h1 className="text-2xl font-bold">{title}</h1>
 
-                    <p className="mt-2 text-sm text-gray-500 text-end">
+                    <p className="mt-2 text-sm text-muted-foreground text-end">
                         시행일: {effectiveDate}
                     </p>
                 </header>

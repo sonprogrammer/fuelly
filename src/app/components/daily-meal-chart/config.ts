@@ -5,13 +5,13 @@ export const CHART_CONFIG = {
     label: "칼로리",
     dataKey: "totalCalorie",
     unit: "kcal",
-    barColor: "#10b981",
+    barColor: "var(--primary)",
   },
 
   protein: {
     label: "단백질",
     dataKey: "totalProtein",
     unit: "g",
-    barColor: "#3b82f6",
+    barColor: "var(--protein)",
   },
 } as const

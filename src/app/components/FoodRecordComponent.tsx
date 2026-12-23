@@ -30,40 +30,40 @@ export default function FoodRecordComponent({ dailyData, PRO_LIMIT, CAL_LIMIT }:
         const isOpen = openIds.includes(day.date);
 
         return (
-          <div key={day.date} className="bg-gray-900 border border-gray-800 rounded-2xl overflow-hidden">
+          <div key={day.date} className="bg-card rounded-card overflow-hidden">
 
             <div
-              className="p-5 flex items-center justify-between cursor-pointer hover:bg-gray-800/50 transition-colors"
+              className="p-5 flex items-center justify-between cursor-pointer hover:bg-muted transition-colors"
               onClick={() => toggleOpen(day.date)}
             >
               <div className="flex items-center gap-4">
                 <div className="text-center">
-                  <p className="text-[10px] font-bold text-gray-500 uppercase">{dayjs(day.date).format("MMM")}</p>
-                  <p className="text-xl font-black text-white">{dayjs(day.date).format("D")}</p>
+                  <p className="text-xs font-bold text-muted-foreground uppercase">{dayjs(day.date).format("MMM")}</p>
+                  <p className="text-xl font-black text-foreground">{dayjs(day.date).format("D")}</p>
                 </div>
                 <div>
-                  <p className="text-sm font-bold text-white">{dayjs(day.date).format("dddd")}</p>
-                  <div className="flex gap-3 text-[11px] text-gray-400 font-medium">
+                  <p className="text-sm font-bold text-foreground">{dayjs(day.date).format("dddd")}</p>
+                  <div className="flex gap-3 text-xs text-muted-foreground font-medium">
                     <span>{day.meals.length}개 음식</span>
                   </div>
                 </div>
-                <div className="flex flex-col text-gray-400 text-[11px] font-medium justify-center">
+                <div className="flex flex-col text-muted-foreground text-xs font-medium justify-center">
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-bold">
-                      <span className={day.totalCalorie > CAL_LIMIT ? "text-red-500" : "text-gray-500"}>
+                      <span className={day.totalCalorie > CAL_LIMIT ? "text-destructive" : "text-muted-foreground"}>
                         {day.totalCalorie.toLocaleString()}
                       </span>
-                      <span className="text-gray-600 mx-1">/</span>
-                      <span className="text-gray-400">{CAL_LIMIT} kcal</span>
+                      <span className="text-muted-foreground mx-1">/</span>
+                      <span className="text-muted-foreground">{CAL_LIMIT} kcal</span>
                     </span>
                   </div>
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-bold">
-                      <span className={day.totalProtein >= PRO_LIMIT ? "text-emerald-400" : "text-gray-500"}>
+                      <span className={day.totalProtein >= PRO_LIMIT ? "text-primary-text" : "text-muted-foreground"}>
                         {day.totalProtein.toLocaleString()}
                       </span>
-                      <span className="text-gray-600 mx-1">/</span>
-                      <span className="text-gray-400">{PRO_LIMIT} g</span>
+                      <span className="text-muted-foreground mx-1">/</span>
+                      <span className="text-muted-foreground">{PRO_LIMIT} g</span>
                     </span>
                   </div>
                 </div>
@@ -71,7 +71,7 @@ export default function FoodRecordComponent({ dailyData, PRO_LIMIT, CAL_LIMIT }:
 
 
               <motion.div animate={{ rotate: isOpen ? 180 : 0 }}>
-                <ChevronDown className={`w-4 h-4 text-gray-500 transition-transform duration-200 ${openIds ? '' : 'rotate-180'}`} />
+                <ChevronDown className={`w-4 h-4 text-muted-foreground transition-transform duration-200 ${openIds ? '' : 'rotate-180'}`} />
               </motion.div>
             </div>
 
@@ -81,22 +81,22 @@ export default function FoodRecordComponent({ dailyData, PRO_LIMIT, CAL_LIMIT }:
                   initial={{ height: 0, opacity: 0 }}
                   animate={{ height: "auto", opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}
-                  className="bg-gray-950 border-t border-gray-800"
+                  className="bg-background border-t border-border"
                 >
                   <div className="p-4 space-y-2">
                     {day.meals.map(meal => (
-                      <div key={meal._id} className="flex justify-between items-center p-3 bg-gray-900 rounded-xl">
+                      <div key={meal._id} className="flex justify-between items-center p-3 bg-card rounded-xl">
                         <div className="flex gap-2">
-                          <span className="text-sm text-gray-300">{meal.name}</span>
+                          <span className="text-sm text-foreground">{meal.name}</span>
                           {meal.quantity && meal.quantity > 1 && (
-                             <span className="flex items-center justify-center h-5 px-1.5 rounded-full bg-emerald-500 text-[10px] font-bold text-gray-900">
+                             <span className="flex items-center justify-center h-5 px-1.5 rounded-full bg-primary text-xs font-bold text-primary-foreground">
                                 x{meal.quantity}
                             </span>
                           )}
                         </div>
                         <div className="text-right">
-                          <p className="text-xs font-bold text-white">{meal.calorie}kcal</p>
-                          <p className="text-[10px] text-blue-400">P {meal.protein}g</p>
+                          <p className="text-xs font-bold text-foreground">{meal.calorie}kcal</p>
+                          <p className="text-xs text-primary-text">P {meal.protein}g</p>
                         </div>
                       </div>
                     ))}

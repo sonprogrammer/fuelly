@@ -82,7 +82,7 @@ export function SettingContent({ step, initialPreference, onClose }: SettingCont
                     placeholder="예: 복숭아"
                 />
 
-                <p className="mt-4 rounded-xl bg-amber-500/10 px-3 py-3 text-xs leading-relaxed text-amber-300">
+                <p className="mt-4 rounded-xl bg-protein/15 px-3 py-3 text-xs leading-relaxed text-foreground">
                     AI는 입력한 알레르기 정보를 추천 시 참고합니다. 실제 섭취 전 제품의 원재료와 알레르기 정보를 직접 확인해주세요.
                 </p>
 
@@ -135,7 +135,7 @@ export function SettingContent({ step, initialPreference, onClose }: SettingCont
 
     return (
         <>
-            <p className="text-sm leading-relaxed text-gray-400">
+            <p className="text-sm leading-relaxed text-muted-foreground">
                 AI에게 추천할 때 추가로 참고했으면 하는 내용을 자유롭게 작성해주세요.
             </p>
 
@@ -150,11 +150,11 @@ export function SettingContent({ step, initialPreference, onClose }: SettingCont
                     }}
                     maxLength={200}
                     placeholder={`예: 야채를 많이 먹고 싶어요.`}
-                    className="min-h-36 w-full resize-none rounded-xl border border-gray-800 bg-gray-900 p-4 text-sm leading-relaxed text-white outline-none transition placeholder:text-gray-600 focus:border-emerald-500"
+                    className="min-h-36 w-full resize-none rounded-xl border border-border bg-background p-4 text-sm leading-relaxed text-foreground outline-none transition placeholder:text-muted-foreground focus:border-primary"
                 />
 
                 <div className="mt-2 flex justify-end">
-                    <span className="text-xs text-gray-600">
+                    <span className="text-xs text-muted-foreground">
                         {preferences.customRequest.length} / 200
                     </span>
                 </div>

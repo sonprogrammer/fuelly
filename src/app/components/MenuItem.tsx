@@ -19,13 +19,13 @@ interface MenuItemProps {
 export default function MenuItem({ item, type, add, dailyFoodDelete, isSaved, handleSaveToggle, isMine, foodDelete, count }: MenuItemProps) {
 
     return (
-        <div className="group flex items-center justify-between px-4 py-3 hover:bg-gray-800/50 transition-colors">
+        <div className="group flex items-center justify-between px-4 py-3 hover:bg-muted transition-colors">
             <div className="flex flex-col gap-1 min-w-0">
                 <div className="flex items-center gap-2">
-                    <p className={`truncate ${type === 'add' ? 'text-sm font-semibold text-white' : 'text-sm text-gray-300'} flex gap-2 items-center`}>
+                    <p className={`truncate ${type === 'add' ? 'text-sm font-semibold text-foreground' : 'text-sm text-foreground'} flex gap-2 items-center`}>
                         <span>{item.name}</span>
                         {count && count > 1 && (
-                            <span className="flex items-center justify-center h-5 px-1.5 rounded-full bg-emerald-500 text-[10px] font-bold text-gray-900">
+                            <span className="flex items-center justify-center h-5 px-1.5 rounded-full bg-primary text-xs font-bold text-primary-foreground">
                                 x{count}
                             </span>
                         )}
@@ -34,42 +34,42 @@ export default function MenuItem({ item, type, add, dailyFoodDelete, isSaved, ha
                         <button
                             aria-label='좋아요 저장'
                             onClick={handleSaveToggle}
-                            className="p-1 rounded-md hover:bg-pink-500/10 transition-colors cursor-pointer"
+                            className="p-1 rounded-md hover:bg-muted transition-colors cursor-pointer"
                         >
                             <Heart
                                 className='w-3.5 h-3.5'
                                 fill={isSaved ? "#EC4899" : "none"}
-                                color={isSaved ? "#EC4899" : "#4B5563"}
+                                color={isSaved ? "#EC4899" : "var(--muted-foreground)"}
                             />
                         </button>
                     )}
                 </div>
-                <div className="flex items-center gap-2 text-xs text-gray-600">
+                <div className="flex items-center gap-2 text-xs text-muted-foreground">
                     <span>{item.unit}</span>
-                    <span className="w-px h-3 bg-gray-700" />
+                    <span className="w-px h-3 bg-border" />
                     <span>{item.calorie} kcal</span>
-                    <span className="w-px h-3 bg-gray-700" />
+                    <span className="w-px h-3 bg-border" />
                     <span>단백질 {item.protein}g</span>
                 </div>
             </div>
 
-            <div className="opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-200 flex items-center gap-1 ml-3 shrink-0">
+            <div className="flex items-center gap-1 ml-3 shrink-0">
                 {type === 'add' ? (
                     <>
                         <button
                             aria-label='식단추가'
                             onClick={add}
-                            className='p-2 cursor-pointer rounded-lg hover:bg-blue-500/10 transition-colors'
+                            className='p-2 cursor-pointer rounded-lg hover:bg-secondary transition-colors'
                         >
-                            <Calendar className="h-5 w-5 text-blue-400" />
+                            <Calendar className="h-5 w-5 text-primary-text" />
                         </button>
                         {isMine && (
                             <button
                                 aria-label='음식 삭제'
                                 onClick={() => foodDelete?.()}
-                                className='p-2 cursor-pointer rounded-lg hover:bg-red-500/10 transition-colors'
+                                className='p-2 cursor-pointer rounded-lg hover:bg-destructive/10 transition-colors'
                             >
-                                <Trash2 className='h-5 w-5 text-red-400' />
+                                <Trash2 className='h-5 w-5 text-destructive' />
                             </button>
                         )}
                     </>
@@ -77,9 +77,9 @@ export default function MenuItem({ item, type, add, dailyFoodDelete, isSaved, ha
                     <button
                         aria-label='식단 삭제'
                         onClick={dailyFoodDelete}
-                        className='p-2 cursor-pointer rounded-lg hover:bg-red-500/10 transition-colors'
+                        className='p-2 cursor-pointer rounded-lg hover:bg-destructive/10 transition-colors'
                     >
-                        <Trash2 className="text-red-400 h-5 w-5" />
+                        <Trash2 className="text-destructive h-5 w-5" />
                     </button>
                 )}
             </div>

@@ -1,5 +1,7 @@
 'use client'
 
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
 import { motion } from "framer-motion"
 import { CalendarDays } from "lucide-react"
 import { useState } from "react"
@@ -54,45 +56,45 @@ export default function BirthDateModal({ onClose }: BirthDateModalProps) {
     }
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 px-4">
             <motion.div
                 initial={{ opacity: 0, y: 20, scale: 0.98 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 transition={{ duration: 0.18, ease: "easeOut" }}
-                className="w-full max-w-[400px] rounded-3xl border border-gray-800 bg-gray-950 p-6 shadow-2xl"
+                className="w-full max-w-[400px] rounded-card bg-card p-6 shadow-2xl"
             >
                 <div className="mb-6">
-                    <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-500/10">
-                        <CalendarDays className="h-5 w-5 text-emerald-400" />
+                    <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-secondary">
+                        <CalendarDays className="h-5 w-5 text-primary-text" />
                     </div>
-                    <h2 className="text-lg font-bold text-white">생년월일을 알려주세요</h2>
-                    <p className="mt-2 text-sm leading-relaxed text-gray-500">
+                    <h2 className="text-lg font-bold text-foreground">생년월일을 알려주세요</h2>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                         나이에 따라 하루 권장 칼로리가 달라져요. 생년월일을 기준으로 나이를 자동 계산할게요.
                     </p>
                 </div>
 
                 <div>
-                    <label htmlFor="birthDate" className="mb-2 block text-xs font-medium text-gray-400">생년월일</label>
-                    <input
+                    <label htmlFor="birthDate" className="mb-2 block text-xs font-medium text-muted-foreground">생년월일</label>
+                    <Input
                         type="text"
                         inputMode="numeric"
                         maxLength={10}
                         placeholder="생년월일"
                         value={birthDate}
                         onChange={(e) => handleBirthDateChange(e.target.value)}
-                        className="w-full rounded-xl border border-gray-800 bg-gray-900 px-4 py-3 text-center text-lg font-semibold tracking-wider text-white outline-none transition focus:border-emerald-500"
+                        className="text-center font-semibold tracking-wider"
                     />
-                    <p className="mt-2 text-xs text-gray-500">생년월일 8자리를 입력해주세요.</p>
+                    <p className="mt-2 text-xs text-muted-foreground">생년월일 8자리를 입력해주세요.</p>
                 </div>
 
-                <button
+                <Button
                     type="button"
                     onClick={handleSubmit}
                     disabled={!birthDate || isPending}
-                    className="mt-6 w-full cursor-pointer rounded-xl bg-emerald-500 py-3 text-sm font-semibold text-white transition hover:bg-emerald-400 disabled:cursor-not-allowed disabled:bg-gray-800 disabled:text-gray-600"
+                    className="mt-6 w-full"
                 >
                     {isPending ? '저장 중...' : '저장하기'}
-                </button>
+                </Button>
             </motion.div>
         </div>
     )
