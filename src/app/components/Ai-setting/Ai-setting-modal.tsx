@@ -37,14 +37,14 @@ const settingItems = [
     key: 'preferredFoods',
     label: '선호 음식',
     description: 'AI가 추천할 때 우선 참고할 취향이에요.',
-    image: '/food/face_savoring_food.png',
+    image: '/food/face_savoring_food.webp',
     tileClassName: 'bg-food-lemon'
   },
   {
     key: 'customRequest',
     label: '추가 요청사항',
     description: 'AI에게 따로 알려주고 싶은 내용을 작성해요.',
-    image: '/food/memo.png',
+    image: '/food/memo.webp',
     tileClassName: 'bg-food-sky'
   }
 ] as const
@@ -101,7 +101,7 @@ export function MyAiSettingModal({ onClose, initialPreference }: MyAiSettingModa
                   >
                     <div className="flex items-center gap-3">
                       <div className={`grid size-14 shrink-0 place-items-center rounded-[18px] ${item.tileClassName}`}>
-                        <Image src={item.image} alt="" width={96} height={96} className="size-10" />
+                        <Image src={item.image} alt="" width={96} height={96} unoptimized className="size-10" />
                       </div>
 
                       <div>

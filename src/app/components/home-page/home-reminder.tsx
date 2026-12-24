@@ -18,7 +18,7 @@ export function HomeReminder() {
     return (
         <section className="flex items-center gap-3.5 rounded-card bg-card p-5 shadow-card lg:px-6">
             <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-food-lemon">
-                <Image src="/food/bell.png" alt="" width={72} height={72} className="size-8" />
+                <Image src="/food/bell.webp" alt="" width={72} height={72} unoptimized className="size-8" />
             </span>
             <div className="min-w-0 flex-1">
                 <h2 id="reminder-title" className="text-[17px] font-bold">저녁 알림 받기</h2>
