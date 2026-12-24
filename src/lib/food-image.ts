@@ -73,6 +73,7 @@ const FOOD_IMAGES: [RegExp, string, string][] = [
     // 콩, 유제품
     [/두부/, 'butter', 'bg-food-mint [&>img]:saturate-[0.12] [&>img]:brightness-[1.14]'],
     [/아몬드|땅콩|견과|호두|캐슈넛|피스타치오/, 'peanuts', 'bg-food-lemon'],
+    [/(버터|치즈)칩|스낵/, 'cookie', 'bg-food-lemon'],
     [/치즈/, 'cheese_wedge', 'bg-food-lemon'],
     [/버터/, 'butter', 'bg-food-lemon'],
 
