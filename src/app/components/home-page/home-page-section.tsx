@@ -7,6 +7,7 @@ import { HomeNutritionSummary } from "@/app/components/home-page/home-nutrition-
 import { HomeReminder } from "@/app/components/home-page/home-reminder";
 import { HomeTodayFoods } from "@/app/components/home-page/home-today-foods";
 import { useUserStore } from "@/store/userStore";
+import Link from "next/link";
 
 
 
@@ -29,6 +30,10 @@ export function HomePageSection() {
                     <MyAiSetting />
                     <HomeReminder />
                 </div>
+
+                <Link href="/sources" className="flex min-h-11 items-center justify-self-center px-3 text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground lg:col-span-2">
+                    영양정보와 그림의 출처
+                </Link>
             </div >
             {showBirthModal && <BirthDateModal />}
         </>

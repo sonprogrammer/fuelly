@@ -275,6 +275,7 @@ export default function AddNomalMenu() {
 
             {barcode !== null && !barcodeNotFound && (
                 <BarcodeFoodSheet
+                    code={barcode}
                     food={barcodeResult?.food}
                     onClose={handleModalClose}
                     handleSaveDaily={handleSaveDaily}
