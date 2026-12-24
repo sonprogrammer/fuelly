@@ -1,6 +1,6 @@
 'use client'
 
-import { FoodImage } from '@/app/components/FoodImage'
+import { EditableFoodImage } from '@/app/components/EditableFoodImage'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { getAmountOptions, getNutrition } from '@/lib/barcode-food'
@@ -103,7 +103,7 @@ function AmountForm({ food, handleSaveDaily, dailyPending }: { food: BarcodeFood
     return (
         <>
             <div className="mb-4 flex items-center gap-3.5">
-                <FoodImage name={food.name} className="w-[76px] rounded-[22px]" />
+                <EditableFoodImage name={food.name} className="w-[76px] rounded-[22px]" showBadge />
                 <div className="min-w-0">
                     <p className="line-clamp-2 text-xl font-bold tracking-tight">{food.name}</p>
                     {food.total && <p className="text-sm text-muted-foreground">한 개 전체 {food.total.toLocaleString()}{food.unit}</p>}

@@ -3,6 +3,8 @@ import Food from '@/models/foodModel'
 import { NextRequest, NextResponse } from "next/server"
 import { userInfoFromToken } from "@/lib/userInfoFromToken"
 import { createFoodRequestSchema } from "@/schemas/food/addNomalfood";
+import { isRegisteredFood } from "@/lib/is-registered-food";
+import { FoodInfo } from "@/types/food";
 
 
 export async function POST(req: NextRequest) {
@@ -23,6 +25,11 @@ export async function POST(req: NextRequest) {
         }
         
         await dbConnect()
+
+        const foods = await Food.find({ createdBy: { $in: ['system', userInfo.objectId] } }).lean<FoodInfo[]>()
+        if (isRegisteredFood(foods, res.data)) {
+            return NextResponse.json({ message: '이미 등록되어 있는 음식이에요' }, { status: 409 })
+        }
         
         const foodData = {
             ...res.data,

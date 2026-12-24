@@ -1,4 +1,4 @@
-import { FoodImage } from '@/app/components/FoodImage'
+import { PlainFoodImage } from '@/app/components/FoodImage'
 
 export default function SearchGuide() {
     return (
@@ -13,7 +13,7 @@ export default function SearchGuide() {
                 <div className="max-w-[92%] justify-self-start rounded-[22px] rounded-tl-md bg-background px-[18px] py-3.5">
                     <p>황금올리브치킨은 100g에 253kcal, 단백질 18g이에요. 한 마리를 뼈 빼고 736g으로 보면 약 1,860kcal라서, 여럿이 나눠 드시는 것을 추천해요.</p>
                     <div className="mt-3 flex items-center gap-3.5">
-                        <FoodImage name="치킨" />
+                        <PlainFoodImage name="치킨" />
                         <div>
                             <p className="font-bold">황금올리브치킨 <span className="text-sm font-medium text-muted-foreground">1마리</span></p>
                             <p className="flex flex-wrap gap-x-2.5 text-sm leading-snug text-muted-foreground">
