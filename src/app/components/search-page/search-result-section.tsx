@@ -37,6 +37,9 @@ export function SearchResultSection({ result, onToggleSave, onAddToDaily, onSave
                                         <span>{food.calorie}kcal</span>
                                         <span>단백질 {food.protein}g</span>
                                     </div>
+                                    <p className="mt-0.5 text-xs text-muted-foreground">
+                                        {food.source ? `${food.source}이에요` : 'AI가 추정한 값이에요'}
+                                    </p>
                                 </div>
                                 <button
                                     type="button"
