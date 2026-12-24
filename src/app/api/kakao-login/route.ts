@@ -95,7 +95,7 @@ export async function POST(req: NextRequest) {
             objectId: user._id.toString(),
         })
             .setProtectedHeader({ alg: 'HS256' })
-            .setExpirationTime('10s')
+            .setExpirationTime('5m')
             .setIssuedAt()
             .sign(JWT_SECRET)
 
