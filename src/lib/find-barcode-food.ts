@@ -1,8 +1,9 @@
-import { BarcodeFood, barcodeFoodSchema } from '@/schemas/food/barcodeFood'
+import { BarcodeFood, BarcodeFoodRes, barcodeFoodSchema } from '@/schemas/food/barcodeFood'
 
 // 바코드로 제품과 영양정보를 찾는다. 식약처 자료에 없으면 Open Food Facts에서 찾는다.
 
 type Row = Record<string, unknown>
+type Found = Pick<BarcodeFoodRes, 'food' | 'name'>
 
 const PRODUCT_URL = 'https://openapi.foodsafetykorea.go.kr/api'
 const NUTRITION_URL = 'https://api.data.go.kr/openapi/tn_pubr_public_nutri_process_info_api'
@@ -62,7 +63,7 @@ const getNutritionRows = async (reportNo: string, key: string): Promise<Row[]> =
     return [items].flat().filter((item: Row) => String(item.itemMnftrRptNo).split('/').includes(reportNo))
 }
 
-const findInFoodSafety = async (code: string) => {
+const findInFoodSafety = async (code: string): Promise<Found> => {
     const productKey = process.env.FOOD_SAFETY_API_KEY
     const nutritionKey = process.env.DATA_GO_KR_API_KEY
     if (!productKey || !nutritionKey) throw new Error('FOOD_SAFETY_API_KEY와 DATA_GO_KR_API_KEY가 필요합니다')
@@ -91,37 +92,41 @@ const findInFoodSafety = async (code: string) => {
             total: total?.unit === base.unit ? total.amount : null,
             source: '식품의약품안전처'
         })
-        if (food) return food
+        if (food) return { food, name: food.name }
     }
-    return null
+    return { food: null, name: String(names[0] ?? '') || null }
 }
 
-const findInOpenFoodFacts = async (code: string) => {
+const findInOpenFoodFacts = async (code: string): Promise<Found> => {
     // product_quantity는 quantity를 함께 요청해야 값이 온다
     const { product } = await getJson(
         `${OPEN_FOOD_FACTS_URL}/${code}?fields=product_name,product_name_ko,nutriments,quantity,product_quantity,product_quantity_unit`,
         { 'User-Agent': 'nutrition-app/1.0' }
     )
-    if (!product) return null
+    const name = product?.product_name_ko || product?.product_name || null
+    if (!name) return { food: null, name }
 
-    return toBarcodeFood({
-        name: product.product_name_ko || product.product_name,
+    const food = toBarcodeFood({
+        name,
         unit: product.product_quantity_unit === 'ml' ? 'ml' : 'g',
         calorie: toNumber(product.nutriments?.['energy-kcal_100g']),
         protein: toNumber(product.nutriments?.proteins_100g),
         total: Math.round(toNumber(product.product_quantity) ?? 0) || null,
         source: 'Open Food Facts'
     })
+    return { food, name }
 }
 
-// 자료에 없으면 null. 조회에 실패해서 없는지 알 수 없으면 오류를 낸다.
-export async function findBarcodeFood(code: string): Promise<BarcodeFood | null> {
+// 영양정보가 없으면 food가 null이고, 제품 이름만이라도 알면 name에 담는다. 조회에 실패해서 있는지 알 수 없으면 오류를 낸다.
+export async function findBarcodeFood(code: string): Promise<Found> {
     let failed = false
+    let name: string | null = null
 
     for (const find of [findInFoodSafety, findInOpenFoodFacts]) {
         try {
-            const food = await find(code)
-            if (food) return food
+            const found = await find(code)
+            if (found.food) return found
+            name ??= found.name
         } catch (err) {
             failed = true
             console.error('바코드 조회 실패', err instanceof Error ? err.message : err)
@@ -129,5 +134,5 @@ export async function findBarcodeFood(code: string): Promise<BarcodeFood | null>
     }
 
     if (failed) throw new Error('바코드 조회 실패')
-    return null
+    return { food: null, name }
 }

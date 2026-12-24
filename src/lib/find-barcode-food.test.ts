@@ -56,7 +56,7 @@ describe('findBarcodeFood', () => {
     it('식약처 자료에서 제품의 영양정보를 찾고, 해외 자료는 조회하지 않는다', async () => {
         const count = stub({ product: [PRODUCT], nutrition: { 222: nutrition(row({})) } })
 
-        expect(await findBarcodeFood('8801019606557')).toEqual({ name: '허니버터칩', unit: 'g', calorie: 542, protein: 5, total: 60, source: '식품의약품안전처' })
+        expect((await findBarcodeFood('8801019606557')).food).toEqual({ name: '허니버터칩', unit: 'g', calorie: 542, protein: 5, total: 60, source: '식품의약품안전처' })
         expect(count('openfoodfacts')).toBe(0)
     })
 
@@ -66,7 +66,7 @@ describe('findBarcodeFood', () => {
             222: nutrition(row({})),
         } })
 
-        expect((await findBarcodeFood('8801019606557'))?.calorie).toBe(542)
+        expect((await findBarcodeFood('8801019606557')).food?.calorie).toBe(542)
     })
 
     it('칼로리가 비어 있는 자료는 건너뛰고, 단백질이 비어 있으면 null로 둔다', async () => {
@@ -75,35 +75,35 @@ describe('findBarcodeFood', () => {
             222: nutrition(row({ prot: '' })),
         } })
 
-        expect(await findBarcodeFood('8801019606557')).toMatchObject({ calorie: 542, protein: null })
+        expect((await findBarcodeFood('8801019606557')).food).toMatchObject({ calorie: 542, protein: null })
     })
 
     it('인증키가 사용 중이면 잠시 뒤 다시 조회한다', async () => {
         const count = stub({ product: [BUSY, BUSY, PRODUCT], nutrition: { 222: nutrition(row({})) } })
 
-        expect((await findBarcodeFood('8801019606557'))?.name).toBe('허니버터칩')
+        expect((await findBarcodeFood('8801019606557')).food?.name).toBe('허니버터칩')
         expect(count('foodsafetykorea')).toBe(3)
     })
 
     it('식약처 자료에 없으면 해외 자료에서 찾는다', async () => {
         stub({ product: [NO_PRODUCT], off: [{ product: { product_name: 'Nutella', nutriments: { 'energy-kcal_100g': 539, proteins_100g: 6.3 }, product_quantity: 400.4, product_quantity_unit: 'g' } }] })
 
-        expect(await findBarcodeFood('3017620422003')).toEqual({ name: 'Nutella', unit: 'g', calorie: 539, protein: 6.3, total: 400, source: 'Open Food Facts' })
+        expect((await findBarcodeFood('3017620422003')).food).toEqual({ name: 'Nutella', unit: 'g', calorie: 539, protein: 6.3, total: 400, source: 'Open Food Facts' })
     })
 
-    it('제품은 있지만 영양정보가 없으면 해외 자료에서 찾는다', async () => {
+    it('제품은 있지만 영양정보가 없으면 해외 자료도 찾아보고, 없으면 이름만 알려 준다', async () => {
         const count = stub({ product: [PRODUCT] })
 
-        expect(await findBarcodeFood('8801019606557')).toBeNull()
+        expect(await findBarcodeFood('8801019606557')).toEqual({ food: null, name: '허니버터칩' })
         expect(count('openfoodfacts')).toBe(1)
     })
 
     it('해외 자료에 칼로리나 이름이 없으면 없는 제품으로 본다', async () => {
         stub({ product: [NO_PRODUCT], off: [{ product: { product_name: '우유', nutriments: {} } }] })
-        expect(await findBarcodeFood('8801115114031')).toBeNull()
+        expect(await findBarcodeFood('8801115114031')).toEqual({ food: null, name: '우유' })
 
         stub({ product: [NO_PRODUCT], off: [{ product: { product_name: '', nutriments: { 'energy-kcal_100g': 348 } } }] })
-        expect(await findBarcodeFood('4001686301555')).toBeNull()
+        expect(await findBarcodeFood('4001686301555')).toEqual({ food: null, name: null })
     })
 
     it('조회에 실패해서 있는지 알 수 없으면 오류를 낸다', async () => {
@@ -115,6 +115,6 @@ describe('findBarcodeFood', () => {
         vi.stubEnv('FOOD_SAFETY_API_KEY', '')
         stub({ product: [PRODUCT], off: [{ product: { product_name: 'Shin Ramyun', nutriments: { 'energy-kcal_100g': 421, proteins_100g: 8.1 } } }] })
 
-        expect(await findBarcodeFood('8801043014809')).toMatchObject({ name: 'Shin Ramyun', total: null })
+        expect((await findBarcodeFood('8801043014809')).food).toMatchObject({ name: 'Shin Ramyun', total: null })
     })
 })
