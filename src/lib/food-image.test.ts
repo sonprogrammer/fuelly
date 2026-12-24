@@ -17,6 +17,7 @@ describe('getFoodImage', () => {
         ['떡국', 'steaming_bowl'], ['떡갈비', 'cut_of_meat'], ['육회', 'cut_of_meat'], ['굴비', 'fish'], ['굴국밥', 'pot_of_food'],
         ['참치김밥', 'rice_ball'], ['새우볶음밥', 'cooking'], ['콩나물국', 'pot_of_food'], ['치즈케이크', 'shortcake'], ['아이스크림', 'soft_ice_cream'],
         ['제육덮밥', 'curry_rice'], ['보쌈', 'meat_on_bone'], ['양배추', 'leafy_green'], ['타코야끼', 'fork_and_knife_with_plate'],
+        ['허니버터칩', 'cookie'], ['바나나칩', 'banana'],
     ])('다른 음식 이름이 섞인 %s은(는) %s 그림을 쓴다', (name, image) => {
         expect(getFoodImage(name).image).toBe(image)
     })
