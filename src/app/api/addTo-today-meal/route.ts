@@ -23,7 +23,16 @@ export async function POST(req: NextRequest) {
             return NextResponse.json({message: res.error.issues[0].message ?? '음식데이터가 필요합니다'},{status: 400})
         }
 
-        const food = res.data
+        const foods = res.data
+        const meals = foods.map(food => ({
+            foodId: food.foodId ?? null, //음식문서에 저장이 안된 음식도 있음
+            name: food.name,
+            protein: food.protein,
+            calorie: food.calorie,
+            unit: food.unit
+        }))
+        const totalProtein = foods.reduce((sum, food) => sum + food.protein, 0)
+        const totalCalorie = foods.reduce((sum, food) => sum + food.calorie, 0)
 
         const today = dayjs().tz().format('YYYY-MM-DD')
 
@@ -35,28 +44,16 @@ export async function POST(req: NextRequest) {
         })
 
         if (todayMeal) {
-            todayMeal.meals.push({
-                foodId: food.foodId ?? null, //음식문서에 저장이 안된 음식도 있음
-                name: food.name,
-                protein: food.protein,
-                calorie: food.calorie,
-                unit: food.unit
-            })
-            todayMeal.totalProtein += food.protein
-            todayMeal.totalCalorie += food.calorie
+            todayMeal.meals.push(...meals)
+            todayMeal.totalProtein += totalProtein
+            todayMeal.totalCalorie += totalCalorie
         }else{
             todayMeal = await dailyMeal.create({
                 userId:userInfo.objectId,
                 date: today,
-                meals:[{
-                    foodId: food.foodId ?? null,
-                    name: food.name,
-                    protein: food.protein,
-                    calorie: food.calorie,
-                    unit: food.unit
-                }],
-                totalProtein: food.protein,
-                totalCalorie: food.calorie
+                meals,
+                totalProtein,
+                totalCalorie
             })
         }
 
