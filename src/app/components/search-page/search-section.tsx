@@ -40,7 +40,7 @@ export function AISearchSection() {
     // *저장한음식가져오는 훅
     const { data: savedFoods } = useGetSavedFood()
     // *ai로 부터 추천받은 음식 저장훅
-    const { mutate: saveAiFood } = usePostAiFood()
+    const { mutate: saveAiFood, isSavingFood } = usePostAiFood()
 
     // *ai 응답 요청 훅 
     const { mutateAsync: aiSearch, data: result, isPending: isAnalyzing, variables } = usePostAiSearch()
@@ -175,7 +175,7 @@ export function AISearchSection() {
                     onToggleSave={handleToggleSave}
                     onAddToDaily={handleAddToDaily}
                     onSaveNomal={handleSaveNomal}
-                    isFoodSaved={food => findSavedFood(food) !== undefined}
+                    isFoodSaved={food => findSavedFood(food) !== undefined || isSavingFood(food)}
                     result={displayRes} />
             )}
         </>

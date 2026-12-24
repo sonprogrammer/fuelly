@@ -56,7 +56,7 @@ export default function AiMenu() {
     const { mutate: dailyMutate } = usePostFoodToDailyMeal()
     const { mutate: toggleSave } = useToggleSaveFood()
     const { data: savedFoods } = useGetSavedFood()
-    const { mutate: saveAiFood } = usePostAiFood()
+    const { mutate: saveAiFood, isSavingFood } = usePostAiFood()
 
     const savedFoodMap = new Map<string, string>(
         (savedFoods ?? [])?.map((item) => [
@@ -172,8 +172,7 @@ export default function AiMenu() {
             {recommendation && (
                 <div className="mt-5 grid grid-cols-1 gap-3">
                     {recommendation.meals.map((food) => {
-                        const savedFoodId = savedFoodMap.get(getRecommendFoodKey(food))
-                        const isSaved = Boolean(savedFoodId)
+                        const isSaved = savedFoodMap.has(getRecommendFoodKey(food)) || isSavingFood({ ...food, unit: food.amount })
                         const caloriePercent = remain.calorie > 0 ? Math.min((food.calorie / remain.calorie) * 100, 100) : 100
                         const proteinPercent = remain.protein > 0 ? Math.min((food.protein / remain.protein) * 100, 100) : 100
                         return (

@@ -3,7 +3,7 @@ import { MutationKey, useMutation, UseMutationOptions, useQueryClient } from '@t
 
 // 같은 대상의 요청이 끝나기 전에 다시 누른 것을 무시하는 useMutation.
 // onSuccess가 invalidateQueries를 return하면 화면이 새로 바뀔 때까지 무시한다.
-const useMutationOnce = <TData, TVariables>(options: UseMutationOptions<TData, Error, TVariables> & { mutationKey: MutationKey }) => {
+const useMutationOnce = <TData, TVariables, TContext>(options: UseMutationOptions<TData, Error, TVariables, TContext> & { mutationKey: MutationKey }) => {
     const queryClient = useQueryClient()
     const mutation = useMutation(options)
 
