@@ -17,7 +17,9 @@ describe('userInfoContext', () => {
       allergies: ['땅콩', '우유'],
       dislikedFoods: ['오이'],
       preferredFoods: ['한식', '고단백'],
-      customRequest: '야채를 많이 추천해주세요'
+      customRequest: '야채를 많이 추천해주세요',
+      recentFoods: ['김치찌개', '닭가슴살'],
+      todayFoods: ['사과']
     })
 
     expect(result).toContain('성별: 남성')
@@ -32,6 +34,8 @@ describe('userInfoContext', () => {
     expect(result).toContain('오이')
     expect(result).toContain('한식, 고단백')
     expect(result).toContain('야채를 많이 추천해주세요')
+    expect(result).toContain('많이 먹은 순): 김치찌개, 닭가슴살')
+    expect(result).toContain('오늘 먹은 음식: 사과')
   })
 
   it('맞춤 설정이 비어있으면 없음으로 표시한다', () => {
@@ -48,13 +52,17 @@ describe('userInfoContext', () => {
       allergies: [],
       dislikedFoods: [],
       preferredFoods: [],
-      customRequest: ''
+      customRequest: '',
+      recentFoods: [],
+      todayFoods: []
     })
 
     expect(result).toContain('알레르기: 없음')
     expect(result).toContain('먹지 않는 음식: 없음')
     expect(result).toContain('선호 음식: 없음')
     expect(result).toContain('추가 요청사항: 없음')
+    expect(result).toContain('많이 먹은 순): 없음')
+    expect(result).toContain('오늘 먹은 음식: 없음')
   })
 
   it('recommendationCategory가 없으면 추천 방식 문구를 만들지 않는다', () => {
@@ -71,7 +79,9 @@ describe('userInfoContext', () => {
       allergies: [],
       dislikedFoods: [],
       preferredFoods: [],
-      customRequest: ''
+      customRequest: '',
+      recentFoods: [],
+      todayFoods: []
     })
 
     expect(result).not.toContain('추천 방식')
