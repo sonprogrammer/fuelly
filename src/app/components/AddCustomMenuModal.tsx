@@ -13,6 +13,9 @@ import { toast } from 'react-hot-toast'
 import { useAiFoodInfo } from "@/hooks/usePostAiFoodInfo";
 import { AddDailyMealReq } from "@/types/dailyMeal";
 import { createFoodRequestSchema } from "@/schemas/food/addNomalfood";
+import { FoodInfoRes } from "@/schemas/ai/foodNutrition/foodNutritionRes";
+import { getNutrition } from "@/lib/barcode-food";
+import { getAmountWeight, isGrams } from "@/lib/food-amount";
 interface ModalProps {
     open: boolean,
     onClose: () => void
@@ -31,6 +34,9 @@ export default function AddCustomMenuModal({ open, onClose, notice, initial, han
     const [protein, setProtein] = useState<string>(initial?.protein?.toString() ?? '')
     const [unit, setUnit] = useState<string>(initial?.unit ?? '')
     const [source, setSource] = useState<string>('')
+    // 자동으로 채운 값. 이름이나 숫자를 직접 고치면 비워서 다시 계산하지 않는다.
+    const [filled, setFilled] = useState<FoodInfoRes | null>(null)
+    const [unitFocused, setUnitFocused] = useState(false)
     const [alsoSaveNomal, setAlsoSaveNomal] = useState(false)
 
     const { getFoodInfo, isFetching} = useAiFoodInfo()
@@ -38,6 +44,9 @@ export default function AddCustomMenuModal({ open, onClose, notice, initial, han
 
 
     if (!open) return null;
+
+    const weight = filled && getAmountWeight(unit, filled)
+    const needsRefill = filled && !weight && !unitFocused && unit.trim() !== ''
 
     const getValidateFood = () =>{
         if(!calorie.trim() || !protein.trim()){
@@ -73,18 +82,30 @@ export default function AddCustomMenuModal({ open, onClose, notice, initial, han
             return
         }
 
-        const data  = await getFoodInfo(foodName)
+        const data  = await getFoodInfo(foodName, unit)
         
         
         if(!data) return 
 
-        setCalorie(data.calorie.toString())
-        setProtein(data.protein.toString())
-        setUnit(data.unit || '')
-        setSource(data.source || '')
+        fillNutrition(data, data.amount.weight)
+        setUnit(data.amount.text)
+        setSource(data.source ? `출처 : ${data.source}` : 'AI가 추정한 값이에요')
+        setFilled(data)
         
         
-        toast.success('AI 영양 정보 불러오기 성공')
+        toast.success('영양 정보를 채웠어요')
+    }
+
+    const fillNutrition = (food: FoodInfoRes, amount: number) => {
+        const nutrition = getNutrition(food, amount)
+        setCalorie(nutrition.calorie.toString())
+        setProtein(nutrition.protein?.toString() ?? '')
+    }
+
+    const handleUnitChange = (value: string) => {
+        setUnit(value)
+        const changed = filled && getAmountWeight(value, filled)
+        if (changed) fillNutrition(filled, changed.weight)
     }
 
 
@@ -139,12 +160,28 @@ export default function AddCustomMenuModal({ open, onClose, notice, initial, han
                                     <span className="mb-1.5 ml-1 block text-sm font-semibold">음식 이름</span>
                                     <Input
                                         type="text"
-                                        placeholder="예: 닭가슴살 샐러드"
+                                        placeholder="예: 교촌 허니콤보"
                                         value={foodName}
-                                        onChange={(e) => setFoodName(e.target.value)}
+                                        onChange={(e) => {
+                                            setFoodName(e.target.value)
+                                            setFilled(null)
+                                        }}
                                     />
                                 </label>
                             </div>
+                            <p className="ml-1 text-sm text-muted-foreground">브랜드까지 적으면 더 정확하게 찾아요</p>
+
+                            <label className="block">
+                                <span className="mb-1.5 ml-1 block text-sm font-semibold">제공량</span>
+                                <Input
+                                    type="text"
+                                    placeholder="예: 1마리, 1개, 250g"
+                                    value={unit}
+                                    onChange={(e) => handleUnitChange(e.target.value)}
+                                    onFocus={() => setUnitFocused(true)}
+                                    onBlur={() => setUnitFocused(false)}
+                                />
+                            </label>
 
                             <Button
                                 type="button"
@@ -169,7 +206,10 @@ export default function AddCustomMenuModal({ open, onClose, notice, initial, han
                                             type="number"
                                             placeholder="0"
                                             value={calorie}
-                                            onChange={(e) => setCalorie(e.target.value)}
+                                            onChange={(e) => {
+                                                setCalorie(e.target.value)
+                                                setFilled(null)
+                                            }}
                                             className="w-full min-w-0 bg-transparent text-[22px] font-extrabold min-[375px]:text-[28px] leading-tight tracking-tight outline-none placeholder:text-muted-foreground/50 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                                         />
                                         <span className="shrink-0 whitespace-nowrap text-sm font-bold text-muted-foreground min-[375px]:text-base">kcal</span>
@@ -185,28 +225,29 @@ export default function AddCustomMenuModal({ open, onClose, notice, initial, han
                                             type="number"
                                             placeholder="0"
                                             value={protein}
-                                            onChange={(e) => setProtein(e.target.value)}
+                                            onChange={(e) => {
+                                                setProtein(e.target.value)
+                                                setFilled(null)
+                                            }}
                                             className="w-full min-w-0 bg-transparent text-[22px] font-extrabold min-[375px]:text-[28px] leading-tight tracking-tight outline-none placeholder:text-muted-foreground/50 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                                         />
                                         <span className="shrink-0 whitespace-nowrap text-sm font-bold text-muted-foreground min-[375px]:text-base">g</span>
                                     </span>
                                 </label>
                             </div>
-
-                            <label className="block">
-                                <span className="mb-1.5 ml-1 block text-sm font-semibold">제공량</span>
-                                <Input
-                                    type="text"
-                                    placeholder="예: 100g 또는 1개"
-                                    value={unit}
-                                    onChange={(e) => setUnit(e.target.value)}
-                                />
-                            </label>
                         </div>
+
+                        {(needsRefill || (weight && !isGrams(unit))) && (
+                            <p className="mt-3 rounded-control bg-food-lemon px-4 py-3 text-sm font-semibold">
+                                {weight
+                                    ? `${unit.trim()} ${filled.base === 'g' ? '무게를' : '양을'} ${weight.estimated ? '약 ' : ''}${Math.round(weight.weight)}${filled.base === 'g' ? 'g으로' : 'ml로'} 계산했어요.${weight.estimated ? ' 다르면 제공량을 고쳐 주세요.' : ''}`
+                                    : 'AI 자동 채우기를 다시 누르면 바꾼 제공량에 맞게 채워 드려요.'}
+                            </p>
+                        )}
 
                         {source && 
                             <p className="text-muted-foreground mt-3 pl-2 text-sm">
-                                *출처 :{source}
+                                *{source}
                             </p>
                         }
 
