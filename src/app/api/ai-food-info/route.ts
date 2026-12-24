@@ -3,21 +3,12 @@ import Groq from "groq-sdk"
 import { userInfoFromToken } from "@/lib/userInfoFromToken";
 import { foodNutritionSystemPrompt } from "@/lib/ai/prompts/foodNutritionInfo";
 import { requestWithRetry } from "@/lib/ai/requestWithRetry";
-import { findDish, getBrandHint } from "@/lib/find-dish";
-import { findProcessedFood } from "@/lib/find-processed-food";
+import { getBrandHint } from "@/lib/find-dish";
+import { findOfficialFood } from "@/lib/find-official-food";
 import { getAmountWeight, isGrams } from "@/lib/food-amount";
 import { getWhole, toFoodInfo } from "@/lib/to-food-info";
 import { foodNutritionResSchema } from "@/schemas/ai/foodNutrition/foodNutritionRes";
 import { foodNutritionReqSchema } from "@/schemas/ai/foodNutrition/foodNutrionReq";
-
-const findOfficialFood = async (foodName: string) => {
-    try {
-        return findDish(foodName) ?? await findProcessedFood(foodName)
-    } catch (error) {
-        console.error('식약처 자료 조회 실패', error instanceof Error ? error.message : error)
-        return null
-    }
-}
 
 export async function POST(req: NextRequest) {
     const apiKey = process.env.GROQ_API_KEY

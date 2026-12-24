@@ -14,7 +14,8 @@ const AiSearchFoodSchema = new Schema(
     name: { type: String, required: true },
     calorie: { type: Number, required: true },
     protein: { type: Number, required: true },
-    unit: { type: String, required: true }
+    unit: { type: String, required: true },
+    source: { type: String }
   },
   { _id: false }
 )

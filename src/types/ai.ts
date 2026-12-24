@@ -45,6 +45,7 @@ export interface AiFood {
     calorie: number
     protein: number
     unit: string
+    source?: string | null
 }
 
 export interface AiSearchRes {
