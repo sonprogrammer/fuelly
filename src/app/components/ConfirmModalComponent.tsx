@@ -30,7 +30,7 @@ export function ConfirmModalComponent({ title, content, image, confirmLabel, pen
                 onClick={(e) => e.stopPropagation()}
                 className="relative w-[90%] max-w-[400px] rounded-sheet bg-card p-6 text-center text-foreground shadow-2xl"
             >
-                <Image src={image} alt="" width={192} height={192} className="mx-auto mb-3 size-24 object-contain" />
+                <Image src={image} alt="" width={256} height={256} className="mx-auto mb-3 size-32 object-contain" />
 
                 <h1 className="text-xl font-bold tracking-tight">
                     {title}
