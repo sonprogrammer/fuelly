@@ -7,6 +7,9 @@ import Image from 'next/image'
 import { useEffect, useMemo, useState } from 'react';
 import MenuItem from './MenuItem'
 import AddCustomMenuModal from './AddCustomMenuModal'
+import BarcodeFoodSheet from './BarcodeFoodSheet'
+import BarcodeScanner from './BarcodeScanner'
+import { useGetBarcodeFood } from '@/hooks/useGetBarcodeFood'
 import useGetNomalFoods from '@/hooks/useGetNomalFoods'
 import usePostFoodToDailyMeal from '@/hooks/usePostFoodToDailyMeal'
 import useToggleSaveFood from '@/hooks/useToggleSaveFood'
@@ -26,6 +29,8 @@ export default function AddNomalMenu() {
     const [modalOpen, setModalOpen] = useState<boolean>(false)
     const [tab, setTab] = useState('all')
     const [targetFood, setTargetFood] = useState<Food | null>(null)
+    const [scannerOpen, setScannerOpen] = useState(false)
+    const [barcode, setBarcode] = useState<string | null>(null)
     const user = useUserStore(state => state.user)
 
 
@@ -35,6 +40,7 @@ export default function AddNomalMenu() {
     const { mutate: saveDailyFoods, isPending: dailyPending } = usePostFoodToDailyMeal()
     const { mutate: toggleSave } = useToggleSaveFood()
     const { data: savedFoods } = useGetSavedFood()
+    const { data: barcodeFood, isPending: barcodePending, isError: barcodeError } = useGetBarcodeFood(barcode)
 
     useEffect(() => {
         const debounceHandleer = setTimeout(() => {
@@ -74,7 +80,20 @@ export default function AddNomalMenu() {
 
     const handleModalClose = () => {
         setModalOpen(false)
+        setBarcode(null)
     }
+
+    // 바코드를 읽는 순간 카메라를 닫고 제품을 찾는다
+    const handleBarcodeDetect = (code: string) => {
+        setScannerOpen(false)
+        setBarcode(code)
+    }
+
+    // 찾지 못한 제품은 직접 입력 창으로 이어 준다
+    const barcodeNotFound = barcode !== null && !barcodePending && !barcodeFood
+    const barcodeNotice = barcodeError
+        ? '지금은 제품을 찾을 수 없어요. 잠시 뒤 다시 하거나, 포장지에 적힌 숫자를 적어 주세요.'
+        : '아직 자료에 없는 제품이에요. 포장지에 적힌 숫자를 적어 주세요.'
 
 
     // !이름은 세이브지만 토글 기증임 좋아요 취소 등록 둘다 가능
@@ -145,11 +164,11 @@ export default function AddNomalMenu() {
                 }
             </div>
 
-            <div className="mb-3 flex gap-2">
+            <div className="@container mb-3 flex gap-2">
                 <button
                     onClick={() => setTab('all')}
                     aria-pressed={tab === 'all'}
-                    className={`min-h-11 rounded-full px-4 text-sm font-semibold transition-colors
+                    className={`min-h-11 shrink-0 rounded-full px-4 text-sm font-semibold transition-colors
                     ${tab === 'all' ? 'bg-foreground text-card' : 'bg-background text-muted-foreground hover:text-foreground'}`}
                 >
                     전체
@@ -160,13 +179,23 @@ export default function AddNomalMenu() {
                 <button
                     onClick={() => setTab('mine')}
                     aria-pressed={tab === 'mine'}
-                    className={`min-h-11 rounded-full px-4 text-sm font-semibold transition-colors
+                    className={`min-h-11 shrink-0 rounded-full px-4 text-sm font-semibold transition-colors
                     ${tab === 'mine' ? 'bg-foreground text-card' : 'bg-background text-muted-foreground hover:text-foreground'}`}
                 >
                     내 음식
                     <span className="ml-1.5">
                         {myFoodsCount}
                     </span>
+                </button>
+                <button
+                    type="button"
+                    aria-label="바코드로 음식 찾기"
+                    onClick={() => setScannerOpen(true)}
+                    className="ml-auto flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1 rounded-full bg-secondary px-2 text-sm font-bold text-secondary-foreground transition active:scale-95 @min-[290px]:pr-3.5"
+                >
+                    <Image src="/icons/barcode.svg" alt="" width={60} height={60} className="size-7" />
+                    {/* 자리가 좁으면 그림만 보여 준다 */}
+                    <span className="hidden @min-[290px]:inline">바코드</span>
                 </button>
             </div>
 
@@ -221,9 +250,30 @@ export default function AddNomalMenu() {
                 </div>
             )}
 
-            {modalOpen && (
+            {scannerOpen && (
+                <BarcodeScanner
+                    onDetect={handleBarcodeDetect}
+                    onManual={() => {
+                        setScannerOpen(false)
+                        handleModalOpenClick()
+                    }}
+                    onClose={() => setScannerOpen(false)}
+                />
+            )}
+
+            {barcode !== null && !barcodeNotFound && (
+                <BarcodeFoodSheet
+                    food={barcodeFood}
+                    onClose={handleModalClose}
+                    handleSaveDaily={handleSaveDaily}
+                    dailyPending={dailyPending}
+                />
+            )}
+
+            {(modalOpen || barcodeNotFound) && (
                 <AddCustomMenuModal
-                    open={modalOpen}
+                    open
+                    notice={barcodeNotFound ? barcodeNotice : undefined}
                     onClose={handleModalClose}
                     handleSaveDaily={handleSaveDaily}
                     handleSaveNomal={handleSaveNomal}

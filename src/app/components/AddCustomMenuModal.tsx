@@ -16,13 +16,14 @@ import { createFoodRequestSchema } from "@/schemas/food/addNomalfood";
 interface ModalProps {
     open: boolean,
     onClose: () => void
+    notice?: string
     handleSaveNomal: (food: FoodInfo) => void
     addNomalFoodPending: boolean
     handleSaveDaily: (food: AddDailyMealReq, alsoSaveNomal: boolean) => void
     dailyPending: boolean
 }
 
-export default function AddCustomMenuModal({ open, onClose, handleSaveDaily, dailyPending, handleSaveNomal, addNomalFoodPending }: ModalProps) {
+export default function AddCustomMenuModal({ open, onClose, notice, handleSaveDaily, dailyPending, handleSaveNomal, addNomalFoodPending }: ModalProps) {
 
     const [foodName, setFoodName] = useState<string>('')
     const [calorie, setCalorie] = useState<string>('')
@@ -125,6 +126,10 @@ export default function AddCustomMenuModal({ open, onClose, handleSaveDaily, dai
                                 <X aria-hidden="true" className="size-6" />
                             </button>
                         </div>
+
+                        {notice && (
+                            <p className="mb-4 rounded-control bg-food-lemon px-4 py-3 text-sm font-semibold">{notice}</p>
+                        )}
 
                         <div className="space-y-3">
                             <div className="flex items-end gap-3">
