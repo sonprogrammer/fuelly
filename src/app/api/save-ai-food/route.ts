@@ -36,17 +36,17 @@ export async function POST(req: NextRequest) {
             unit
         })
 
-        await savedModel.create({
+        const { _id, savedUser } = await savedModel.create({
             savedUser: userInfo.objectId,
             foodId: food._id
         })
 
-        return NextResponse.json({message: 'success'}, {status:200})
+        return NextResponse.json({message: 'success', savedFood: { _id, savedUser, food }}, {status:200})
 
 
     }catch(err){    
         console.log('err', err)
-        return NextResponse.json({message: 'internal server erorer'}, {status: 5000})
+        return NextResponse.json({message: 'internal server erorer'}, {status: 500})
 
     }
 }
