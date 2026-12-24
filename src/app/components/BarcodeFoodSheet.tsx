@@ -13,13 +13,14 @@ import { useState } from 'react'
 import { toast } from 'react-hot-toast'
 
 interface Props {
+    code: string
     food?: BarcodeFood | null // 아직 찾는 중이면 비어 있다
     onClose: () => void
     handleSaveDaily: (food: AddDailyMealReq, alsoSaveNomal: boolean) => void
     dailyPending: boolean
 }
 
-export default function BarcodeFoodSheet({ food, onClose, handleSaveDaily, dailyPending }: Props) {
+export default function BarcodeFoodSheet({ code, food, onClose, handleSaveDaily, dailyPending }: Props) {
     return (
         <div
             data-vaul-no-drag
@@ -50,7 +51,7 @@ export default function BarcodeFoodSheet({ food, onClose, handleSaveDaily, daily
                 </div>
 
                 {food
-                    ? <AmountForm food={food} handleSaveDaily={handleSaveDaily} dailyPending={dailyPending} />
+                    ? <AmountForm code={code} food={food} handleSaveDaily={handleSaveDaily} dailyPending={dailyPending} />
                     : (
                         <div className="grid h-40 place-items-center">
                             <Loader2 className="size-8 animate-spin text-primary-text" />
@@ -61,7 +62,7 @@ export default function BarcodeFoodSheet({ food, onClose, handleSaveDaily, daily
     )
 }
 
-function AmountForm({ food, handleSaveDaily, dailyPending }: { food: BarcodeFood } & Pick<Props, 'handleSaveDaily' | 'dailyPending'>) {
+function AmountForm({ code, food, handleSaveDaily, dailyPending }: { food: BarcodeFood } & Pick<Props, 'code' | 'handleSaveDaily' | 'dailyPending'>) {
     const options = getAmountOptions(food)
     const toInputs = (amount: number) => {
         const { calorie, protein } = getNutrition(food, amount)
@@ -165,7 +166,10 @@ function AmountForm({ food, handleSaveDaily, dailyPending }: { food: BarcodeFood
             </div>
 
             <p className="mt-2.5 px-1 text-sm text-muted-foreground">
-                {food.source} 자료 · 100{food.unit}당 {Math.round(food.calorie)}kcal
+                {/* Open Food Facts는 출처 링크와 이용 조건(ODbL)을 함께 보여 줘야 한다 */}
+                {food.source === 'Open Food Facts'
+                    ? <><a href={`https://world.openfoodfacts.org/product/${code}`} target="_blank" rel="noreferrer" className="underline underline-offset-4">Open Food Facts</a>(ODbL)</>
+                    : food.source} 자료 · 100{food.unit}당 {Math.round(food.calorie)}kcal
             </p>
 
             <label className="my-1.5 flex min-h-11 w-fit cursor-pointer items-center gap-2.5 px-1 font-semibold">
