@@ -3,7 +3,7 @@ import { BarcodeFood } from '@/schemas/food/barcodeFood'
 const round = (value: number) => Math.round(value * 10) / 10
 
 // 100g(100ml) 기준 영양정보를 먹은 양에 맞게 바꾼다
-export function getNutrition(food: BarcodeFood, amount: number) {
+export function getNutrition(food: Pick<BarcodeFood, 'calorie' | 'protein'>, amount: number) {
     return {
         calorie: Math.round((food.calorie * amount) / 100),
         protein: food.protein === null ? null : round((food.protein * amount) / 100)

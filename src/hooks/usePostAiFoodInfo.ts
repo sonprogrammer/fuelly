@@ -1,15 +1,15 @@
 
 import { axiosInstance } from "@/lib/axios";
-import { aiFoodInfoResSchema, FoodAiInfo } from "@/schemas/ai/foodNutrition/foodNutritionRes";
+import { foodInfoResSchema, FoodInfoRes } from "@/schemas/ai/foodNutrition/foodNutritionRes";
 import { useQueryClient } from "@tanstack/react-query";
 import { AxiosError } from "axios";
 import { useState } from "react";
 import toast from "react-hot-toast";
 
 
-const getAiFoodInfo = async (foodName: string) => {
-    const res = await axiosInstance.post<unknown>('/ai-food-info', { foodName })
-    return aiFoodInfoResSchema.parse(res.data)
+const getAiFoodInfo = async (foodName: string, amount: string) => {
+    const res = await axiosInstance.post<unknown>('/ai-food-info', { foodName, amount })
+    return foodInfoResSchema.parse(res.data)
 }
 
 
@@ -17,12 +17,12 @@ export function useAiFoodInfo() {
     const queryClient = useQueryClient()
     const [isFetching, setIsFetching] = useState(false)
 
-    const getFoodInfo = async (foodName: string) => {
+    const getFoodInfo = async (foodName: string, amount: string) => {
         const normalizedFoodName = foodName.trim().toLowerCase()
 
-        const queryKey = ['ai-food-info', normalizedFoodName]
+        const queryKey = ['ai-food-info', normalizedFoodName, amount.trim()]
 
-        const cached = queryClient.getQueryData<FoodAiInfo>(queryKey)
+        const cached = queryClient.getQueryData<FoodInfoRes>(queryKey)
 
         if (cached) {
             return cached
@@ -31,7 +31,7 @@ export function useAiFoodInfo() {
         try {
             setIsFetching(true)
 
-            const data = await getAiFoodInfo(normalizedFoodName)
+            const data = await getAiFoodInfo(normalizedFoodName, amount.trim())
             queryClient.setQueryData(queryKey, data)
             return data
         } catch(error){

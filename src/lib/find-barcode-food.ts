@@ -2,7 +2,7 @@ import { BarcodeFood, BarcodeFoodRes, barcodeFoodSchema } from '@/schemas/food/b
 
 // 바코드로 제품과 영양정보를 찾는다. 식약처 자료에 없으면 Open Food Facts에서 찾는다.
 
-type Row = Record<string, unknown>
+export type Row = Record<string, unknown>
 type Found = Pick<BarcodeFoodRes, 'food' | 'name'>
 
 const PRODUCT_URL = 'https://openapi.foodsafetykorea.go.kr/api'
@@ -49,49 +49,56 @@ const getProducts = async (code: string, key: string): Promise<Row[]> => {
     }
 }
 
-const getNutritionRows = async (reportNo: string, key: string): Promise<Row[]> => {
+export const getNutritionRows = async (query: Record<string, string>, limit: number): Promise<Row[]> => {
+    const key = process.env.DATA_GO_KR_API_KEY
+    if (!key) throw new Error('DATA_GO_KR_API_KEY가 필요합니다')
     // 인증키는 이미 인코딩된 것과 아닌 것 두 가지로 발급된다
     const serviceKey = key.includes('%') ? key : encodeURIComponent(key)
-    const data = await getJson(`${NUTRITION_URL}?serviceKey=${serviceKey}&pageNo=1&numOfRows=20&type=json&itemMnftrRptNo=${encodeURIComponent(reportNo)}`)
+    const data = await getJson(`${NUTRITION_URL}?serviceKey=${serviceKey}&pageNo=1&numOfRows=${limit}&type=json&${new URLSearchParams(query)}`)
     const { header, body } = data.response ?? data
 
     if (header?.resultCode === '03') return [] // 자료 없음
     if (header?.resultCode !== '00') throw new Error(`영양성분 자료 ${header?.resultCode ?? data.OpenAPI_ServiceResponse?.cmmMsgHeader?.returnReasonCode}`)
 
-    const items = body?.items?.item ?? body?.items ?? []
-    // 신고번호가 '번호/번호'로 묶여 있는 자료도 있다
-    return [items].flat().filter((item: Row) => String(item.itemMnftrRptNo).split('/').includes(reportNo))
+    return [body?.items?.item ?? body?.items ?? []].flat()
+}
+
+export const toFoodFromRow = (row: Row) => {
+    const base = parseAmount(row.nutConSrtrQua)
+    const calorie = toNumber(row.enerc)
+    if (!base || calorie === null) return null
+
+    const protein = toNumber(row.prot)
+    const total = parseAmount(row.foodSize)
+    return toBarcodeFood({
+        name: row.foodNm,
+        unit: base.unit,
+        calorie: (calorie * 100) / base.amount,
+        protein: protein === null ? null : (protein * 100) / base.amount,
+        total: total?.unit === base.unit ? total.amount : null,
+        source: '식품의약품안전처'
+    })
 }
 
 const findInFoodSafety = async (code: string): Promise<Found> => {
     const productKey = process.env.FOOD_SAFETY_API_KEY
-    const nutritionKey = process.env.DATA_GO_KR_API_KEY
-    if (!productKey || !nutritionKey) throw new Error('FOOD_SAFETY_API_KEY와 DATA_GO_KR_API_KEY가 필요합니다')
+    if (!productKey) throw new Error('FOOD_SAFETY_API_KEY가 필요합니다')
 
     const products = await getProducts(code, productKey)
     const names = products.map(product => product.PRDLST_NM)
     const reportNos = [...new Set(products.map(product => String(product.PRDLST_REPORT_NO)))]
-    const rows = (await Promise.all(reportNos.map(reportNo => getNutritionRows(reportNo, nutritionKey)))).flat()
+    const rows = (await Promise.all(reportNos.map(async reportNo => {
+        const found = await getNutritionRows({ itemMnftrRptNo: reportNo }, 20)
+        // 신고번호가 '번호/번호'로 묶여 있는 자료도 있다
+        return found.filter(row => String(row.itemMnftrRptNo).split('/').includes(reportNo))
+    }))).flat()
 
     // 이름이 같은 제품을 먼저, 그중 가장 최근 자료를 쓴다
     const priority = (row: Row) => (names.includes(row.foodNm) ? '1' : '0') + String(row.crtrYmd ?? '')
     rows.sort((a, b) => priority(b).localeCompare(priority(a)))
 
     for (const row of rows) {
-        const base = parseAmount(row.nutConSrtrQua)
-        const calorie = toNumber(row.enerc)
-        if (!base || calorie === null) continue
-
-        const protein = toNumber(row.prot)
-        const total = parseAmount(row.foodSize)
-        const food = toBarcodeFood({
-            name: row.foodNm,
-            unit: base.unit,
-            calorie: (calorie * 100) / base.amount,
-            protein: protein === null ? null : (protein * 100) / base.amount,
-            total: total?.unit === base.unit ? total.amount : null,
-            source: '식품의약품안전처'
-        })
+        const food = toFoodFromRow(row)
         if (food) return { food, name: food.name }
     }
     return { food: null, name: String(names[0] ?? '') || null }

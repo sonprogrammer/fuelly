@@ -9,7 +9,8 @@ function needRetry(err: unknown) {
   if (err instanceof Error && err.message === 'ai time out') return true
 
   if (err instanceof Groq.APIError) {
-    return err.status === 429 || (err.status >= 500 && err.status <= 504)
+    // 가끔 형식이 깨진 답(json_validate_failed)이 오는데, 다시 물으면 대부분 제대로 온다
+    return err.status === 429 || (err.status >= 500 && err.status <= 504) || err.message.includes('json_validate_failed')
   }
   return false
 }
