@@ -2,6 +2,7 @@
 
 import { FoodImage } from "@/app/components/FoodImage"
 import { Button } from "@/components/ui/button"
+import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
@@ -17,7 +18,7 @@ interface ModalProps {
     onClose: () => void
     handleSaveNomal: (food: FoodInfo) => void
     addNomalFoodPending: boolean
-    handleSaveDaily: (food: AddDailyMealReq) => void
+    handleSaveDaily: (food: AddDailyMealReq, alsoSaveNomal: boolean) => void
     dailyPending: boolean
 }
 
@@ -28,6 +29,7 @@ export default function AddCustomMenuModal({ open, onClose, handleSaveDaily, dai
     const [protein, setProtein] = useState<string>('')
     const [unit, setUnit] = useState<string>('')
     const [source, setSource] = useState<string>('')
+    const [alsoSaveNomal, setAlsoSaveNomal] = useState(false)
 
     const { getFoodInfo, isFetching} = useAiFoodInfo()
 
@@ -90,7 +92,7 @@ export default function AddCustomMenuModal({ open, onClose, handleSaveDaily, dai
         const food = getValidateFood()
         if(!food) return 
 
-        handleSaveDaily(food)
+        handleSaveDaily(food, alsoSaveNomal)
     }
 
     const handleOverlayClick = (e: React.MouseEvent) => {
@@ -146,7 +148,7 @@ export default function AddCustomMenuModal({ open, onClose, handleSaveDaily, dai
                                 variant="secondary"
                                 className="w-full"
                             >
-                                <Image src="/fuelly-doctor.webp" alt="" width={56} height={56} className="size-7 object-contain" />
+                                <Image src="/fuelly-expert-profile.webp" alt="" width={56} height={56} className="size-7 object-contain" />
                                 {isFetching ? '분석 중...' : 'AI 자동 채우기'}
                             </Button>
 
@@ -202,22 +204,31 @@ export default function AddCustomMenuModal({ open, onClose, handleSaveDaily, dai
                             </p>
                         }
 
-                        <div className="mt-6 flex flex-col gap-2">
+                        <label className="mt-3 flex min-h-11 w-fit cursor-pointer items-center gap-2.5 px-1 font-semibold">
+                            <Checkbox
+                                checked={alsoSaveNomal}
+                                onCheckedChange={(checked) => setAlsoSaveNomal(checked === true)}
+                                className="size-6"
+                            />
+                            내 음식에도 저장
+                        </label>
+
+                        <div className="mt-2 flex flex-col gap-1">
                             <Button
                                 onClick={handleDailyFoodSubmit}
                                 disabled={dailyPending}
                                 className="w-full"
                             >
-                                {dailyPending ? '추가 중...' : '오늘 식단에 바로 추가'}
+                                {dailyPending ? '추가 중...' : '오늘 식단에 추가'}
                             </Button>
-                            <Button
+                            <button
+                                type="button"
                                 onClick={handleNomalFoodSubmit}
                                 disabled={addNomalFoodPending}
-                                variant="neutral"
-                                className="w-full"
+                                className="min-h-11 cursor-pointer rounded-full text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground disabled:cursor-wait disabled:opacity-60"
                             >
-                                {addNomalFoodPending ? '저장 중...' : '자주 먹는 음식으로 저장'}
-                            </Button>
+                                {addNomalFoodPending ? '저장 중...' : '저장만 하기'}
+                            </button>
                         </div>
                     </motion.div>
                 </div>
