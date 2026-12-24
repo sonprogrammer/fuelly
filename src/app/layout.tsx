@@ -4,7 +4,7 @@ import QueryProviderWrapper from './components/QueryProviderWrapper'
 import LogoutComponent from './components/LogoutComponent'
 import NavbarComponent from './components/NavbarComponent'
 import HomeComponent from './components/HomeComponent'
-import { Toaster } from 'react-hot-toast'
+import AppToaster from './components/AppToaster'
 import KakaoScript from "@/app/components/KakaoScript";
 
 
@@ -91,19 +91,7 @@ export default function RootLayout({
         </main>
 
 
-        <Toaster
-          position="top-center"
-          reverseOrder={false}
-          toastOptions={{
-            style: {
-              background: 'var(--foreground)',
-              color: 'var(--card)',
-              borderRadius: 18,
-              padding: '10px 16px',
-              fontWeight: 600,
-            },
-          }}
-        />
+        <AppToaster />
 
         <NavbarComponent position="bottom" />
         <KakaoScript />

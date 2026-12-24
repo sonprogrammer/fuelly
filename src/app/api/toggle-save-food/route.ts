@@ -4,6 +4,7 @@ import savedModel from '@/models/savedModel'
 import { userInfoFromToken } from "@/lib/userInfoFromToken"
 import { toggleSaveReqSchema } from "@/schemas/food/toggleSaveFoodReq";
 import foodModel from "@/models/foodModel";
+import { getSavedFoodId } from "@/lib/saved-food-id";
 
 
 export async function POST(req: NextRequest) {
@@ -32,7 +33,8 @@ export async function POST(req: NextRequest) {
         })
 
         if (isAlreadySaved) {
-            await savedModel.deleteOne({ _id: isAlreadySaved._id, savedUser: userInfo.objectId })
+            // 예전에 중복으로 저장된 것이 있으면 함께 지운다
+            await savedModel.deleteMany({ savedUser: userInfo.objectId, foodId })
             return NextResponse.json({ message: '즐겨찾기 해제', isSaved: false }, { status: 200 })
         }
 
@@ -46,10 +48,16 @@ export async function POST(req: NextRequest) {
             )
         }
 
-        await savedModel.create({
-            savedUser: userInfo.objectId,
-            foodId
-        })
+        try {
+            await savedModel.create({
+                _id: getSavedFoodId(String(userInfo.objectId), foodId),
+                savedUser: userInfo.objectId,
+                foodId
+            })
+        } catch (err) {
+            // 요청이 겹쳐 이미 저장된 경우(11000)는 저장된 것으로 본다
+            if ((err as { code?: number }).code !== 11000) throw err
+        }
         return NextResponse.json({ message: '즐겨찾기 추가', isSaved: true }, { status: 200 })
 
 
