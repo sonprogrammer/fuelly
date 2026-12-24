@@ -1,4 +1,5 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query'
+import useMutationOnce from '@/hooks/useMutationOnce'
+import { useQueryClient } from '@tanstack/react-query'
 import { axiosInstance } from '@/lib/axios'
 import {  FoodInfo } from '@/types/food'
 import { toast } from 'react-hot-toast'
@@ -13,7 +14,8 @@ const postCustomFood = async (data: FoodInfo)=> {
 const usePostAddCustomFood = () => {
     const queryClient = useQueryClient()
     const user = useUserStore(state => state.user)
-    return useMutation({
+    return useMutationOnce({
+        mutationKey: ['addCustomFood'],
         mutationFn: postCustomFood,
         onSuccess: () => {
             queryClient.invalidateQueries({queryKey: ['nomalFoods', user?._id]})
