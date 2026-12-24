@@ -117,7 +117,7 @@ function FoodImagePicker({ name, onClose }: { name: string, onClose: () => void 
                                 image === current && 'ring-3 ring-primary-text ring-offset-2 ring-offset-card'
                             )}
                         >
-                            <Image src={`/food/${image}.png`} alt="" width={96} height={96} className="size-[70%]" />
+                            <Image src={`/food/${image}.webp`} alt="" width={96} height={96} unoptimized className="size-[70%]" />
                         </button>
                     ))}
                 </div>

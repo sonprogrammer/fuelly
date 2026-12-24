@@ -19,14 +19,14 @@ export function GoalEditModal({ onClose, recentGoal, recentHeight, recentWeight,
             key: 'goal',
             label: '목표',
             value: recentGoal ? goalMap[recentGoal] : '설정 필요',
-            image: `/food/${GOALS.find(({ label }) => label === recentGoal)?.image ?? 'bullseye'}.png`,
+            image: `/food/${GOALS.find(({ label }) => label === recentGoal)?.image ?? 'bullseye'}.webp`,
             tileClassName: 'bg-food-mint'
         },
         {
             key: 'height',
             label: '키',
             value: recentHeight ? `${recentHeight}cm` : '설정 필요',
-            image: '/food/straight_ruler.png',
+            image: '/food/straight_ruler.webp',
             tileClassName: 'bg-food-lemon'
         },
         {
@@ -40,7 +40,7 @@ export function GoalEditModal({ onClose, recentGoal, recentHeight, recentWeight,
             key: 'activity',
             label: '활동량',
             value: recentActivity ? activityMap[recentActivity] : '설정 필요',
-            image: `/food/${ACTIVITIES.find(({ label }) => label === recentActivity)?.image ?? 'running_shoe'}.png`,
+            image: `/food/${ACTIVITIES.find(({ label }) => label === recentActivity)?.image ?? 'running_shoe'}.webp`,
             tileClassName: 'bg-food-peach'
         }
     ] as const
@@ -101,7 +101,7 @@ export function GoalEditModal({ onClose, recentGoal, recentHeight, recentWeight,
                                     >
                                         <div className="flex items-center gap-3">
                                             <div className={`grid size-14 place-items-center rounded-[18px] ${item.tileClassName}`}>
-                                                <Image src={item.image} alt="" width={96} height={96} className="size-10" />
+                                                <Image src={item.image} alt="" width={96} height={96} unoptimized className="size-10" />
                                             </div>
                                             <div>
                                                 <p className="text-sm text-muted-foreground">{item.label}</p>

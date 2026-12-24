@@ -24,7 +24,7 @@ export function StatsMealsSection({ isPendingMeal, filteredData, CAL_LIMIT, PRO_
                 </div>
             ) : (
                 <div className="flex flex-col items-center py-8 text-center">
-                    <Image src="/food/fork_and_knife_with_plate.png" alt="" width={192} height={192} className="mb-3 size-24" />
+                    <Image src="/food/fork_and_knife_with_plate.webp" alt="" width={192} height={192} unoptimized className="mb-3 size-24" />
                     <p className="text-muted-foreground">해당 날짜 기록이 없습니다.</p>
                 </div>
             )}

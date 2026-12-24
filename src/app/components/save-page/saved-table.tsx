@@ -50,7 +50,7 @@ export function SavedTable({ className }: { className?: string }){
     if (!savedFoods || savedFoods.length === 0) {
         return (
             <div className={cn("flex flex-col items-center rounded-card bg-card px-5 py-14 text-center shadow-card", className)}>
-                <Image src="/food/red_heart.png" alt="" width={192} height={192} className="mb-4 size-24" />
+                <Image src="/food/red_heart.webp" alt="" width={192} height={192} unoptimized className="mb-4 size-24" />
                 <p className="text-lg font-bold">즐겨찾기한 음식이 없어요</p>
                 <p className="mt-0.5 text-sm text-muted-foreground">자주 먹는 음식을 즐겨찾기에 추가하고 간편하게 식단을 구성해 보세요</p>
             </div>

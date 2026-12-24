@@ -54,6 +54,6 @@ describe('getFoodImage', () => {
         const images = [...source.matchAll(/, '([a-z_]+)', 'bg-food/g)].map(([, image]) => image)
 
         expect(images.length).toBeGreaterThan(70)
-        expect(images.filter((image) => !existsSync(`public/food/${image}.png`))).toEqual([])
+        expect(images.filter((image) => !existsSync(`public/food/${image}.webp`))).toEqual([])
     })
 })

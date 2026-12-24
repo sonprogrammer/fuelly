@@ -102,7 +102,7 @@ export default function GoalModalComponent({ type, onClose, recentGoal, recentWe
             {type === 'height' && (
                 <section>
                     <div className="mx-auto mb-4 grid size-20 place-items-center rounded-[24px] bg-food-lemon">
-                        <Image src="/food/straight_ruler.png" alt="" width={112} height={112} className="size-14" />
+                        <Image src="/food/straight_ruler.webp" alt="" width={112} height={112} unoptimized className="size-14" />
                     </div>
                     <label className="flex items-baseline justify-center gap-1.5 rounded-card border-[3px] border-transparent bg-background px-5 py-3 transition-colors focus-within:border-ring">
                         <input
