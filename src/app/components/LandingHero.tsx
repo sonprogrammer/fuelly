@@ -81,7 +81,7 @@ export function LandingHero() {
                                 <span className="block font-semibold text-muted-foreground">{food.calorie}kcal</span>
                             </p>
                             <div className="absolute -bottom-1 h-3.5 w-16 bg-[radial-gradient(closest-side,rgb(60_20_4/0.45),transparent)]" />
-                            <Image src={`/food/${food.image}.png`} alt="" width={64} height={64} className="relative mt-1 size-14 min-[900px]:size-16" />
+                            <Image src={`/food/${food.image}.webp`} alt="" width={64} height={64} unoptimized className="relative mt-1 size-14 min-[900px]:size-16" />
                         </div>
                     </div>
                 ))}

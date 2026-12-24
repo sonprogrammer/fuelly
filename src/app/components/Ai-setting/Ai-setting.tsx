@@ -108,7 +108,7 @@ export function MyAiSetting() {
                         </li>
                         <li className="flex items-center gap-3.5 py-2.5">
                             <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-food-lemon">
-                                <Image src="/food/face_savoring_food.png" alt="" width={72} height={72} className="size-8" />
+                                <Image src="/food/face_savoring_food.webp" alt="" width={72} height={72} unoptimized className="size-8" />
                             </span>
                             <div className="min-w-0">
                                 <p className="text-sm text-muted-foreground">선호 음식</p>
