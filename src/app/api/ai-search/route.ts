@@ -11,6 +11,8 @@ import { validateAiSearchRequest } from '@/lib/ai/validation/aiSearchReq';
 import { isValidAiSearchRes } from '@/lib/ai/validation/aiSearchRes';
 import { requestWithRetry } from '@/lib/ai/requestWithRetry';
 import dbConnect from '@/lib/mongoose';
+import { findOfficialFood } from '@/lib/find-official-food';
+import { toSearchFood } from '@/lib/to-search-food';
 
 
 
@@ -115,9 +117,12 @@ export async function POST(req: NextRequest) {
                                         },
                                         unit: {
                                             type: 'string'
+                                        },
+                                        weight: {
+                                            type: 'number'
                                         }
                                     },
-                                    required: ['name', 'protein', 'calorie', 'unit'],
+                                    required: ['name', 'protein', 'calorie', 'unit', 'weight'],
                                     additionalProperties: false
                                 }
                             }
@@ -145,7 +150,9 @@ export async function POST(req: NextRequest) {
                 return NextResponse.json({message: 'Ai응답 형식이 올바르지 않습니다.'}, {status: 500})
             }
 
-            return NextResponse.json({ message: 'success', answer: parsedAnswer }, { status: 200 });
+            const foods = await Promise.all(parsedAnswer.foods.map(async food => toSearchFood(food, await findOfficialFood(food.name))))
+
+            return NextResponse.json({ message: 'success', answer: { ...parsedAnswer, foods } }, { status: 200 });
         } catch (parseError) {
             console.log('err', parseError)
             return NextResponse.json({ message: 'responding error' }, { status: 502 })

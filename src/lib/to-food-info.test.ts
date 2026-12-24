@@ -11,7 +11,7 @@ describe('toFoodInfo', () => {
             base: 'g', calorie: 261, protein: 12.11,
             whole: { weight: 223, estimated: false },
             amount: { text: '2개', weight: 446, estimated: false },
-            source: '식품의약품안전처 (맥도날드 빅맥 버거)',
+            source: '식품의약품안전처에서 공개한 영양성분 (맥도날드 빅맥 버거)',
         })
         expect(toFoodInfo('', bigmac, null)?.amount).toEqual({ text: '223g', weight: 223, estimated: false })
     })

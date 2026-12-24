@@ -33,7 +33,7 @@ const KIND = /(치킨|버거|피자|커피)$/
 const OPTIONAL = ['치킨', '버거', '피자', '커피', '카페', '아이스크림', '오리지널', '오리지날', '아이스', '핫']
 const SIZES: Record<string, string> = { tall: '톨', grande: '그란데', venti: '벤티' }
 
-const normalize = (text: string) => text.toLowerCase().replace(/[^a-z0-9가-힣]/g, '').replaceAll('까스', '가스')
+export const normalize = (text: string) => text.toLowerCase().replace(/[^a-z0-9가-힣]/g, '').replaceAll('까스', '가스').replaceAll('계란', '달걀')
 
 const required = (piece: Piece) => ({ ...piece, optional: false })
 
@@ -48,7 +48,7 @@ const toPieces = (text: string): Piece[] => text.split(/[\s_]+/).flatMap(word =>
 
 const toDish = (brand: string, row: DishRow): Dish => {
     // 이름은 '닭튀김_허니콤보 치킨', '커피_카페 아메리카노 아이스(ICED) (Tall)'처럼 되어 있다
-    const [first, ...others] = row[0].replace('_간편조리세트', '').replace(/아이스\(ICED\)/i, '아이스').replace(/핫\(HOT\)/i, '핫').split('_')
+    const [first, ...others] = row[0].replace(/_(간편조리세트|달걀만)/, '').replace(/아이스\(ICED\)/i, '아이스').replace(/핫\(HOT\)/i, '핫').split('_')
     const category = others.length > 0 ? first : ''
     const name = others.join(' ') || first
 
@@ -149,6 +149,8 @@ const getSimilarTotal = (dish: Dish, dishes: Dish[]) => {
 export interface OfficialFood extends BarcodeFood {
     // 전체 무게가 자료에 없을 때 대신 쓰는, 비슷한 메뉴의 무게
     similarTotal?: number | null
+    // 업체가 낸 제품 값이 아니라 일반적인 음식의 값
+    average?: boolean
 }
 
 export function findDish(foodName: string): OfficialFood | null {
@@ -170,6 +172,7 @@ export function findDish(foodName: string): OfficialFood | null {
         total,
         similarTotal: brandDish && !total ? getSimilarTotal(brandDish, brand.dishes) : null,
         source: '식품의약품안전처',
+        average: !dish.brand,
     }
 }
 

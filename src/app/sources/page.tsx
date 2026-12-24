@@ -32,6 +32,12 @@ const SOURCES = [
                 detail="식품의약품안전처, 공공데이터포털. 음식과 가게 메뉴의 칼로리와 단백질을 찾을 때 써요. 2026년 11월 25일 기준이에요."
             />,
             <Source
+                key="ingredient"
+                href="https://www.data.go.kr/data/15100065/standard.do"
+                name="전국통합식품영양성분정보(원재료성식품) 표준데이터"
+                detail="농촌진흥청·국립수산과학원·식품의약품안전처, 공공데이터포털. 과일, 고기 같은 재료의 칼로리와 단백질을 찾을 때 써요. 2026년 1월 13일 기준이에요."
+            />,
+            <Source
                 key="off"
                 href="https://world.openfoodfacts.org"
                 name="Open Food Facts"
