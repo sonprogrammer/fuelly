@@ -1,4 +1,4 @@
-import { Trash2, Plus, Heart } from 'lucide-react'
+import { Trash2, Plus, Minus, Heart } from 'lucide-react'
 import { EditableFoodImage } from '@/app/components/EditableFoodImage'
 import { Food } from '../../types/food'
 
@@ -7,7 +7,7 @@ type MenuItemData = Pick<Food, 'name' | 'calorie' |'protein' | 'unit'>
 
 interface MenuItemProps {
     item: MenuItemData
-    type: 'add' | 'delete'
+    type: 'add' | 'pick' | 'delete'
     add?: () => void
     dailyFoodDelete?: () => void
     handleSaveToggle?: () => void
@@ -15,9 +15,12 @@ interface MenuItemProps {
     isMine?: boolean
     foodDelete?: () => void
     count?: number;
+    // 여러 개 고르기에서 고른 개수
+    picked?: number
+    onPick?: (picked: number) => void
 }
 
-export default function MenuItem({ item, type, add, dailyFoodDelete, isSaved, handleSaveToggle, isMine, foodDelete, count }: MenuItemProps) {
+export default function MenuItem({ item, type, add, dailyFoodDelete, isSaved, handleSaveToggle, isMine, foodDelete, count, picked = 0, onPick }: MenuItemProps) {
 
     return (
         <div className="group flex items-center gap-3.5 py-2.5">
@@ -67,6 +70,30 @@ export default function MenuItem({ item, type, add, dailyFoodDelete, isSaved, ha
                             aria-label='식단추가'
                             onClick={add}
                             className='ml-1 grid size-11 cursor-pointer place-items-center rounded-full bg-secondary text-secondary-foreground transition hover:bg-primary hover:text-primary-foreground active:scale-95'
+                        >
+                            <Plus className="size-5" strokeWidth={2.5} />
+                        </button>
+                    </>
+                ) : type === 'pick' ? (
+                    <>
+                        {picked > 0 && (
+                            <>
+                                <button
+                                    type="button"
+                                    aria-label={`${item.name} 하나 빼기`}
+                                    onClick={() => onPick?.(picked - 1)}
+                                    className='grid size-11 cursor-pointer place-items-center rounded-full bg-muted transition hover:bg-border active:scale-95'
+                                >
+                                    <Minus className="size-5" strokeWidth={2.5} />
+                                </button>
+                                <span className="min-w-8 text-center text-lg font-extrabold" aria-live="polite">{picked}</span>
+                            </>
+                        )}
+                        <button
+                            type="button"
+                            aria-label={`${item.name} 담기`}
+                            onClick={() => onPick?.(picked + 1)}
+                            className={`grid size-11 cursor-pointer place-items-center rounded-full transition active:scale-95 ${picked > 0 ? 'bg-primary text-primary-foreground' : 'bg-secondary text-secondary-foreground hover:bg-primary hover:text-primary-foreground'}`}
                         >
                             <Plus className="size-5" strokeWidth={2.5} />
                         </button>

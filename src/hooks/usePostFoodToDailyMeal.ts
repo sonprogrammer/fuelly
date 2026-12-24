@@ -4,7 +4,7 @@ import toast from 'react-hot-toast'
 import { useUserStore } from '@/store/userStore'
 import { AddDailyMealReq } from '@/types/dailyMeal'
 
-const postFoodToDailyMeal = async (food: AddDailyMealReq) => {
+const postFoodToDailyMeal = async (food: AddDailyMealReq | AddDailyMealReq[]) => {
     const res = await axiosInstance.post('/addTo-today-meal', food)
     return res.data
     
