@@ -1,4 +1,5 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query'
+import useMutationOnce from '@/hooks/useMutationOnce'
+import { useQueryClient } from '@tanstack/react-query'
 import { axiosInstance } from '@/lib/axios'
 import { toast } from 'react-hot-toast'
 import { useUserStore } from '@/store/userStore'
@@ -13,10 +14,11 @@ const toggleSaveFood = async(foodId: string) => {
 const useToggleSaveFood = () => {
     const queryClient = useQueryClient()
     const user = useUserStore(state => state.user)
-    return useMutation({
+    return useMutationOnce({
+        mutationKey: ['toggleSaveFood'],
         mutationFn: toggleSaveFood,
         onSuccess: () => {
-            queryClient.invalidateQueries({ queryKey: ['savedFoods', user?._id] })
+            return queryClient.invalidateQueries({ queryKey: ['savedFoods', user?._id] })
         },
         onError: (error) => {
             console.error('토글 실패:', error)
