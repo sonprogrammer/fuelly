@@ -1,15 +1,21 @@
 
 import { Button } from "@/components/ui/button"
 import { motion } from "framer-motion";
+import Image from "next/image";
+
 interface ModalProps {
     title: string,
     content: string
+    image: string
+    confirmLabel: string
+    pendingLabel: string
+    variant?: "default" | "destructive"
     onConfirm: () => void
     onClose: () => void
     isPending?: boolean
 }
 
-export function ConfirmModalComponent({ title, content, onConfirm, onClose, isPending }: ModalProps) {
+export function ConfirmModalComponent({ title, content, image, confirmLabel, pendingLabel, variant = "destructive", onConfirm, onClose, isPending }: ModalProps) {
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50" onClick={onClose}>
@@ -22,13 +28,15 @@ export function ConfirmModalComponent({ title, content, onConfirm, onClose, isPe
                     ease: [0.22, 1, 0.36, 1]
                 }}
                 onClick={(e) => e.stopPropagation()}
-                className="relative w-[90%] max-w-[400px] rounded-sheet bg-card p-6 shadow-2xl"
+                className="relative w-[90%] max-w-[400px] rounded-sheet bg-card p-6 text-center text-foreground shadow-2xl"
             >
-                <h1 className="text-xl font-bold">
+                <Image src={image} alt="" width={192} height={192} className="mx-auto mb-3 size-24 object-contain" />
+
+                <h1 className="text-xl font-bold tracking-tight">
                     {title}
                 </h1>
 
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                <p className="mt-1.5 text-muted-foreground">
                     {content}
                 </p>
 
@@ -47,10 +55,10 @@ export function ConfirmModalComponent({ title, content, onConfirm, onClose, isPe
                         type="button"
                         onClick={onConfirm}
                         disabled={isPending}
-                        variant="destructive"
+                        variant={variant}
                         className="flex-1"
                     >
-                        {isPending ? '초기화 중...' : '초기화'}
+                        {isPending ? pendingLabel : confirmLabel}
                     </Button>
                 </div>
             </motion.div>
