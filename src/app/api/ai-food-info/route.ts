@@ -3,10 +3,21 @@ import Groq from "groq-sdk"
 import { userInfoFromToken } from "@/lib/userInfoFromToken";
 import { foodNutritionSystemPrompt } from "@/lib/ai/prompts/foodNutritionInfo";
 import { requestWithRetry } from "@/lib/ai/requestWithRetry";
+import { findDish, getBrandHint } from "@/lib/find-dish";
+import { findProcessedFood } from "@/lib/find-processed-food";
+import { getAmountWeight, isGrams } from "@/lib/food-amount";
+import { getWhole, toFoodInfo } from "@/lib/to-food-info";
 import { foodNutritionResSchema } from "@/schemas/ai/foodNutrition/foodNutritionRes";
 import { foodNutritionReqSchema } from "@/schemas/ai/foodNutrition/foodNutrionReq";
 
-
+const findOfficialFood = async (foodName: string) => {
+    try {
+        return findDish(foodName) ?? await findProcessedFood(foodName)
+    } catch (error) {
+        console.error('식약처 자료 조회 실패', error instanceof Error ? error.message : error)
+        return null
+    }
+}
 
 export async function POST(req: NextRequest) {
     const apiKey = process.env.GROQ_API_KEY
@@ -30,7 +41,7 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ message: res.error.issues[0].message ?? '요청 데이터가 올바르지 않습니다' })
     }
 
-    const { foodName } = res.data
+    const { foodName, amount } = res.data
     if (!foodName?.trim()) {
         return NextResponse.json(
             { error: '음식명을 입력해주세요.' },
@@ -38,7 +49,21 @@ export async function POST(req: NextRequest) {
         )
     }
 
-    const uesrContext = `분석할 음식명 : ${foodName}`
+    const official = await findOfficialFood(foodName)
+    // 전체 무게와 제공량을 모두 알면 AI에 묻지 않는다
+    const whole = getWhole(official)
+    if (whole && getAmountWeight(amount, { whole })) {
+        return NextResponse.json(toFoodInfo(amount, official, null))
+    }
+
+    const brandHint = official ? null : getBrandHint(foodName)
+    const uesrContext = [
+        `분석할 음식명 : ${foodName}`,
+        // g으로 적은 양은 그대로 계산하면 되므로 AI에 알리지 않는다
+        amount && !isGrams(amount) && `제공량 : ${amount}`,
+        whole && `전체 무게 : ${whole.weight}${official?.unit}`,
+        brandHint && `이 가게의 대표 메뉴 : ${brandHint}`
+    ].filter(Boolean).join('\n')
 
     try {
         const chatCompletion = await requestWithRetry(() => groq.chat.completions.create({
@@ -46,7 +71,8 @@ export async function POST(req: NextRequest) {
                 { role: 'user', content: uesrContext },
                 { role: 'system', content: foodNutritionSystemPrompt }
             ],
-            model: 'openai/gpt-oss-20b',
+            model: 'openai/gpt-oss-120b',
+            temperature: 0,
             response_format: {
                 type: 'json_schema',
                 json_schema: {
@@ -58,20 +84,27 @@ export async function POST(req: NextRequest) {
                             isFood: {
                                 type: 'boolean'
                             },
+                            base: {
+                                type: ['string', 'null'],
+                                enum: ['g', 'ml', null]
+                            },
                             calorie: {
                                 type: ['number', 'null']
                             },
                             protein: {
                                 type: ['number', 'null']
                             },
-                            unit: {
+                            wholeWeight: {
+                                type: ['number', 'null']
+                            },
+                            amount: {
                                 type: ['string', 'null']
                             },
-                            source: {
-                                type: ['string', 'null']
+                            amountWeight: {
+                                type: ['number', 'null']
                             }
                         },
-                        required: ['isFood', 'calorie', 'protein', 'unit', 'source'],
+                        required: ['isFood', 'base', 'calorie', 'protein', 'wholeWeight', 'amount', 'amountWeight'],
                         additionalProperties: false
                     }
                 }
@@ -102,18 +135,18 @@ export async function POST(req: NextRequest) {
         const data = res.data
 
 
-        if (!data.isFood) {
+        const info = toFoodInfo(amount, official, data.isFood ? data : null)
+        if (!info) {
             return NextResponse.json({ error: '올바른 음식명을 입력해주세요.' }, { status: 400 })
         }
 
-        return NextResponse.json({
-            calorie: data.calorie,
-            protein: data.protein,
-            unit: data.unit,
-            source: data.source
-        })
+        return NextResponse.json(info)
     } catch (error) {
         console.error(error)
+        // AI가 답하지 않아도 식약처 자료만으로 계산할 수 있으면 그 값을 준다
+        const info = toFoodInfo(amount, official, null)
+        if (info) return NextResponse.json(info)
+
         if (error instanceof Groq.APIError && error.status === 429) {
             return NextResponse.json(
                 { message: 'AI 사용량 한도에 도달했습니다. 잠시 후 다시 시도해주세요.' },
