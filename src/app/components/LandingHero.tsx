@@ -31,10 +31,10 @@ export function LandingHero() {
     return (
         <div
             aria-hidden="true"
-            className="relative min-h-[224px] flex-1 overflow-hidden [--runner:clamp(140px,min(54vw,100dvh-500px),300px)] min-[900px]:[--runner:clamp(220px,24vw,340px)]"
+            className="relative min-h-[224px] flex-1 overflow-hidden min-[900px]:absolute min-[900px]:inset-0 [--runner:clamp(140px,min(54vw,100dvh-500px),300px)] min-[900px]:[--runner:clamp(220px,24vw,340px)]"
         >
             {/* 발이 닿는 지점. 트랙, 음식, 캐릭터의 위치 기준 */}
-            <div className="absolute bottom-[74px] left-[34%] min-[900px]:bottom-[27%] min-[900px]:left-[25%]">
+            <div className="absolute bottom-[74px] left-[34%] min-[900px]:bottom-[27%] min-[900px]:left-[22%]">
                 <Image
                     src="/landing-track.svg"
                     alt=""
@@ -48,16 +48,18 @@ export function LandingHero() {
 
                 <div className="absolute -left-[calc(var(--runner)*0.42)] -top-3 h-6 w-[calc(var(--runner)*0.84)] bg-[radial-gradient(closest-side,rgb(60_20_4/0.5),rgb(60_20_4/0.28)_55%,transparent)]" />
 
-                <div className="absolute bottom-0 -left-[calc(var(--runner)*0.42)] animate-hero-run motion-reduce:animate-none">
-                    <Image
-                        src="/fuelly-character.webp"
+                {/* 움직이는 그림이라 "동작 줄이기"에서는 멈춘 그림으로 바꾼다 */}
+                <picture>
+                    <source srcSet="/fuelly-run-still.webp" media="(prefers-reduced-motion: reduce)" />
+                    <img
+                        src="/fuelly-run.webp"
                         alt=""
-                        width={960}
-                        height={960}
-                        priority
-                        className="size-(--runner) max-w-none"
+                        width={446}
+                        height={419}
+                        fetchPriority="high"
+                        className="absolute -bottom-1 -left-[calc(var(--runner)*0.54)] h-auto w-[calc(var(--runner)*1.08)] max-w-none"
                     />
-                </div>
+                </picture>
 
                 {FOODS.map((food, i) => (
                     <div
@@ -85,7 +87,7 @@ export function LandingHero() {
                 ))}
             </div>
 
-            <p className="absolute left-[calc(34%+var(--runner)*0.54)] top-[max(8px,calc(100%-74px-var(--runner)*1.2))] rounded-2xl rounded-bl-md bg-card px-4 py-2.5 text-sm font-bold tabular-nums text-foreground dark:bg-muted min-[900px]:left-[calc(25%+var(--runner)*0.54)] min-[900px]:top-[max(8px,calc(73%-var(--runner)*1.2))] min-[900px]:px-5 min-[900px]:py-3.5 min-[900px]:text-xl">
+            <p className="absolute left-[calc(34%+var(--runner)*0.54)] top-[max(8px,calc(100%-74px-var(--runner)*1.2))] rounded-2xl rounded-bl-md bg-card px-4 py-2.5 text-sm font-bold tabular-nums text-foreground dark:bg-muted min-[900px]:left-[calc(22%+var(--runner)*0.54)] min-[900px]:top-[max(8px,calc(73%-var(--runner)*1.2))] min-[900px]:px-5 min-[900px]:py-3.5 min-[900px]:text-xl">
                 <span className="text-primary-text">{remain.toLocaleString()}kcal</span> 더<br />
                 먹어도 돼요!
             </p>
