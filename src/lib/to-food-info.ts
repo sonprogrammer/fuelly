@@ -13,11 +13,11 @@ export function toFoodInfo(amount: string, official: OfficialFood | null, ai: Ai
     const nutrition = official ?? (ai && { unit: ai.base, calorie: ai.calorie, protein: ai.protein, name: null })
     if (!nutrition) return null
 
-    const whole = getWhole(official) ?? (ai && { weight: ai.wholeWeight, estimated: true })
-    const text = amount || ai?.amount || (whole && `${whole.weight}${nutrition.unit}`)
+    const whole = getWhole(official) ?? (ai?.wholeWeight ? { weight: ai.wholeWeight, estimated: true } : null)
+    const text = amount || ai?.amount || (whole && `${whole.weight}${nutrition.unit}`) || (ai && `100${nutrition.unit}`)
     if (!text) return null
 
-    const weight = getAmountWeight(text, { whole }) ?? (ai && { weight: ai.amountWeight, estimated: true })
+    const weight = getAmountWeight(text, { whole }) ?? (ai?.amountWeight ? { weight: ai.amountWeight, estimated: true } : null)
     if (!weight) return null
 
     return {
