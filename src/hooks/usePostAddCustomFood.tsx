@@ -20,7 +20,7 @@ const usePostAddCustomFood = () => {
         },
         onError: (err) => {
             console.error('err', err)
-            toast.error('err occured')
+            toast.error('내 음식에 저장하지 못했어요. 잠시 후 다시 시도해주세요.')
         }
     })
 }

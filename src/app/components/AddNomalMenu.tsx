@@ -95,16 +95,18 @@ export default function AddNomalMenu() {
         saveNomalFood(food, {
             onSuccess: () => {
                 handleModalClose()
-                toast.success(`${food.name}이(가) 일반 음식에 추가되었습니다!`)
+                toast.success(`${food.name}이(가) 내 음식에 저장되었습니다!`)
             },
         });
     };
 
-    const handleSaveDaily = (food: AddDailyMealReq) => {
+    const handleSaveDaily = (food: AddDailyMealReq, alsoSaveNomal = false) => {
         saveDailyFoods(food, {
             onSuccess: () => {
                 handleModalClose()
                 toast.success(`${food.name}이(가) 식단에 추가되었습니다!`)
+                // 식단에 들어간 뒤에만 저장한다. 저장만 실패하면 훅이 따로 알려 준다.
+                if (alsoSaveNomal) handleSaveNomal(food)
             },
         });
     };
@@ -161,7 +163,7 @@ export default function AddNomalMenu() {
                     className={`min-h-11 rounded-full px-4 text-sm font-semibold transition-colors
                     ${tab === 'mine' ? 'bg-foreground text-card' : 'bg-background text-muted-foreground hover:text-foreground'}`}
                 >
-                    내가 추가한 목록
+                    내 음식
                     <span className="ml-1.5">
                         {myFoodsCount}
                     </span>

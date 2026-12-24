@@ -44,6 +44,9 @@ export function AiSettingResetBtn({disabled}: AiSettingResetBtnProps) {
 
             {modalOpen && (
                 <ConfirmModalComponent
+                    image="/fuelly-expert.webp"
+                    confirmLabel="초기화"
+                    pendingLabel="초기화 중..."
                     title="AI 맞춤 설정 초기화"
                     content="알레르기, 먹지 않는 음식, 선호 음식, 추가 요청사항을 모두 초기화할까요?"
                     onConfirm={handleReset}
