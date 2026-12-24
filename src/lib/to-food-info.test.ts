@@ -37,6 +37,12 @@ describe('toFoodInfo', () => {
         expect(toFoodInfo('', null, ai)?.amount).toEqual({ text: '1마리', weight: 650, estimated: true })
     })
 
+    it('AI가 양을 비워도 전체 무게나 100g으로 계산한다', () => {
+        const noAmount = { ...ai, amount: null, amountWeight: null }
+        expect(toFoodInfo('', null, { ...noAmount, wholeWeight: 150 })).toMatchObject({ calorie: 250, amount: { text: '150g', weight: 150 } })
+        expect(toFoodInfo('', null, { ...noAmount, wholeWeight: null })).toMatchObject({ calorie: 250, whole: null, amount: { text: '100g', weight: 100 } })
+    })
+
     it('AI 답이 없으면 g으로 적었을 때만 계산한다', () => {
         expect(toFoodInfo('250g', honey, null)?.amount.weight).toBe(250)
         expect(toFoodInfo('1마리', honey, null)).toBeNull()

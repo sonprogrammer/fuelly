@@ -9,9 +9,10 @@ export const foodNutritionResSchema = z.discriminatedUnion('isFood',[
         base: z.enum(['g', 'ml']),
         calorie: z.number().min(0),
         protein: z.number().min(0),
-        wholeWeight: weightSchema,
-        amount: z.string().trim().min(1),
-        amountWeight: weightSchema
+        // 반찬처럼 세는 단위가 없는 음식은 AI가 비워 보내기도 한다
+        wholeWeight: weightSchema.nullable(),
+        amount: z.string().trim().min(1).nullable(),
+        amountWeight: weightSchema.nullable()
     }),
     z.object({
         isFood: z.literal(false)
