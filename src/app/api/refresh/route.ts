@@ -52,7 +52,7 @@ export async function POST(req: NextRequest) {
             objectId: payload.objectId
         })
             .setProtectedHeader({ alg: 'HS256' })
-            .setExpirationTime('10s')
+            .setExpirationTime('5m')
             .setIssuedAt()
             .sign(JWT_SECRET)
 
@@ -111,12 +111,9 @@ export async function POST(req: NextRequest) {
     } catch (err) {
         console.error('refreshtoken error', err)
 
-        const res = NextResponse.json(
-            { success: false, message: '리프레시토큰 유효하지 않다' },
-            { status: 401 }
+        return NextResponse.json(
+            { success: false, message: '일시적으로 인증을 확인할 수 없습니다' },
+            { status: 503 }
         )
-        res.cookies.delete('fuellyRefreshToken')
-        console.error('리프레시토큰 검중 실패')
-        return res
     }
 }
