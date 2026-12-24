@@ -20,9 +20,11 @@ export function PolicyPage({ title, effectiveDate, sections }: PolicyPageProps) 
 
             <header className="mb-5 mt-2 px-1">
                 <h1 className="text-title font-bold tracking-tight">{title}</h1>
-                <p className="mt-1 text-sm text-muted-foreground">
-                    시행일: {effectiveDate}
-                </p>
+                {effectiveDate && (
+                    <p className="mt-1 text-sm text-muted-foreground">
+                        시행일: {effectiveDate}
+                    </p>
+                )}
             </header>
 
             <div className="space-y-8 rounded-card bg-card p-5 shadow-card lg:p-7">
