@@ -22,7 +22,7 @@ const FOOD_IMAGES: [RegExp, string, string][] = [
     [/부리또|브리또|부리토|케밥/, 'burrito', 'bg-food-mint'],
     [/파스타|스파게티|리조또/, 'spaghetti', 'bg-food-peach'],
     [/떡볶이|찌개|전골|국밥|스튜|찜|마라|탕$|(?<!떡|만둣|만두)국$|죽$/, 'pot_of_food', 'bg-food-peach'],
-    [/라면|라멘|국수|우동|소바|냉면|짜장|짬뽕|쫄면|떡국|만둣국|만두국/, 'steaming_bowl', 'bg-food-peach'],
+    [/면$|사발면|컵면|누들|짜파게티|라면|라멘|국수|우동|소바|냉면|짜장|짬뽕|쫄면|떡국|만둣국|만두국/, 'steaming_bowl', 'bg-food-peach'],
     [/만두|교자|딤섬/, 'dumpling', 'bg-food-lemon'],
     [/감자튀김|프렌치프라이|웨지감자/, 'french_fries', 'bg-food-pink'],
 
@@ -115,10 +115,24 @@ const FOOD_IMAGES: [RegExp, string, string][] = [
 
     // 밥
     [/현미|잡곡/, 'cooked_rice', 'bg-food-mint [&>img]:sepia-[0.55] [&>img]:saturate-[0.8]'],
-    [/밥/, 'cooked_rice', 'bg-food-pink'],
+    [/밥|햇반/, 'cooked_rice', 'bg-food-pink'],
 ]
 
-export function getFoodImage(name: string): FoodImageInfo {
+// 직접 고를 수 있는 그림 목록. 규칙에 있는 그림을 한 번씩만 담고, 첫 낱말을 그림 이름으로 쓴다.
+export const FOOD_IMAGE_OPTIONS: (FoodImageInfo & { label: string })[] = [
+    ...new Map(
+        FOOD_IMAGES
+            .filter(([, , color]) => !color.includes('[&>img]')) // 두부, 현미밥처럼 색을 바꿔 쓰는 그림은 뺀다
+            .map(([keyword, image, color]) => [image, { image, color, label: keyword.source.replace(/\(\?<?[!=][^)]*\)/g, '').match(/[가-힣]+/)![0] }] as const)
+            .reverse() // 같은 그림이 여러 번 나오면 먼저 나온 규칙을 쓴다
+    ).values()
+].reverse().concat({ ...DEFAULT_IMAGE, label: '접시' })
+
+// 사용자가 고른 그림(picked)이 있으면 그 그림을 쓴다
+export function getFoodImage(name: string, picked?: string): FoodImageInfo {
+    const option = picked && FOOD_IMAGE_OPTIONS.find(({ image }) => image === picked)
+    if (option) return option
+
     const found = FOOD_IMAGES.find(([keyword]) => keyword.test(name))
 
     return found ? { image: found[1], color: found[2] } : DEFAULT_IMAGE

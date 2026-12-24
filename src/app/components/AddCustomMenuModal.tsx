@@ -1,6 +1,6 @@
 "use client";
 
-import { FoodImage } from "@/app/components/FoodImage"
+import { EditableFoodImage } from "@/app/components/EditableFoodImage"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
@@ -17,18 +17,19 @@ interface ModalProps {
     open: boolean,
     onClose: () => void
     notice?: string
+    initial?: Partial<FoodInfo>
     handleSaveNomal: (food: FoodInfo) => void
     addNomalFoodPending: boolean
     handleSaveDaily: (food: AddDailyMealReq, alsoSaveNomal: boolean) => void
     dailyPending: boolean
 }
 
-export default function AddCustomMenuModal({ open, onClose, notice, handleSaveDaily, dailyPending, handleSaveNomal, addNomalFoodPending }: ModalProps) {
+export default function AddCustomMenuModal({ open, onClose, notice, initial, handleSaveDaily, dailyPending, handleSaveNomal, addNomalFoodPending }: ModalProps) {
 
-    const [foodName, setFoodName] = useState<string>('')
-    const [calorie, setCalorie] = useState<string>('')
-    const [protein, setProtein] = useState<string>('')
-    const [unit, setUnit] = useState<string>('')
+    const [foodName, setFoodName] = useState<string>(initial?.name ?? '')
+    const [calorie, setCalorie] = useState<string>(initial?.calorie?.toString() ?? '')
+    const [protein, setProtein] = useState<string>(initial?.protein?.toString() ?? '')
+    const [unit, setUnit] = useState<string>(initial?.unit ?? '')
     const [source, setSource] = useState<string>('')
     const [alsoSaveNomal, setAlsoSaveNomal] = useState(false)
 
@@ -133,7 +134,7 @@ export default function AddCustomMenuModal({ open, onClose, notice, handleSaveDa
 
                         <div className="space-y-3">
                             <div className="flex items-end gap-3">
-                                <FoodImage name={foodName} className="w-[84px] rounded-[24px]" />
+                                <EditableFoodImage name={foodName} className="w-[84px] rounded-[24px]" showBadge />
                                 <label className="min-w-0 flex-1">
                                     <span className="mb-1.5 ml-1 block text-sm font-semibold">음식 이름</span>
                                     <Input

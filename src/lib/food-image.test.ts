@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { getFoodImage } from './food-image'
+import { FOOD_IMAGE_OPTIONS, getFoodImage } from './food-image'
 
 describe('getFoodImage', () => {
     it.each([
@@ -18,6 +18,7 @@ describe('getFoodImage', () => {
         ['참치김밥', 'rice_ball'], ['새우볶음밥', 'cooking'], ['콩나물국', 'pot_of_food'], ['치즈케이크', 'shortcake'], ['아이스크림', 'soft_ice_cream'],
         ['제육덮밥', 'curry_rice'], ['보쌈', 'meat_on_bone'], ['양배추', 'leafy_green'], ['타코야끼', 'fork_and_knife_with_plate'],
         ['허니버터칩', 'cookie'], ['바나나칩', 'banana'],
+        ['김치사발면', 'steaming_bowl'], ['불닭볶음면', 'steaming_bowl'], ['해물볶음', 'cooking'], ['햇반', 'cooked_rice'],
     ])('다른 음식 이름이 섞인 %s은(는) %s 그림을 쓴다', (name, image) => {
         expect(getFoodImage(name).image).toBe(image)
     })
@@ -27,6 +28,20 @@ describe('getFoodImage', () => {
         ['두부', 'butter'], ['우유', 'glass_of_milk'], ['그릭 요거트', 'bowl_with_spoon'], ['현미밥', 'cooked_rice'], ['고구마', 'roasted_sweet_potato'], ['바나나', 'banana'], ['아몬드', 'peanuts'],
     ])('기본 음식 %s의 그림은 그대로 %s이다', (name, image) => {
         expect(getFoodImage(name).image).toBe(image)
+    })
+
+    it('사용자가 고른 그림이 있으면 그 그림을 쓰고, 없는 그림이면 이름에 맞는 그림을 쓴다', () => {
+        expect(getFoodImage('김치', 'steaming_bowl').image).toBe('steaming_bowl')
+        expect(getFoodImage('김치', '없는 그림').image).toBe('leafy_green')
+    })
+
+    it('고를 수 있는 그림은 겹치지 않고, 규칙에 있는 그림을 모두 담는다', () => {
+        const options = FOOD_IMAGE_OPTIONS.map(({ image }) => image)
+        const source = readFileSync('src/lib/food-image.ts', 'utf8')
+        const images = [...source.matchAll(/, '([a-z_]+)', 'bg-food/g)].map(([, image]) => image)
+
+        expect(new Set(options).size).toBe(options.length)
+        expect(new Set(options)).toEqual(new Set([...images, 'fork_and_knife_with_plate']))
     })
 
     it('모르는 음식은 접시 그림을 쓴다', () => {

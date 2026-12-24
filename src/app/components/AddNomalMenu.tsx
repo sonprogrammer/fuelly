@@ -9,7 +9,7 @@ import MenuItem from './MenuItem'
 import AddCustomMenuModal from './AddCustomMenuModal'
 import BarcodeFoodSheet from './BarcodeFoodSheet'
 import BarcodeScanner from './BarcodeScanner'
-import { useGetBarcodeFood } from '@/hooks/useGetBarcodeFood'
+import { useGetBarcodeFood, useRememberBarcodeFood } from '@/hooks/useBarcodeFood'
 import useGetNomalFoods from '@/hooks/useGetNomalFoods'
 import usePostFoodToDailyMeal from '@/hooks/usePostFoodToDailyMeal'
 import useToggleSaveFood from '@/hooks/useToggleSaveFood'
@@ -40,7 +40,8 @@ export default function AddNomalMenu() {
     const { mutate: saveDailyFoods, isPending: dailyPending } = usePostFoodToDailyMeal()
     const { mutate: toggleSave } = useToggleSaveFood()
     const { data: savedFoods } = useGetSavedFood()
-    const { data: barcodeFood, isPending: barcodePending, isError: barcodeError } = useGetBarcodeFood(barcode)
+    const { data: barcodeResult, isPending: barcodePending, isError: barcodeError } = useGetBarcodeFood(barcode)
+    const { mutate: rememberBarcodeFood } = useRememberBarcodeFood()
 
     useEffect(() => {
         const debounceHandleer = setTimeout(() => {
@@ -90,10 +91,19 @@ export default function AddNomalMenu() {
     }
 
     // 찾지 못한 제품은 직접 입력 창으로 이어 준다
-    const barcodeNotFound = barcode !== null && !barcodePending && !barcodeFood
+    const barcodeNotFound = barcode !== null && !barcodePending && !barcodeResult?.food
     const barcodeNotice = barcodeError
-        ? '지금은 제품을 찾을 수 없어요. 잠시 뒤 다시 하거나, 포장지에 적힌 숫자를 적어 주세요.'
-        : '아직 자료에 없는 제품이에요. 포장지에 적힌 숫자를 적어 주세요.'
+        ? '지금은 제품을 찾을 수 없어요. 잠시 뒤 다시 찍거나, 포장지에 적힌 칼로리와 단백질을 적어 주세요.'
+        : barcodeResult?.mine
+            ? '지난번에 적은 내용이에요. 맞는지 확인하고 추가해 주세요.'
+            : '아직 영양정보가 없는 제품이에요. 포장지에 적힌 칼로리와 단백질을 적어 주세요. 한 번 적으면 다음부터 기억해요.'
+
+    // 자료에 없는 제품에 직접 적은 값은 다음에 같은 바코드를 찍을 때 다시 보여 준다
+    const rememberIfBarcode = ({ name, calorie, protein, unit }: FoodInfo) => {
+        if (barcode !== null && barcodeNotFound && !barcodeError) {
+            rememberBarcodeFood({ code: barcode, name, calorie, protein, unit })
+        }
+    }
 
 
     // !이름은 세이브지만 토글 기증임 좋아요 취소 등록 둘다 가능
@@ -114,6 +124,7 @@ export default function AddNomalMenu() {
         saveNomalFood(food, {
             onSuccess: () => {
                 handleModalClose()
+                rememberIfBarcode(food)
                 toast.success(`${food.name}이(가) 내 음식에 저장되었습니다!`)
             },
         });
@@ -123,6 +134,7 @@ export default function AddNomalMenu() {
         saveDailyFoods(food, {
             onSuccess: () => {
                 handleModalClose()
+                rememberIfBarcode(food)
                 toast.success(`${food.name}이(가) 식단에 추가되었습니다!`)
                 // 식단에 들어간 뒤에만 저장한다. 저장만 실패하면 훅이 따로 알려 준다.
                 if (alsoSaveNomal) handleSaveNomal(food)
@@ -263,7 +275,7 @@ export default function AddNomalMenu() {
 
             {barcode !== null && !barcodeNotFound && (
                 <BarcodeFoodSheet
-                    food={barcodeFood}
+                    food={barcodeResult?.food}
                     onClose={handleModalClose}
                     handleSaveDaily={handleSaveDaily}
                     dailyPending={dailyPending}
@@ -274,6 +286,7 @@ export default function AddNomalMenu() {
                 <AddCustomMenuModal
                     open
                     notice={barcodeNotFound ? barcodeNotice : undefined}
+                    initial={barcodeNotFound ? barcodeResult?.mine ?? { name: barcodeResult?.name ?? '' } : undefined}
                     onClose={handleModalClose}
                     handleSaveDaily={handleSaveDaily}
                     handleSaveNomal={handleSaveNomal}
