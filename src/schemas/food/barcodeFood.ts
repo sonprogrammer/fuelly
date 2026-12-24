@@ -1,3 +1,4 @@
+import { createFoodRequestSchema } from '@/schemas/food/addNomalfood'
 import { z } from 'zod'
 
 export const barcodeSchema = z.string().regex(/^(\d{8}|\d{13})$/, '바코드 숫자가 올바르지 않습니다')
@@ -13,7 +14,13 @@ export const barcodeFoodSchema = z.object({
 })
 
 export const barcodeFoodResSchema = z.object({
-    food: barcodeFoodSchema.nullable()
+    food: barcodeFoodSchema.nullable(),
+    name: z.string().nullable(), // 영양정보는 없지만 제품 이름은 아는 경우
+    mine: createFoodRequestSchema.nullable() // 지난번에 사용자가 직접 적은 값
 })
 
+export const myBarcodeFoodReqSchema = createFoodRequestSchema.extend({ code: barcodeSchema })
+
 export type BarcodeFood = z.infer<typeof barcodeFoodSchema>
+export type BarcodeFoodRes = z.infer<typeof barcodeFoodResSchema>
+export type MyBarcodeFoodReq = z.infer<typeof myBarcodeFoodReqSchema>
