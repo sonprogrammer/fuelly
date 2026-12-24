@@ -46,7 +46,7 @@ export async function POST(req: NextRequest) {
 
     }catch(err){    
         console.log('err', err)
-        return NextResponse.json({message: 'internal server erorer'}, {status: 5000})
+        return NextResponse.json({message: 'internal server erorer'}, {status: 500})
 
     }
 }
