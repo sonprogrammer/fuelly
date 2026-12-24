@@ -12,6 +12,7 @@ import { isValidAiSearchRes } from '@/lib/ai/validation/aiSearchRes';
 import { requestWithRetry } from '@/lib/ai/requestWithRetry';
 import dbConnect from '@/lib/mongoose';
 import { findOfficialFood } from '@/lib/find-official-food';
+import { getEatenFoods } from '@/lib/get-eaten-foods';
 import { toSearchFood } from '@/lib/to-search-food';
 
 
@@ -73,7 +74,8 @@ export async function POST(req: NextRequest) {
             allergies: user.aiPreference?.allergies ?? [],
             dislikedFoods: user.aiPreference?.dislikedFoods ?? [],
             preferredFoods: user.aiPreference?.preferredFoods ?? [],
-            customRequest: user.aiPreference?.customRequest ?? ''
+            customRequest: user.aiPreference?.customRequest ?? '',
+            ...await getEatenFoods(user._id)
         })
 
         const completion = await requestWithRetry(() => groq.chat.completions.create({

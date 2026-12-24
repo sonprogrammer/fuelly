@@ -8,6 +8,7 @@ import { activityMap } from '@/config/activity'
 import { getMealTime } from '@/utils/koreaMealTime'
 import { requestWithRetry } from '@/lib/ai/requestWithRetry'
 import dbConnect from '@/lib/mongoose'
+import { getEatenFoods } from '@/lib/get-eaten-foods'
 import { aiRecommendFoodReqSchema } from '@/schemas/ai/aiRecommendFood/aiRecommendReq'
 import { aiRecommendFoodResSchema } from '@/schemas/ai/aiRecommendFood/aiRecommendRes'
 
@@ -81,7 +82,8 @@ export async function POST(req: NextRequest) {
             allergies: userAllergies,
             dislikedFoods: userDislikedFoods,
             preferredFoods: userPreferredFoods,
-            customRequest: userReq
+            customRequest: userReq,
+            ...await getEatenFoods(user._id)
         })
         const completion = await requestWithRetry(() => groq.chat.completions.create({
             model: 'openai/gpt-oss-20b',
