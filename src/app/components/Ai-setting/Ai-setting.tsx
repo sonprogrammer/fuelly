@@ -25,7 +25,7 @@ export function MyAiSetting() {
         <section className="rounded-card bg-card p-5 shadow-card lg:p-6">
             <div className="flex items-center gap-3">
                 <Image
-                    src="/fuelly-doctor.webp"
+                    src="/fuelly-expert.webp"
                     width={96}
                     height={96}
                     alt=""
