@@ -5,6 +5,10 @@ import { LandingHero } from '@/app/components/LandingHero'
 import { TermBottomSheet } from '@/app/components/term-bottomsheet'
 import { useAgreementStore } from '@/store/agreementsStore'
 import { ChevronRight } from 'lucide-react'
+import localFont from 'next/font/local'
+
+// 주아(OFL)에서 아래 제목에 쓰는 글자만 담은 파일이다. 제목을 바꾸면 글꼴 파일도 다시 만들어야 한다.
+const titleFont = localFont({ src: '../fonts/jua-title.woff2', weight: '400' })
 
 export function LoginSection() {
 
@@ -28,9 +32,9 @@ export function LoginSection() {
                 {/* 데스크톱에서는 달리는 장면 위에 뜬 카드. 오른쪽 끝을 상단 메뉴와 맞춘다 */}
                 <div className="relative -mt-7 rounded-t-sheet bg-card px-6 pb-[max(16px,env(safe-area-inset-bottom))] pt-8 dark:bg-background min-[900px]:mb-16 min-[900px]:ml-auto min-[900px]:mr-[max(24px,calc((100%-1040px)/2))] min-[900px]:mt-0 min-[900px]:w-[min(42%,440px)] min-[900px]:rounded-[32px] min-[900px]:px-9 min-[900px]:pb-5 min-[900px]:pt-10 min-[900px]:shadow-2xl">
                     <div className="mx-auto w-full max-w-[440px]">
-                        <h1 className="text-[clamp(1.6875rem,2.6vw,2rem)] font-bold leading-[1.32] tracking-tight">
-                            먹은 것만 알려주세요<br />
-                            계산은 저희가 할게요
+                        <h1 className={`${titleFont.className} text-[clamp(1.9375rem,2.8vw,2.375rem)] leading-[1.35]`}>
+                            맛있게 드세요<br />
+                            <span className="text-primary-text">칼로리</span>는 저희가 셀게요
                         </h1>
 
                         <p className="mt-2.5 text-[17px] text-muted-foreground">
@@ -48,7 +52,7 @@ export function LoginSection() {
                                 </svg>
                                 카카오로 시작하기
                             </Button>
-                            <Button asChild variant="neutral" className="w-full">
+                            <Button asChild className="w-full">
                                 <a href="/login">로그인</a>
                             </Button>
                         </div>
