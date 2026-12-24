@@ -8,9 +8,11 @@ export const getWhole = (food: OfficialFood | null) => {
     return null
 }
 
+export const getSourceText = ({ source, average }: OfficialFood) => `${source}에서 공개한 ${average ? '평균 ' : ''}영양성분`
+
 // 식약처 자료에 있으면 그 칼로리를 쓰고, AI 답에서는 모르는 무게만 가져온다
 export function toFoodInfo(amount: string, official: OfficialFood | null, ai: AiFoodNutrition | null): FoodInfoRes | null {
-    const nutrition = official ?? (ai && { unit: ai.base, calorie: ai.calorie, protein: ai.protein, name: null })
+    const nutrition = official ?? (ai && { unit: ai.base, calorie: ai.calorie, protein: ai.protein })
     if (!nutrition) return null
 
     const whole = getWhole(official) ?? (ai?.wholeWeight ? { weight: ai.wholeWeight, estimated: true } : null)
@@ -26,6 +28,6 @@ export function toFoodInfo(amount: string, official: OfficialFood | null, ai: Ai
         protein: nutrition.protein,
         whole,
         amount: { text, ...weight },
-        source: nutrition.name && `식품의약품안전처 (${nutrition.name})`
+        source: official && `${getSourceText(official)} (${official.name})`
     }
 }

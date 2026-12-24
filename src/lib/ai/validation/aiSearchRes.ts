@@ -1,20 +1,9 @@
-import { aiSearchResponseSchema } from "@/schemas/ai/aiSearch/aiSearchRes"
+import { aiSearchAnswerSchema } from "@/schemas/ai/aiSearch/aiSearchRes"
+import { z } from "zod"
 
+export type AiSearchAnswer = z.infer<typeof aiSearchAnswerSchema>
 
-
-interface AiFood {
-  name: string
-  protein: number
-  calorie: number
-  unit: string
-}
-
-interface AiSearchResponse {
-  description: string
-  foods: AiFood[]
-}
-
-export function isValidAiSearchRes(data: unknown): data is AiSearchResponse {
-      return aiSearchResponseSchema.safeParse(data).success
+export function isValidAiSearchRes(data: unknown): data is AiSearchAnswer {
+      return aiSearchAnswerSchema.safeParse(data).success
 
 }
