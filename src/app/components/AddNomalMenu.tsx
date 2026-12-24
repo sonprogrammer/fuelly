@@ -2,7 +2,7 @@
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Search, Loader2, AlertCircle, RotateCcw, Plus, X } from 'lucide-react'
+import { Search, Loader2, AlertCircle, RotateCcw, Plus, X, ListChecks } from 'lucide-react'
 import Image from 'next/image'
 import { useEffect, useMemo, useState } from 'react';
 import MenuItem from './MenuItem'
@@ -31,6 +31,8 @@ export default function AddNomalMenu() {
     const [targetFood, setTargetFood] = useState<Food | null>(null)
     const [scannerOpen, setScannerOpen] = useState(false)
     const [barcode, setBarcode] = useState<string | null>(null)
+    // 여러 개 고르기에서 음식 id마다 고른 개수. 고르는 중이 아니면 null
+    const [picked, setPicked] = useState<Record<string, number> | null>(null)
     const user = useUserStore(state => state.user)
 
 
@@ -105,6 +107,21 @@ export default function AddNomalMenu() {
         }
     }
 
+
+    // 검색이나 탭으로 가려진 음식도 고른 그대로 유지한다
+    const pickedFoods = (data ?? []).filter(food => picked?.[food._id])
+    const pickedMeals = pickedFoods.flatMap(food => Array<Food>(picked?.[food._id] ?? 0).fill(food))
+    const pickedCalorie = Math.round(pickedMeals.reduce((sum, food) => sum + food.calorie, 0))
+
+    const handleSavePicked = () => {
+        saveDailyFoods(pickedMeals, {
+            onSuccess: () => {
+                setPicked(null)
+                const [first, ...others] = pickedFoods
+                toast.success(others.length ? `${first.name} 외 ${others.length}가지가 식단에 추가되었습니다!` : `${first.name}이(가) 식단에 추가되었습니다!`)
+            }
+        })
+    }
 
     // !이름은 세이브지만 토글 기증임 좋아요 취소 등록 둘다 가능
     const handleSaveToggle = (foodId: string) => {
@@ -235,6 +252,18 @@ export default function AddNomalMenu() {
 
             {!isPending && !isError && (
                 <div>
+                    <div className="flex min-h-11 items-center justify-between gap-3">
+                        <p className="text-sm text-muted-foreground">
+                            {picked ? '먹은 만큼 +를 눌러 담으세요' : '+를 누르면 바로 추가돼요'}
+                        </p>
+                        <button
+                            type="button"
+                            onClick={() => setPicked(picked ? null : {})}
+                            className="flex min-h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3 text-sm font-bold text-primary-text transition-colors hover:bg-muted"
+                        >
+                            {picked ? '취소' : <><ListChecks aria-hidden="true" className="size-5" />여러 개 고르기</>}
+                        </button>
+                    </div>
                     <div className="grid max-h-[var(--food-list-height,480px)] grid-cols-1 gap-x-6 overflow-y-auto md:grid-cols-2 lg:grid-cols-1">
                         {filteredFoods?.length === 0 ? (
                             <div className="col-span-full flex flex-col items-center py-8 text-center">
@@ -249,7 +278,9 @@ export default function AddNomalMenu() {
                                 <MenuItem
                                     key={foodId ?? food.name}
                                     item={food}
-                                    type="add"
+                                    type={picked ? 'pick' : 'add'}
+                                    picked={picked?.[foodId]}
+                                    onPick={count => setPicked({ ...picked, [foodId]: count })}
                                     add={() =>handleSaveDaily(food)}
                                     handleSaveToggle={() => handleSaveToggle(foodId)}
                                     isSaved={savedFoodIdSet.has(food._id)}
@@ -259,6 +290,14 @@ export default function AddNomalMenu() {
                             )})
                         )}
                     </div>
+                    {picked && (
+                        // 목록이 길어도 화면 아래에 붙어 있고, 하단 메뉴의 + 버튼과 겹치지 않게 아래를 비운다
+                        <div className="sticky bottom-[calc(-1*var(--sheet-bottom,0px))] -mb-[var(--sheet-bottom,20px)] bg-card pb-[max(var(--sheet-bottom,0px),32px)] pt-3">
+                            <Button onClick={handleSavePicked} disabled={pickedMeals.length === 0 || dailyPending} className="w-full">
+                                {dailyPending ? '추가 중...' : pickedMeals.length === 0 ? '먹은 음식을 골라 주세요' : `${pickedMeals.length}개, ${pickedCalorie.toLocaleString()}kcal 추가하기`}
+                            </Button>
+                        </div>
+                    )}
                 </div>
             )}
 

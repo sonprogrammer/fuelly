@@ -59,7 +59,7 @@ export default function AddFoodSheet() {
                 </div>
 
                 {/* 돌아왔을 때 검색어와 탭이 남아 있도록 숨기기만 한다 */}
-                <div className={cn("min-h-0 flex-1 overflow-y-auto px-5 pb-[calc(32px+env(safe-area-inset-bottom))] pt-1 [--food-list-height:none]", showSaved && "hidden")}>
+                <div className={cn("min-h-0 flex-1 overflow-y-auto px-5 pb-(--sheet-bottom) pt-1 [--food-list-height:none] [--sheet-bottom:calc(32px+env(safe-area-inset-bottom))]", showSaved && "hidden")}>
                     <AddMenu className="p-0 shadow-none lg:p-0" />
                 </div>
                 {showSaved && (
