@@ -27,7 +27,7 @@ export function SelectCard({ selected, title, description, image, tileClassName,
         >
             {image && (
                 <span className={cn("grid size-14 shrink-0 place-items-center rounded-[18px]", selected ? "bg-card" : tileClassName)}>
-                    <Image src={`/food/${image}.png`} alt="" width={96} height={96} className="size-10" />
+                    <Image src={`/food/${image}.webp`} alt="" width={96} height={96} unoptimized className="size-10" />
                 </span>
             )}
             <span className="min-w-0 flex-1">

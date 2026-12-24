@@ -156,7 +156,7 @@ export default function TodayMenuComponent() {
                         </div>
                     ) : dailyMeals.length === 0 ? (
                         <div className="flex flex-col items-center pb-4 pt-2 text-center">
-                            <Image src="/food/fork_and_knife_with_plate.png" alt="" width={192} height={192} className="mb-3 size-24" />
+                            <Image src="/food/fork_and_knife_with_plate.webp" alt="" width={192} height={192} unoptimized className="mb-3 size-24" />
                             <p className="text-lg font-bold">첫 끼를 기다리고 있어요</p>
                             <p className="mt-0.5 text-sm text-muted-foreground">먹은 음식을 추가하면 여기에 모여요</p>
                         </div>

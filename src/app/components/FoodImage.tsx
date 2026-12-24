@@ -23,7 +23,7 @@ export function PlainFoodImage({ name, picked, className }: Props & { picked?: s
 
     return (
         <span className={cn('grid aspect-square w-14 shrink-0 place-items-center rounded-[18px]', color, className)}>
-            <Image src={`/food/${image}.png`} alt="" width={96} height={96} className="size-[70%]" />
+            <Image src={`/food/${image}.webp`} alt="" width={96} height={96} unoptimized className="size-[70%]" />
         </span>
     )
 }

@@ -238,7 +238,7 @@ export default function AddNomalMenu() {
                     <div className="grid max-h-[var(--food-list-height,480px)] grid-cols-1 gap-x-6 overflow-y-auto md:grid-cols-2 lg:grid-cols-1">
                         {filteredFoods?.length === 0 ? (
                             <div className="col-span-full flex flex-col items-center py-8 text-center">
-                                <Image src="/food/fork_and_knife_with_plate.png" alt="" width={192} height={192} className="mb-3 size-24" />
+                                <Image src="/food/fork_and_knife_with_plate.webp" alt="" width={192} height={192} unoptimized className="mb-3 size-24" />
                                 <p className="text-lg font-bold">검색 결과가 없습니다</p>
                                 <p className="mt-0.5 text-sm text-muted-foreground">직접 입력으로 새 음식을 추가할 수 있어요</p>
                             </div>
