@@ -4,7 +4,8 @@ import { useState } from 'react';
 import { cn } from '@/lib/utils'
 import AiMenu from './AiMenu'
 import AddNomalMenu from './AddNomalMenu'
-import { ClipboardList, Sparkles } from 'lucide-react';
+import { AiChefIcon } from './AiChefIcon'
+import { ClipboardList } from 'lucide-react';
 
 export default function AddMenu({ className }: { className?: string }) {
     const [choice, setChoice] = useState<'manual' | 'ai' >('manual');
@@ -34,7 +35,7 @@ export default function AddMenu({ className }: { className?: string }) {
                         : 'text-muted-foreground hover:text-foreground'
                     }`}
                 >
-                    <Sparkles className="size-5" />
+                    <AiChefIcon className="size-5" />
                     AI 추천
                 </button>
             </div>
