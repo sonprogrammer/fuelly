@@ -4,6 +4,7 @@ import { EditableFoodImage } from '@/app/components/EditableFoodImage'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { getAmountOptions, getNutrition } from '@/lib/barcode-food'
+import { ComparedFood } from '@/lib/compare-foods'
 import { BarcodeFood } from '@/schemas/food/barcodeFood'
 import { createFoodRequestSchema } from '@/schemas/food/addNomalfood'
 import { AddDailyMealReq } from '@/types/dailyMeal'
@@ -18,9 +19,11 @@ interface Props {
     onClose: () => void
     handleSaveDaily: (food: AddDailyMealReq, alsoSaveNomal: boolean) => void
     dailyPending: boolean
+    // 둘 중 고르기에서 열면 저장하지 않고 고른 음식만 돌려준다
+    onPick?: (food: ComparedFood) => void
 }
 
-export default function BarcodeFoodSheet({ code, food, onClose, handleSaveDaily, dailyPending }: Props) {
+export default function BarcodeFoodSheet({ code, food, onClose, handleSaveDaily, dailyPending, onPick }: Props) {
     return (
         <div
             data-vaul-no-drag
@@ -38,7 +41,7 @@ export default function BarcodeFoodSheet({ code, food, onClose, handleSaveDaily,
             >
                 <div className="mb-3 flex items-center justify-between gap-2">
                     <h2 id="barcode-food-title" className="text-xl font-bold tracking-tight">
-                        {food ? '얼마나 드셨어요?' : '제품을 찾고 있어요'}
+                        {!food ? '제품을 찾고 있어요' : onPick ? '얼마나 드실 거예요?' : '얼마나 드셨어요?'}
                     </h2>
                     <button
                         type="button"
@@ -51,7 +54,7 @@ export default function BarcodeFoodSheet({ code, food, onClose, handleSaveDaily,
                 </div>
 
                 {food
-                    ? <AmountForm code={code} food={food} handleSaveDaily={handleSaveDaily} dailyPending={dailyPending} />
+                    ? <AmountForm code={code} food={food} handleSaveDaily={handleSaveDaily} dailyPending={dailyPending} onPick={onPick} />
                     : (
                         <div className="grid h-40 place-items-center">
                             <Loader2 className="size-8 animate-spin text-primary-text" />
@@ -62,7 +65,7 @@ export default function BarcodeFoodSheet({ code, food, onClose, handleSaveDaily,
     )
 }
 
-function AmountForm({ code, food, handleSaveDaily, dailyPending }: { food: BarcodeFood } & Pick<Props, 'code' | 'handleSaveDaily' | 'dailyPending'>) {
+function AmountForm({ code, food, handleSaveDaily, dailyPending, onPick }: { food: BarcodeFood } & Pick<Props, 'code' | 'handleSaveDaily' | 'dailyPending' | 'onPick'>) {
     const options = getAmountOptions(food)
     const toInputs = (amount: number) => {
         const { calorie, protein } = getNutrition(food, amount)
@@ -96,6 +99,10 @@ function AmountForm({ code, food, handleSaveDaily, dailyPending }: { food: Barco
         })
         if (!res.success) {
             toast.error(res.error.issues[0].message)
+            return
+        }
+        if (onPick) {
+            onPick({ ...res.data, source: `${food.source} 자료` })
             return
         }
         handleSaveDaily(res.data, alsoSaveNomal)
@@ -172,17 +179,19 @@ function AmountForm({ code, food, handleSaveDaily, dailyPending }: { food: Barco
                     : food.source} 자료 · 100{food.unit}당 {Math.round(food.calorie)}kcal
             </p>
 
-            <label className="my-1.5 flex min-h-11 w-fit cursor-pointer items-center gap-2.5 px-1 font-semibold">
-                <Checkbox
-                    checked={alsoSaveNomal}
-                    onCheckedChange={(checked) => setAlsoSaveNomal(checked === true)}
-                    className="size-6"
-                />
-                내 음식에도 저장
-            </label>
+            {!onPick && (
+                <label className="my-1.5 flex min-h-11 w-fit cursor-pointer items-center gap-2.5 px-1 font-semibold">
+                    <Checkbox
+                        checked={alsoSaveNomal}
+                        onCheckedChange={(checked) => setAlsoSaveNomal(checked === true)}
+                        className="size-6"
+                    />
+                    내 음식에도 저장
+                </label>
+            )}
 
-            <Button onClick={handleSubmit} disabled={dailyPending} className="w-full shrink-0">
-                {dailyPending ? '추가 중...' : '오늘 식단에 추가'}
+            <Button onClick={handleSubmit} disabled={dailyPending} className={onPick ? 'mt-4 w-full shrink-0' : 'w-full shrink-0'}>
+                {onPick ? '이 음식 고르기' : dailyPending ? '추가 중...' : '오늘 식단에 추가'}
             </Button>
         </>
     )
