@@ -6,7 +6,8 @@ import { differenceInYears } from 'date-fns'
 import { mealRecommendationSystemPrompt, userInfoContext } from '@/lib/ai/prompts/mealRecommendation'
 import { activityMap } from '@/config/activity'
 import { getMealTime } from '@/utils/koreaMealTime'
-import { requestWithRetry } from '@/lib/ai/requestWithRetry'
+import { getAiLimitMessage, getAiWaitSeconds } from '@/lib/ai/limit-ai-requests'
+import { groqOptions, requestWithRetry } from '@/lib/ai/requestWithRetry'
 import dbConnect from '@/lib/mongoose'
 import { getEatenFoods } from '@/lib/get-eaten-foods'
 import { aiRecommendFoodReqSchema } from '@/schemas/ai/aiRecommendFood/aiRecommendReq'
@@ -46,13 +47,18 @@ export async function POST(req: NextRequest) {
         if (!apiKey) {
             return NextResponse.json({ message: "AI 키확인" }, { status: 500 })
         }
-        const groq = new Groq({ apiKey })
+        const groq = new Groq({ apiKey, ...groqOptions })
 
         await dbConnect()
         const user = await userModel.findById(userInfo.objectId)
 
         if (!user) {
             return NextResponse.json({ message: '사용자 정보를 찾을 수 없습니다.' }, { status: 404 })
+        }
+
+        const waitSeconds = await getAiWaitSeconds(String(user._id))
+        if (waitSeconds) {
+            return NextResponse.json({ message: getAiLimitMessage(waitSeconds) }, { status: 429 })
         }
 
         const userAllergies = user.aiPreference?.allergies ?? []

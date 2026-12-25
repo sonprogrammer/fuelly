@@ -9,7 +9,8 @@ import {getMealTime}  from '@/utils/koreaMealTime';
 import { searchSystemPrompt } from '@/lib/ai/prompts/aiSearchPrompt';
 import { validateAiSearchRequest } from '@/lib/ai/validation/aiSearchReq';
 import { isValidAiSearchRes } from '@/lib/ai/validation/aiSearchRes';
-import { requestWithRetry } from '@/lib/ai/requestWithRetry';
+import { getAiLimitMessage, getAiWaitSeconds } from '@/lib/ai/limit-ai-requests';
+import { groqOptions, requestWithRetry } from '@/lib/ai/requestWithRetry';
 import dbConnect from '@/lib/mongoose';
 import { findOfficialFood } from '@/lib/find-official-food';
 import { getEatenFoods } from '@/lib/get-eaten-foods';
@@ -30,7 +31,7 @@ export async function POST(req: NextRequest) {
         if (!apiKey) {
             return NextResponse.json({ message: "AI 키확인" },{ status: 500 })
         }
-        const groq = new Groq({ apiKey })
+        const groq = new Groq({ apiKey, ...groqOptions })
         
     try {
         const body = await req.json()
@@ -56,6 +57,11 @@ export async function POST(req: NextRequest) {
         }
 
         const { prompt, remain } = validation.data
+
+        const waitSeconds = await getAiWaitSeconds(String(user._id))
+        if (waitSeconds) {
+            return NextResponse.json({ message: getAiLimitMessage(waitSeconds) }, { status: 429 })
+        }
 
         const age = differenceInYears(new Date(), new Date(user.birthDate))
 

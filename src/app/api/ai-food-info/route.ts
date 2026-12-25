@@ -2,7 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import Groq from "groq-sdk"
 import { userInfoFromToken } from "@/lib/userInfoFromToken";
 import { foodNutritionSystemPrompt } from "@/lib/ai/prompts/foodNutritionInfo";
-import { requestWithRetry } from "@/lib/ai/requestWithRetry";
+import { getAiLimitMessage, getAiWaitSeconds } from "@/lib/ai/limit-ai-requests";
+import { groqOptions, requestWithRetry } from "@/lib/ai/requestWithRetry";
 import { getBrandHint } from "@/lib/find-dish";
 import { findOfficialFood } from "@/lib/find-official-food";
 import { getAmountWeight, isGrams } from "@/lib/food-amount";
@@ -15,7 +16,7 @@ export async function POST(req: NextRequest) {
     if (!apiKey) {
         return NextResponse.json({ message: "AI 키확인" }, { status: 500 })
     }
-    const groq = new Groq({ apiKey })
+    const groq = new Groq({ apiKey, ...groqOptions })
 
 
     const userInfo = await userInfoFromToken(req)
@@ -45,6 +46,15 @@ export async function POST(req: NextRequest) {
     const whole = getWhole(official)
     if (whole && getAmountWeight(amount, { whole })) {
         return NextResponse.json(toFoodInfo(amount, official, null))
+    }
+
+    const waitSeconds = await getAiWaitSeconds(String(userInfo.objectId))
+    if (waitSeconds) {
+        // AI에 묻지 못해도 식약처 자료만으로 계산할 수 있으면 그 값을 준다
+        const info = toFoodInfo(amount, official, null)
+        return info
+            ? NextResponse.json(info)
+            : NextResponse.json({ message: getAiLimitMessage(waitSeconds) }, { status: 429 })
     }
 
     const brandHint = official ? null : getBrandHint(foodName)
