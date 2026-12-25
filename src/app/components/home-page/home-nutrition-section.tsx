@@ -6,6 +6,7 @@ import { ProgressBarSkeleton } from "@/app/components/ProgressBarSkeleton"
 import { Ring } from "@/app/components/Ring"
 import useGetDailyMeal from "@/hooks/useGetDailyMeal"
 import useRemainNutrition from "@/hooks/useRemainNutrition"
+import { getProteinGapText } from "@/lib/push/reminder-message"
 import { useUserStore } from "@/store/userStore"
 import Image from "next/image"
 
@@ -72,7 +73,7 @@ export function HomeNutritionSummary() {
                         : exceed.calorie > 0
                             ? '오늘은 넉넉히 먹었네요. 내일은 가볍게 시작해봐요'
                             : remain.protein > 0
-                                ? `단백질 ${remain.protein.toLocaleString()}g만 더 채우면 오늘 목표 달성!`
+                                ? getProteinGapText(remain.protein)
                                 : '오늘 단백질 목표 달성! 잘하셨어요'}
                 </p>
             )}
