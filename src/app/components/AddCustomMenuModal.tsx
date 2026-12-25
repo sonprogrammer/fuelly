@@ -16,6 +16,7 @@ import { createFoodRequestSchema } from "@/schemas/food/addNomalfood";
 import { FoodInfoRes } from "@/schemas/ai/foodNutrition/foodNutritionRes";
 import { getNutrition } from "@/lib/barcode-food";
 import { getAmountWeight, isGrams } from "@/lib/food-amount";
+import { ComparedFood } from "@/lib/compare-foods";
 interface ModalProps {
     open: boolean,
     onClose: () => void
@@ -25,9 +26,11 @@ interface ModalProps {
     addNomalFoodPending: boolean
     handleSaveDaily: (food: AddDailyMealReq, alsoSaveNomal: boolean) => void
     dailyPending: boolean
+    // 둘 중 고르기에서 열면 저장하지 않고 적은 음식만 돌려준다
+    onPick?: (food: ComparedFood) => void
 }
 
-export default function AddCustomMenuModal({ open, onClose, notice, initial, handleSaveDaily, dailyPending, handleSaveNomal, addNomalFoodPending }: ModalProps) {
+export default function AddCustomMenuModal({ open, onClose, notice, initial, handleSaveDaily, dailyPending, handleSaveNomal, addNomalFoodPending, onPick }: ModalProps) {
 
     const [foodName, setFoodName] = useState<string>(initial?.name ?? '')
     const [calorie, setCalorie] = useState<string>(initial?.calorie?.toString() ?? '')
@@ -115,6 +118,11 @@ export default function AddCustomMenuModal({ open, onClose, notice, initial, han
         const food = getValidateFood()
         if(!food) return 
 
+        if (onPick) {
+            // 채운 값을 직접 고쳤으면 출처를 적지 않는다
+            onPick({ ...food, source: filled ? filled.source ?? 'AI가 추정한 값이에요' : undefined })
+            return
+        }
         handleSaveDaily(food, alsoSaveNomal)
     }
 
@@ -138,7 +146,7 @@ export default function AddCustomMenuModal({ open, onClose, notice, initial, han
                         className="relative flex max-h-full w-full max-w-[420px] flex-col overflow-y-auto rounded-sheet bg-card p-6 shadow-2xl"
                     >
                         <div className="mb-5 flex items-center justify-between gap-2">
-                            <h2 className="text-xl font-bold tracking-tight">어떤 음식을 드셨어요?</h2>
+                            <h2 className="text-xl font-bold tracking-tight">{onPick ? '어떤 음식이 고민돼요?' : '어떤 음식을 드셨어요?'}</h2>
                             <button
                                 type="button"
                                 aria-label="닫기"
@@ -251,14 +259,16 @@ export default function AddCustomMenuModal({ open, onClose, notice, initial, han
                             </p>
                         }
 
-                        <label className="mt-3 flex min-h-11 w-fit cursor-pointer items-center gap-2.5 px-1 font-semibold">
-                            <Checkbox
-                                checked={alsoSaveNomal}
-                                onCheckedChange={(checked) => setAlsoSaveNomal(checked === true)}
-                                className="size-6"
-                            />
-                            내 음식에도 저장
-                        </label>
+                        {!onPick && (
+                            <label className="mt-3 flex min-h-11 w-fit cursor-pointer items-center gap-2.5 px-1 font-semibold">
+                                <Checkbox
+                                    checked={alsoSaveNomal}
+                                    onCheckedChange={(checked) => setAlsoSaveNomal(checked === true)}
+                                    className="size-6"
+                                />
+                                내 음식에도 저장
+                            </label>
+                        )}
 
                         <div className="mt-2 flex flex-col gap-1">
                             <Button
@@ -266,16 +276,18 @@ export default function AddCustomMenuModal({ open, onClose, notice, initial, han
                                 disabled={dailyPending}
                                 className="w-full"
                             >
-                                {dailyPending ? '추가 중...' : '오늘 식단에 추가'}
+                                {onPick ? '이 음식 고르기' : dailyPending ? '추가 중...' : '오늘 식단에 추가'}
                             </Button>
-                            <button
-                                type="button"
-                                onClick={handleNomalFoodSubmit}
-                                disabled={addNomalFoodPending}
-                                className="min-h-11 cursor-pointer rounded-full text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground disabled:cursor-wait disabled:opacity-60"
-                            >
-                                {addNomalFoodPending ? '저장 중...' : '저장만 하기'}
-                            </button>
+                            {!onPick && (
+                                <button
+                                    type="button"
+                                    onClick={handleNomalFoodSubmit}
+                                    disabled={addNomalFoodPending}
+                                    className="min-h-11 cursor-pointer rounded-full text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground disabled:cursor-wait disabled:opacity-60"
+                                >
+                                    {addNomalFoodPending ? '저장 중...' : '저장만 하기'}
+                                </button>
+                            )}
                         </div>
                     </motion.div>
                 </div>
