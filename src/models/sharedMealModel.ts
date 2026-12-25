@@ -11,6 +11,7 @@ export interface SharedMealFood {
 export interface SharedMeal {
     shareId: string
     displayName: string
+    date?: string // 예전에 공유한 식단에는 없다
     meals: SharedMealFood[]
     totalCalorie: number
     totalProtein: number
@@ -27,6 +28,7 @@ const sharedMealSchema = new mongoose.Schema<SharedMeal>({
         type: String,
         required: true
     },
+    date: String,
     meals: [
         {
             name: String,
