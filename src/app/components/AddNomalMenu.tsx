@@ -2,18 +2,24 @@
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Search, Loader2, AlertCircle, RotateCcw, Plus, X, ListChecks } from 'lucide-react'
+import { Search, Loader2, AlertCircle, RotateCcw, Plus, X, ListChecks, ChevronRight } from 'lucide-react'
 import Image from 'next/image'
 import { useEffect, useMemo, useState } from 'react';
 import MenuItem from './MenuItem'
+import { FoodImage } from './FoodImage'
 import AddCustomMenuModal from './AddCustomMenuModal'
 import BarcodeFoodSheet from './BarcodeFoodSheet'
 import BarcodeScanner from './BarcodeScanner'
+import { CompareFoodSheet, CompareSlots } from './CompareFoods'
 import { useGetBarcodeFood, useRememberBarcodeFood } from '@/hooks/useBarcodeFood'
 import useGetNomalFoods from '@/hooks/useGetNomalFoods'
 import usePostFoodToDailyMeal from '@/hooks/usePostFoodToDailyMeal'
 import useToggleSaveFood from '@/hooks/useToggleSaveFood'
 import useGetSavedFood from '@/hooks/useGetSavedFood'
+import useRemainNutrition from '@/hooks/useRemainNutrition'
+import { useAiFoodInfo } from '@/hooks/usePostAiFoodInfo'
+import { getNutrition } from '@/lib/barcode-food'
+import { ComparedFood } from '@/lib/compare-foods'
 import usePostAddCustomFood from '@/hooks/usePostAddCustomFood'
 import { Food, FoodInfo } from '@/types/food'
 import { toast } from 'react-hot-toast'
@@ -33,6 +39,11 @@ export default function AddNomalMenu() {
     const [barcode, setBarcode] = useState<string | null>(null)
     // 여러 개 고르기에서 음식 id마다 고른 개수. 고르는 중이 아니면 null
     const [picked, setPicked] = useState<Record<string, number> | null>(null)
+    // 둘 중 고르기에서 고른 음식. 고르는 중이 아니면 null
+    const [compared, setCompared] = useState<ComparedFood[] | null>(null)
+    const [compareOpen, setCompareOpen] = useState(false)
+    // 둘 중 고르기에서 직접 입력 창에 미리 채울 값
+    const [draft, setDraft] = useState<Partial<FoodInfo>>()
     const user = useUserStore(state => state.user)
 
 
@@ -44,6 +55,8 @@ export default function AddNomalMenu() {
     const { data: savedFoods } = useGetSavedFood()
     const { data: barcodeResult, isPending: barcodePending, isError: barcodeError } = useGetBarcodeFood(barcode)
     const { mutate: rememberBarcodeFood } = useRememberBarcodeFood()
+    const { isPending: nutritionPending } = useRemainNutrition(user)
+    const { getFoodInfo, isFetching: findingFood } = useAiFoodInfo()
 
     useEffect(() => {
         const debounceHandleer = setTimeout(() => {
@@ -78,6 +91,8 @@ export default function AddNomalMenu() {
 
 
     const handleModalOpenClick = () => {
+        // 둘 중 고르기에서는 검색하던 이름을 이어서 쓴다
+        setDraft(compared ? { name: searchQuery.trim() } : undefined)
         setModalOpen(true)
     }
 
@@ -123,6 +138,53 @@ export default function AddNomalMenu() {
         })
     }
 
+    const compareFull = compared?.length === 2
+    // 둘 중 고르기에서 찾는 음식이 목록에 없으면 값을 넣는 방법을 보여 준다
+    const compareNotFound = compared !== null && searchQuery.trim() !== '' && filteredFoods?.length === 0
+
+    const handleComparePick = (food: ComparedFood) => {
+        // 찾는 동안 취소했으면 넣지 않는다
+        setCompared(prev => prev && prev.length < 2 ? [...prev, food] : prev)
+        setSearchQuery('')
+    }
+
+    const handleComparePickFromModal = (food: ComparedFood) => {
+        handleModalClose()
+        rememberIfBarcode(food)
+        handleComparePick(food)
+    }
+
+    const handleCompareRemove = (index: number) => {
+        setCompared(prev => prev && prev.filter((_, i) => i !== index))
+    }
+
+    // 목록에 없는 음식의 칼로리를 공식 자료와 AI에서 찾는다
+    const handleCompareFind = async () => {
+        const name = searchQuery.trim()
+        const info = await getFoodInfo(name, '')
+        if (!info) return
+
+        const { calorie, protein } = getNutrition(info, info.amount.weight)
+        const unit = info.amount.text
+        // 자료에 단백질이 없으면 나머지를 채운 채로 직접 적게 한다
+        if (protein === null) {
+            setDraft({ name, calorie, unit })
+            setModalOpen(true)
+            return
+        }
+        handleComparePick({ name, calorie, protein, unit, source: info.source ?? 'AI가 추정한 값이에요' })
+    }
+
+    const handleEat = (food: ComparedFood) => {
+        saveDailyFoods(food, {
+            onSuccess: () => {
+                setCompareOpen(false)
+                setCompared(null)
+                toast.success(`${food.name}이(가) 식단에 추가되었습니다!`)
+            }
+        })
+    }
+
     // !이름은 세이브지만 토글 기증임 좋아요 취소 등록 둘다 가능
     const handleSaveToggle = (foodId: string) => {
         const isCurrentlySaved = savedFoodIdSet.has(foodId)
@@ -164,11 +226,12 @@ export default function AddNomalMenu() {
         <>
             <div className="mb-4 flex items-center justify-between gap-3">
                 <div>
-                    <h2 className="text-xl font-bold tracking-tight">뭐 드셨어요?</h2>
-                    <p className="text-sm text-muted-foreground">먹은 음식을 찾아서 추가하세요</p>
+                    <h2 className="text-xl font-bold tracking-tight">{compared ? '뭐 먹을지 고민돼요?' : '뭐 드셨어요?'}</h2>
+                    <p className="text-sm text-muted-foreground">{compared ? '두 개를 고르면 비교해 드려요' : '먹은 음식을 찾아서 추가하세요'}</p>
                 </div>
                 <Button
                     onClick={handleModalOpenClick}
+                    disabled={compareFull}
                     size="sm"
                     variant="secondary"
                     className="shrink-0"
@@ -177,6 +240,8 @@ export default function AddNomalMenu() {
                     직접 입력
                 </Button>
             </div>
+
+            {compared && <CompareSlots foods={compared} onRemove={handleCompareRemove} />}
 
             <div className="relative mb-3">
                 <Search className="absolute left-4 top-1/2 -translate-y-1/2 size-5 text-muted-foreground" />
@@ -220,7 +285,8 @@ export default function AddNomalMenu() {
                     type="button"
                     aria-label="바코드로 음식 찾기"
                     onClick={() => setScannerOpen(true)}
-                    className="ml-auto flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1 rounded-full bg-secondary px-2 text-sm font-bold text-secondary-foreground transition active:scale-95 @min-[290px]:pr-3.5"
+                    disabled={compareFull}
+                    className="ml-auto flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1 rounded-full bg-secondary px-2 text-sm font-bold text-secondary-foreground transition active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 @min-[290px]:pr-3.5"
                 >
                     <Image src="/icons/barcode.svg" alt="" width={60} height={60} className="size-7" />
                     {/* 자리가 좁으면 그림만 보여 준다 */}
@@ -252,20 +318,52 @@ export default function AddNomalMenu() {
 
             {!isPending && !isError && (
                 <div>
+                    {!picked && !compared && !nutritionPending && (
+                        <button
+                            type="button"
+                            onClick={() => setCompared([])}
+                            className="mb-1 flex min-h-14 w-full cursor-pointer items-center gap-3 rounded-control bg-secondary px-3 py-2 text-left font-bold text-secondary-foreground transition hover:bg-secondary/70 active:scale-[0.99]"
+                        >
+                            <span aria-hidden="true" className="flex shrink-0">
+                                <Image src="/food/cooking.webp" alt="" width={96} height={96} unoptimized className="size-8" />
+                                <Image src="/food/green_salad.webp" alt="" width={96} height={96} unoptimized className="-ml-1.5 size-8" />
+                            </span>
+                            <span className="flex-1">둘 중에 뭐 먹을지 고민돼요</span>
+                            <ChevronRight aria-hidden="true" className="size-5 shrink-0" />
+                        </button>
+                    )}
                     <div className="flex min-h-11 items-center justify-between gap-3">
                         <p className="text-sm text-muted-foreground">
-                            {picked ? '먹은 만큼 +를 눌러 담으세요' : '+를 누르면 바로 추가돼요'}
+                            {compared ? '목록에 없으면 직접 입력이나 바코드로 넣으세요' : picked ? '먹은 만큼 +를 눌러 담으세요' : '+를 누르면 바로 추가돼요'}
                         </p>
                         <button
                             type="button"
-                            onClick={() => setPicked(picked ? null : {})}
+                            onClick={() => compared ? setCompared(null) : setPicked(picked ? null : {})}
                             className="flex min-h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3 text-sm font-bold text-primary-text transition-colors hover:bg-muted"
                         >
-                            {picked ? '취소' : <><ListChecks aria-hidden="true" className="size-5" />여러 개 고르기</>}
+                            {picked || compared ? '취소' : <><ListChecks aria-hidden="true" className="size-5" />여러 개 고르기</>}
                         </button>
                     </div>
                     <div className="grid max-h-[var(--food-list-height,480px)] grid-cols-1 gap-x-6 overflow-y-auto md:grid-cols-2 lg:grid-cols-1">
-                        {filteredFoods?.length === 0 ? (
+                        {compareNotFound ? (
+                            <div className="col-span-full pt-1">
+                                <div className="mb-3 flex items-center gap-3.5">
+                                    <FoodImage name={searchQuery} />
+                                    <div className="min-w-0">
+                                        <p className="line-clamp-2 font-bold">{searchQuery.trim()}</p>
+                                        <p className="text-sm text-muted-foreground">아직 목록에 없는 음식이에요</p>
+                                    </div>
+                                </div>
+                                <Button onClick={handleCompareFind} disabled={findingFood || compareFull} className="w-full">
+                                    {findingFood ? '찾고 있어요...' : 'AI로 칼로리 찾기'}
+                                </Button>
+                                <div className="mt-2 grid grid-cols-2 gap-2">
+                                    <Button onClick={handleModalOpenClick} disabled={compareFull} size="sm" variant="secondary">직접 입력</Button>
+                                    <Button onClick={() => setScannerOpen(true)} disabled={compareFull} size="sm" variant="secondary">바코드 찍기</Button>
+                                </div>
+                                <p className="mt-3 text-center text-sm text-muted-foreground">공식 자료에서 먼저 찾고, 없으면 AI가 추정해요</p>
+                            </div>
+                        ) : filteredFoods?.length === 0 ? (
                             <div className="col-span-full flex flex-col items-center py-8 text-center">
                                 <Image src="/food/fork_and_knife_with_plate.webp" alt="" width={192} height={192} unoptimized className="mb-3 size-24" />
                                 <p className="text-lg font-bold">검색 결과가 없습니다</p>
@@ -278,7 +376,14 @@ export default function AddNomalMenu() {
                                 <MenuItem
                                     key={foodId ?? food.name}
                                     item={food}
-                                    type={picked ? 'pick' : 'add'}
+                                    type={compared ? 'choose' : picked ? 'pick' : 'add'}
+                                    chosen={compared?.some(({ _id }) => _id === foodId)}
+                                    chooseDisabled={compareFull && !compared.some(({ _id }) => _id === foodId)}
+                                    onChoose={() => {
+                                        const index = compared?.findIndex(({ _id }) => _id === foodId) ?? -1
+                                        if (index < 0) handleComparePick(food)
+                                        else handleCompareRemove(index)
+                                    }}
                                     picked={picked?.[foodId]}
                                     onPick={count => setPicked({ ...picked, [foodId]: count })}
                                     add={() =>handleSaveDaily(food)}
@@ -290,6 +395,13 @@ export default function AddNomalMenu() {
                             )})
                         )}
                     </div>
+                    {compared && !compareNotFound && (
+                        <div className="sticky bottom-[calc(-1*var(--sheet-bottom,0px))] -mb-[var(--sheet-bottom,20px)] bg-card pb-[max(var(--sheet-bottom,0px),32px)] pt-3">
+                            <Button onClick={() => setCompareOpen(true)} disabled={!compareFull} className="w-full">
+                                {compareFull ? '두 음식 비교하기' : compared.length ? '하나 더 고르면 비교할 수 있어요' : '고민되는 음식을 골라 주세요'}
+                            </Button>
+                        </div>
+                    )}
                     {picked && (
                         // 목록이 길어도 화면 아래에 붙어 있고, 하단 메뉴의 + 버튼과 겹치지 않게 아래를 비운다
                         <div className="sticky bottom-[calc(-1*var(--sheet-bottom,0px))] -mb-[var(--sheet-bottom,20px)] bg-card pb-[max(var(--sheet-bottom,0px),32px)] pt-3">
@@ -319,6 +431,7 @@ export default function AddNomalMenu() {
                     onClose={handleModalClose}
                     handleSaveDaily={handleSaveDaily}
                     dailyPending={dailyPending}
+                    onPick={compared ? handleComparePickFromModal : undefined}
                 />
             )}
 
@@ -326,12 +439,22 @@ export default function AddNomalMenu() {
                 <AddCustomMenuModal
                     open
                     notice={barcodeNotFound ? barcodeNotice : undefined}
-                    initial={barcodeNotFound ? barcodeResult?.mine ?? { name: barcodeResult?.name ?? '' } : undefined}
+                    initial={barcodeNotFound ? barcodeResult?.mine ?? { name: barcodeResult?.name ?? '' } : draft}
                     onClose={handleModalClose}
                     handleSaveDaily={handleSaveDaily}
                     handleSaveNomal={handleSaveNomal}
                     dailyPending={dailyPending}
                     addNomalFoodPending={addNomalFoodPending}
+                    onPick={compared ? handleComparePickFromModal : undefined}
+                />
+            )}
+
+            {compareOpen && compared?.length === 2 && (
+                <CompareFoodSheet
+                    foods={compared}
+                    onClose={() => setCompareOpen(false)}
+                    onEat={handleEat}
+                    pending={dailyPending}
                 />
             )}
 

@@ -1,4 +1,4 @@
-import { Trash2, Plus, Minus, Heart } from 'lucide-react'
+import { Trash2, Plus, Minus, Heart, Check } from 'lucide-react'
 import { EditableFoodImage } from '@/app/components/EditableFoodImage'
 import { Food } from '../../types/food'
 
@@ -7,7 +7,7 @@ type MenuItemData = Pick<Food, 'name' | 'calorie' |'protein' | 'unit'>
 
 interface MenuItemProps {
     item: MenuItemData
-    type: 'add' | 'pick' | 'delete'
+    type: 'add' | 'pick' | 'choose' | 'delete'
     add?: () => void
     dailyFoodDelete?: () => void
     handleSaveToggle?: () => void
@@ -18,9 +18,13 @@ interface MenuItemProps {
     // 여러 개 고르기에서 고른 개수
     picked?: number
     onPick?: (picked: number) => void
+    // 둘 중 고르기에서 고른 음식인지
+    chosen?: boolean
+    onChoose?: () => void
+    chooseDisabled?: boolean
 }
 
-export default function MenuItem({ item, type, add, dailyFoodDelete, isSaved, handleSaveToggle, isMine, foodDelete, count, picked = 0, onPick }: MenuItemProps) {
+export default function MenuItem({ item, type, add, dailyFoodDelete, isSaved, handleSaveToggle, isMine, foodDelete, count, picked = 0, onPick, chosen, onChoose, chooseDisabled }: MenuItemProps) {
 
     return (
         <div className="group flex items-center gap-3.5 py-2.5">
@@ -98,6 +102,17 @@ export default function MenuItem({ item, type, add, dailyFoodDelete, isSaved, ha
                             <Plus className="size-5" strokeWidth={2.5} />
                         </button>
                     </>
+                ) : type === 'choose' ? (
+                    <button
+                        type="button"
+                        aria-label={`${item.name} 고르기`}
+                        aria-pressed={!!chosen}
+                        onClick={onChoose}
+                        disabled={chooseDisabled}
+                        className={`grid size-11 cursor-pointer place-items-center rounded-full transition active:scale-95 disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground ${chosen ? 'bg-primary text-primary-foreground' : 'bg-secondary text-secondary-foreground hover:bg-primary hover:text-primary-foreground'}`}
+                    >
+                        {chosen ? <Check className="size-5" strokeWidth={2.5} /> : <Plus className="size-5" strokeWidth={2.5} />}
+                    </button>
                 ) : (
                     <button
                         aria-label='식단 삭제'
