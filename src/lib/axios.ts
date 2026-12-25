@@ -15,6 +15,11 @@ export const axiosInstance = axios.create({
     baseURL: '/api'
 })
 
+const expireSession = () => {
+    handleAuthExpired()
+    toast.error('세션이 만료되었습니다. 다시 로그인 해주세요')
+}
+
 axiosInstance.interceptors.request.use(
     async config => {
         //!요청시마다 토큰을 넣음
@@ -48,17 +53,23 @@ axiosInstance.interceptors.response.use(
                                     ? currentToken : await refreshAccessToken()
 
             originalRequest.headers.set('Authorization', `Bearer ${newAccessToken}`)
-            return await axiosInstance(originalRequest)
         } catch (err) {
             const status = axios.isAxiosError(err) ? err.response?.status : undefined
 
             if(status === 401){
-                handleAuthExpired()
-                toast.error('세션이 만료되었습니다. 다시 로그인 해주세요')
+                expireSession()
             }else if((status === undefined || status >= 500) && axios.isAxiosError(err)){
                 toast.error('인증 서버에 연결 할 수 없습니다')
             } 
 
+            return Promise.reject(err)
+        }
+
+        // 재발급은 끝났으므로 여기서 나는 서버 오류, 끊김, 취소는 인증 문제가 아니다. 요청한 곳에서 처리한다.
+        try {
+            return await axiosInstance(originalRequest)
+        } catch (err) {
+            if (axios.isAxiosError(err) && err.response?.status === 401) expireSession()
             return Promise.reject(err)
         }
     }
