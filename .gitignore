@@ -43,5 +43,5 @@ next-env.d.ts
 # design drafts (local only)
 /.design/
 
-# resume notes (local only)
-/docs/resume/
+# notes (local only)
+/docs/
