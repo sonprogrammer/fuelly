@@ -49,7 +49,9 @@ export default function TodayMenuComponent() {
 
 
     const handleShareMeal = () => {
+        if (!dailyFoods) return
         shareDailyMeal({
+            date: dailyFoods.date,
             foods: grouopMealsArray,
             totalCalorie: consumed.dailyCalorie,
             totalProtein: consumed.dailyProtein,

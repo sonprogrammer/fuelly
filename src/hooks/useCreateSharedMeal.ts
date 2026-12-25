@@ -5,6 +5,7 @@ import { GroupMealsArrayType } from "@/types/dailyMeal";
 import { useMutation } from '@tanstack/react-query';
 
 interface CreateSharedMealData{
+    date: string;
     meals: GroupMealsArrayType[];
     totalCalorie: number;
     totalProtein: number;

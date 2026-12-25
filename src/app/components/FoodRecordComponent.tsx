@@ -4,9 +4,12 @@ import "dayjs/locale/ko"
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Loader2, Share2 } from "lucide-react";
+import toast from "react-hot-toast";
 import { FoodImage } from "@/app/components/FoodImage";
 import { Ring } from "@/app/components/Ring";
+import { useCreateSharedMeal } from "@/hooks/useCreateSharedMeal";
+import { shareDailyMeal } from "@/lib/shareDailyMeal";
 import { GroupDailyMeal } from "@/types/dailyMeal";
 
 
@@ -19,12 +22,24 @@ interface FoodRecordProps {
 dayjs.locale("ko")
 export default function FoodRecordComponent({ dailyData, PRO_LIMIT, CAL_LIMIT }: FoodRecordProps) {
   const [openIds, setOpenIds] = useState<string[]>([]);
+  const { mutate: createSharedMeal, isPending: isSharing } = useCreateSharedMeal()
 
   const toggleOpen = (id: string) => {
     setOpenIds(prev =>
       prev.includes(id) ? prev.filter(item => item !== id) : [...prev, id]
     );
   };
+
+  const handleShareMeal = (day: GroupDailyMeal) => {
+    shareDailyMeal({
+      date: day.date,
+      foods: day.meals,
+      totalCalorie: day.totalCalorie,
+      totalProtein: day.totalProtein,
+      createSharedMeal,
+      onError: message => toast.error(message)
+    })
+  }
 
   return (
     <>
@@ -109,6 +124,23 @@ export default function FoodRecordComponent({ dailyData, PRO_LIMIT, CAL_LIMIT }:
                         </div>
                       </div>
                     ))}
+                    {day.meals.length > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => handleShareMeal(day)}
+                        disabled={isSharing}
+                        aria-label={`${dayjs(day.date).format("M월 D일")} 식단 공유`}
+                        title="카카오톡 식단 공유"
+                        className="my-2 flex min-h-11 w-full cursor-pointer items-center justify-center gap-1.5 rounded-full bg-card px-4 text-sm font-semibold transition hover:bg-muted active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100"
+                      >
+                        {isSharing ? (
+                          <Loader2 className="size-4 animate-spin" />
+                        ) : (
+                          <Share2 className="size-4" />
+                        )}
+                        공유
+                      </button>
+                    )}
                   </div>
                 </motion.div>
               )}

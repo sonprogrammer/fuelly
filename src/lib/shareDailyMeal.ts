@@ -4,10 +4,12 @@ import { GroupMealsArrayType } from "@/types/dailyMeal"
 
 
 interface ShareDailyMealParams {
+    date: string
     foods: GroupMealsArrayType[]
     totalCalorie: number
     totalProtein: number
     createSharedMeal: (data: {
+        date: string
         meals: GroupMealsArrayType[]
         totalCalorie: number
         totalProtein: number
@@ -19,6 +21,7 @@ interface ShareDailyMealParams {
 }
 
 export function shareDailyMeal({
+    date,
     foods,
     totalCalorie,
     totalProtein,
@@ -31,13 +34,14 @@ export function shareDailyMeal({
     }
 
     createSharedMeal({
+        date,
         meals: foods,
         totalCalorie,
         totalProtein
     }, {
         onSuccess: data => {
             try {
-                shareMealToKakao({shareId: data.shareId,totalCalorie,totalProtein})
+                shareMealToKakao({shareId: data.shareId,date,totalCalorie,totalProtein})
             } catch(error) {
                 console.error(error)
                 onError("카카오톡 공유를 불러오지 못했습니다.")
