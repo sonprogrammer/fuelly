@@ -42,9 +42,23 @@
   --shadow-card: 0 1px 2px rgb(20 20 25 / 0.04);
 
   /* 시작 화면: 트랙을 달리며 음식을 먹는 캐릭터 */
+  --animate-loading-bar: loading-bar 8s linear both;
   --animate-hero-ground: hero-ground 10.5s linear infinite;
   --animate-hero-food: hero-food 10.5s linear infinite;
   --animate-hero-eat: hero-eat 10.5s linear infinite;
+
+  @keyframes loading-bar {
+    from {
+      transform: translateX(-100%);
+      animation-timing-function: ease-out;
+    }
+    25% {
+      transform: translateX(-10%);
+    }
+    to {
+      transform: translateX(-2%);
+    }
+  }
 
   @keyframes hero-ground {
     to {
