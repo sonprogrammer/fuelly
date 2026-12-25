@@ -86,17 +86,16 @@ export default function ProtectUser({ children }: { children: React.ReactNode })
         }
     }, [status])
 
-    if (status === 'checking') {
-        return (
-            <Loading />
-        )
-    }
-
     if (status === 'error') {
         return <LoginError requiresRelogin={isRefreshRecoveryFailed()} />
     }
 
 
 
-    return <>{children}</>
+    return (
+        <>
+            {status === 'authenticated' && children}
+            <Loading isDone={status === 'authenticated'} />
+        </>
+    )
 }
