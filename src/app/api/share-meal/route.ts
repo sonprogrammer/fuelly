@@ -24,7 +24,7 @@ export async function POST(req:NextRequest){
             return NextResponse.json({message: res.error.issues[0].message??'식단 정보가 올바르지 않습니다'},{ status: 400})
         }
 
-        const { meals, totalCalorie, totalProtein} = res.data
+        const { date, meals, totalCalorie, totalProtein} = res.data
         
         
         const shareId = randomUUID()
@@ -35,7 +35,7 @@ export async function POST(req:NextRequest){
         await SharedMeal.create({
             shareId,
             displayName: user?.name || user?.nickName || 'Fuelly 사용자',
-            meals, totalCalorie, totalProtein
+            date, meals, totalCalorie, totalProtein
         })
         return NextResponse.json({shareId}, {status: 201})
     } catch (error) {
