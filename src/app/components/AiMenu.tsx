@@ -1,7 +1,7 @@
 'use client'
 
 
-import { Sparkles } from 'lucide-react';
+import { AiChefIcon } from './AiChefIcon';
 import AiRecommandMenu from './AiRecommendMenu'
 import useRemainNutrition from '@/hooks/useRemainNutrition'
 import { useUserStore } from '@/store/userStore'
@@ -165,7 +165,7 @@ export default function AiMenu() {
                 isPending={recommending}
                 pendingText='AI 분석 중...'
                 defaultText={recommendation ? '다시 추천받기' : 'AI 맞춤 추천 받기'}
-                icon={<Sparkles />}
+                icon={<AiChefIcon />}
 
             />
 
