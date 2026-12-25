@@ -1,10 +1,10 @@
 import { redis } from '@/lib/redis'
 import { redisKeys } from '@/lib/redis-keys'
 
-export const MAX_AI_REQUESTS = 5
+export const MAX_AI_REQUESTS = 3
 const WINDOW_SECONDS = 60
 
-// AI에 요청해도 되면 0, 1분에 5번을 넘었으면 기다려야 할 시간(초)을 돌려준다.
+// AI에 요청해도 되면 0, 1분에 3번을 넘었으면 기다려야 할 시간(초)을 돌려준다.
 export async function getAiWaitSeconds(userId: string): Promise<number> {
     const key = redisKeys.aiRequests(userId)
     try {
