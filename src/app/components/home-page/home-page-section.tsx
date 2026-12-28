@@ -6,13 +6,13 @@ import { MyAiSetting } from "@/app/components/Ai-setting";
 import { HomeNutritionSummary } from "@/app/components/home-page/home-nutrition-section";
 import { HomeReminder } from "@/app/components/home-page/home-reminder";
 import { HomeTodayFoods } from "@/app/components/home-page/home-today-foods";
-import { useUserStore } from "@/store/userStore";
+import { useUser } from "@/hooks/useUser";
 import Link from "next/link";
 
 
 
 export function HomePageSection() {
-    const user = useUserStore(state => state.user)
+    const user = useUser()
     
     const showBirthModal = !!user && !user.birthDate
 

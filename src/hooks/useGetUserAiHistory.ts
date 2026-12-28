@@ -1,6 +1,6 @@
 import { axiosInstance } from "@/lib/axios";
 import { getAiSearchHistoryResSchema } from "@/schemas/ai/aiSearchHistory/aiSearchHistoryRes";
-import { useUserStore } from "@/store/userStore";
+import { useUser } from "@/hooks/useUser";
 import { useQuery } from "@tanstack/react-query";
 
 
@@ -12,7 +12,7 @@ const getUserAiHistory = async(signal: AbortSignal) => {
 
 
 export function useGetUserAiHistory() {
-    const user = useUserStore(state => state.user)
+    const user = useUser()
     return useQuery({
         queryKey: ['ai-search-history', user?._id],
         queryFn: ({signal}) => getUserAiHistory(signal),

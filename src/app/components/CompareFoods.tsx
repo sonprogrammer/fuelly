@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button'
 import useRemainNutrition from '@/hooks/useRemainNutrition'
 import { ComparedFood, compareFoods, withJosa } from '@/lib/compare-foods'
 import { cn } from '@/lib/utils'
-import { useUserStore } from '@/store/userStore'
+import { useUser } from '@/hooks/useUser'
 import { motion } from 'framer-motion'
 import { ChevronLeft, X } from 'lucide-react'
 
@@ -46,7 +46,7 @@ interface SheetProps {
 }
 
 export function CompareFoodSheet({ foods, onClose, onEat, pending }: SheetProps) {
-    const user = useUserStore(state => state.user)
+    const user = useUser()
     const { recommended, consumed, remain } = useRemainNutrition(user)
     const calorieLeft = Math.round(recommended.calorie - consumed.dailyCalorie)
     const { better, reason } = compareFoods(foods, { calorieLeft, proteinLeft: remain.protein, goal: user?.goal })

@@ -4,7 +4,7 @@ import { axiosInstance } from '@/lib/axios'
 import { HEART_KEY, refetchSavedFoods } from '@/lib/refetch-saved-foods'
 import { toggleSavedFood } from '@/lib/toggle-saved-food'
 import { toast } from 'react-hot-toast'
-import { useUserStore } from '@/store/userStore'
+import { useUser } from '@/hooks/useUser'
 import type { Food, SavedFood } from '@/types/food'
 
 
@@ -16,7 +16,7 @@ const toggleSaveFood = async(foodId: string) => {
 
 const useToggleSaveFood = () => {
     const queryClient = useQueryClient()
-    const user = useUserStore(state => state.user)
+    const user = useUser()
     const savedFoodsKey = ['savedFoods', user?._id]
 
     const toggleOnScreen = (target: SavedFood) => {

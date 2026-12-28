@@ -5,7 +5,7 @@ import { isSameFood } from '@/lib/is-same-food'
 import { HEART_KEY, refetchSavedFoods } from '@/lib/refetch-saved-foods'
 import {CreateFoodFromAi} from '@/types/ai'
 import type { SavedFood } from '@/types/food'
-import { useUserStore } from '@/store/userStore';
+import { useUser } from '@/hooks/useUser';
 import { toast } from 'react-hot-toast'
 
 const postAiFood = async(food: CreateFoodFromAi) => {
@@ -16,7 +16,7 @@ const postAiFood = async(food: CreateFoodFromAi) => {
 
 const usePostAiFood = () =>{
     const queryClient = useQueryClient()
-    const user = useUserStore(state => state.user)
+    const user = useUser()
     const savedFoodsKey = ['savedFoods', user?._id]
 
     const mutation = useMutationOnce({

@@ -6,6 +6,7 @@ import { TermBottomSheet } from "@/app/components/term-bottomsheet"
 import { kakaoLoginResSchema } from "@/schemas/user/login/kakaologinRes"
 import { useAgreementStore } from "@/store/agreementsStore"
 import { useUserStore } from "@/store/userStore"
+import { queryClient } from "@/lib/query-client"
 import axios from "axios"
 import { useRouter, useSearchParams } from "next/navigation"
 import { useEffect } from "react"
@@ -14,10 +15,7 @@ import { useShallow } from "zustand/react/shallow"
 export function KakaoCallbackClient() {
     const searchParams = useSearchParams()
     const router = useRouter()
-    const { setUser, setUserAccessToken } = useUserStore(useShallow(state => ({
-        setUser: state.setUser,
-        setUserAccessToken: state.setUserAccessToken
-    })))
+    const setUserAccessToken = useUserStore(state => state.setUserAccessToken)
     const {termOpen, setTermsOpen} = useAgreementStore(useShallow(state => 
         ({
             setTermsOpen:state.setTermOpen,
@@ -39,8 +37,8 @@ export function KakaoCallbackClient() {
                 const { user: newUser, accessToken, needsAgreement} = data
 
 
+                queryClient.setQueryData(['user'], newUser)
                 setUserAccessToken(accessToken)
-                setUser(newUser)
 
                 if (needsAgreement) {
                     setTermsOpen(true)
@@ -60,7 +58,7 @@ export function KakaoCallbackClient() {
 
         login()
 
-    }, [router, searchParams, setTermsOpen, setUser, setUserAccessToken])
+    }, [router, searchParams, setTermsOpen, setUserAccessToken])
 
     return (
         <>

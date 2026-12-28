@@ -2,6 +2,7 @@
 
 
 import { useUserStore } from "@/store/userStore";
+import { queryClient } from "@/lib/query-client";
 import { useRouter } from "next/navigation";
 import axios from 'axios'
 import { toast } from 'react-hot-toast'
@@ -14,7 +15,6 @@ interface LoginInfo {
 
 
 const useRegularLogin = () => {
-    const setUser = useUserStore(state => state.setUser)
     const setUserAccessToken = useUserStore(state => state.setUserAccessToken)
     const setTermOpen = useAgreementStore(state => state.setTermOpen)
     const router = useRouter()
@@ -27,8 +27,8 @@ const useRegularLogin = () => {
 
             const { user: newUser, accessToken } = data
 
+            queryClient.setQueryData(['user'], newUser)
             setUserAccessToken(accessToken)
-            setUser(newUser)
 
             const needsAgreement = !newUser.policy?.terms?.agreed || !newUser.policy?.privacy?.agreed
 

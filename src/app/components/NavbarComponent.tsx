@@ -14,13 +14,15 @@ const navItems = [
 ]
 
 const HIDDEN_PATHS = ['/', '/login', '/signup', '/survey', '/callback']
+const APP_PATHS = navItems.map(({ path }) => path)
 
 // 900px 이상에서는 상단(top), 그보다 좁으면 하단(bottom) 메뉴를 보여준다.
 export default function NavbarComponent({ position }: { position: 'top' | 'bottom' }) {
     const userAccessToken = useUserStore(state => state.userAccessToken)
     const pathname = usePathname()
 
-    if (!userAccessToken || HIDDEN_PATHS.includes(pathname)) return null
+    // 로그인해야 보는 화면에서는 토큰을 받기 전에도 메뉴를 보여 준다
+    if ((!userAccessToken && !APP_PATHS.includes(pathname)) || HIDDEN_PATHS.includes(pathname)) return null
 
     if (position === 'top') {
         return (

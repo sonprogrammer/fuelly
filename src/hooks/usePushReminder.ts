@@ -1,11 +1,11 @@
 import { getPushStatus, turnOffPush, turnOnPush } from '@/lib/push/client'
-import { useUserStore } from '@/store/userStore'
+import { useUser } from '@/hooks/useUser'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import toast from 'react-hot-toast'
 
 const usePushReminder = () => {
     const queryClient = useQueryClient()
-    const user = useUserStore(state => state.user)
+    const user = useUser()
     const queryKey = ['pushStatus', user?._id]
 
     const { data: status } = useQuery({

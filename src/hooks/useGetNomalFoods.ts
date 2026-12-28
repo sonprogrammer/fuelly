@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { axiosInstance } from '@/lib/axios'
 import { getNormalFoodsSchema } from '@/schemas/food/getNormalFood'
-import { useUserStore } from '@/store/userStore'
+import { useUser } from '@/hooks/useUser'
 
 const getNomalFoods = async (signal: AbortSignal) => {
     const res = await axiosInstance.get<unknown>('/nomal-foods' ,{signal})
@@ -11,7 +11,7 @@ const getNomalFoods = async (signal: AbortSignal) => {
 
 
 const useGetNomalFoods = () => { 
-    const user = useUserStore(state => state.user)
+    const user = useUser()
     return useQuery({
         queryKey: ['nomalFoods', user?._id],
         queryFn: ({signal}) => getNomalFoods(signal),

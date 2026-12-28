@@ -6,7 +6,7 @@ import { ChevronRight } from "lucide-react"
 import Link from "next/link"
 
 export function HomeTodayFoods() {
-    const { data: dailyFoods } = useGetDailyMeal()
+    const { data: dailyFoods, isPending } = useGetDailyMeal()
     const meals = dailyFoods?.meals ?? []
 
     const foods = new Map<string, { name: string, calorie: number, count: number }>()
@@ -26,7 +26,9 @@ export function HomeTodayFoods() {
                 </Link>
             </div>
 
-            {meals.length === 0 ? (
+            {isPending ? (
+                <div className="mt-2 h-5 w-40 animate-pulse rounded-full bg-muted" />
+            ) : meals.length === 0 ? (
                 <p className="mt-2 text-sm text-muted-foreground">아직 기록된 음식이 없어요</p>
             ) : (
                 <ul className="-mx-5 mt-3 flex gap-3 overflow-x-auto px-5 py-1.5 [scrollbar-width:none] lg:-mx-6 lg:px-6">

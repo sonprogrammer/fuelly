@@ -4,14 +4,14 @@ import { StatsChartSection } from "@/app/components/stats-page/stats-chart-secti
 import { StatsMealsSection } from "@/app/components/stats-page/stats-meal-section";
 import useGetUserAllMeal from "@/hooks/useGetUserAllMeal";
 import useRemainNutrition from "@/hooks/useRemainNutrition";
-import { useUserStore } from "@/store/userStore";
+import { useUser } from "@/hooks/useUser";
 import { DailyMealItem, GroupMealsArrayType } from "@/types/dailyMeal";
 import { useState } from "react";
 
 export function StatsPageSection() {
     const [range, setRange] = useState<7 | 30>(7);
     const { data: allMeal, isPending: pendingtoGetMeal } = useGetUserAllMeal(range)
-    const user = useUserStore(state => state.user)
+    const user = useUser()
     const { recommended } = useRemainNutrition(user)
 
     const CAL_LIMIT = recommended.calorie

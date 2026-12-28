@@ -1,6 +1,6 @@
 import { axiosInstance } from '@/lib/axios'
 import { FoodImageReq, foodImagesResSchema } from '@/schemas/food/foodImage'
-import { useUserStore } from '@/store/userStore'
+import { useUser } from '@/hooks/useUser'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import toast from 'react-hot-toast'
 
@@ -12,7 +12,7 @@ const getFoodImages = async (signal: AbortSignal): Promise<FoodImages> => {
 }
 
 export function useFoodImages() {
-    const user = useUserStore(state => state.user)
+    const user = useUser()
     return useQuery({
         queryKey: ['foodImages', user?._id],
         queryFn: ({ signal }) => getFoodImages(signal),
@@ -23,7 +23,7 @@ export function useFoodImages() {
 
 export function useChangeFoodImage() {
     const queryClient = useQueryClient()
-    const user = useUserStore(state => state.user)
+    const user = useUser()
     const queryKey = ['foodImages', user?._id]
 
     return useMutation({

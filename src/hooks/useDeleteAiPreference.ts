@@ -1,6 +1,6 @@
 import { axiosInstance } from '@/lib/axios'
 import { deleteAllAiPreferenceResSchema } from '@/schemas/user/aiPreference/aiPreference'
-import { useUserStore } from '@/store/userStore'
+import { useUser } from '@/hooks/useUser'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import toast from 'react-hot-toast'
 
@@ -13,7 +13,7 @@ const deleteAiPreference = async () => {
 
 export function useDeleteAiPreference() {
     const queryClient = useQueryClient()
-    const user = useUserStore(state => state.user)
+    const user = useUser()
 
     return useMutation({
         mutationFn: deleteAiPreference,

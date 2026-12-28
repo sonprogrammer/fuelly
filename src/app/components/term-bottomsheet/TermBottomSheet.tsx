@@ -7,7 +7,7 @@ import { Checkbox } from "@/components/ui/checkbox"
 import { Drawer, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle } from "@/components/ui/drawer"
 import { useAgreePolicy } from "@/hooks/useAgreePolicy"
 import { useAgreementStore } from "@/store/agreementsStore"
-import { useUserStore } from "@/store/userStore"
+import { useUser } from "@/hooks/useUser"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useShallow } from "zustand/react/shallow"
@@ -26,7 +26,7 @@ export function TermBottomSheet({ open }: TermBottomSheetProps) {
     setTermOpen: state.setTermOpen
   })))
 
-  const user = useUserStore(state => state.user)
+  const user = useUser()
 
   const { mutate: agreePolicy, isPending } = useAgreePolicy()
 
