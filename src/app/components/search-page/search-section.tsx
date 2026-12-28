@@ -18,7 +18,7 @@ import { usePostUserAiHistory } from "@/hooks/usePostUserAiHistory";
 import useRemainNutrition from "@/hooks/useRemainNutrition";
 import useToggleSaveFood from "@/hooks/useToggleSaveFood";
 import { aiSearchRequestSchema } from "@/schemas/ai/aiSearch/aiSearchReq";
-import { useUserStore } from "@/store/userStore";
+import { useUser } from "@/hooks/useUser";
 import { AiFood } from "@/types/ai";
 import { SavedFood } from "@/types/food";
 import { useState } from "react";
@@ -29,7 +29,7 @@ export function AISearchSection() {
     const [selectedHistoryId, setSelectedHistoryId] = useState<string | null>(null)
     const [historyOpen, setHistoryOpen] = useState(false)
 
-    const user = useUserStore(state => state.user)
+    const user = useUser()
     const { remain } = useRemainNutrition(user)
     // *일반음식저장훅
     const { mutate: saveNomalFood } = usePostAddCustomFood()

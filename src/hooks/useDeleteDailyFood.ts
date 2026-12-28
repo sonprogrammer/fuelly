@@ -1,5 +1,5 @@
 import {axiosInstance} from '@/lib/axios'
-import { useUserStore } from '@/store/userStore'
+import { useUser } from '@/hooks/useUser'
 import useMutationOnce from '@/hooks/useMutationOnce'
 import { useQueryClient } from '@tanstack/react-query'
 
@@ -11,7 +11,7 @@ const deleteDailyFood = async(mealId: string) => {
 
 const useDeleteDailyFood = () => {
     const queryClient = useQueryClient()
-    const user = useUserStore(state=> state.user)
+    const user = useUser()
 
     return useMutationOnce({
         mutationKey: ['deleteDailyFood'],

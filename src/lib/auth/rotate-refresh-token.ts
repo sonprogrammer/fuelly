@@ -18,15 +18,13 @@ const ROTATE_SCRIPT = `
   if previous then
     local record = cjson.decode(previous)
 
-    if record.oldTokenHash ~= ARGV[2] then
-      return "INVALID"
+    if record.oldTokenHash == ARGV[2] then
+      if session.tokenHash ~= record.newTokenHash then
+        return "INVALID"
+      end
+
+      return record.encryptedToken
     end
-
-    if session.tokenHash ~= record.newTokenHash then
-    return "INVALID"
-  end
-
-    return record.encryptedToken
   end
 
   if session.tokenHash ~= ARGV[2] then

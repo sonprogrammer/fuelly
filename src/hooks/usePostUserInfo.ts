@@ -1,9 +1,8 @@
 'use client'
 
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 import { axiosInstance } from "@/lib/axios"
-import { useUserStore } from "@/store/userStore"
 import { useRouter } from "next/navigation"
 import { toast } from 'react-hot-toast'
 import { userInfoResSchema } from '@/schemas/user/userInfo/userInfoRes';
@@ -26,14 +25,14 @@ const postUserInfo = async (data: UserInfo) => {
 
 
 const usePostUserInfo = () => {
-    const setUser = useUserStore(state=> state.setUser)
+    const queryClient = useQueryClient()
     const router = useRouter()
     return useMutation({
         mutationFn: postUserInfo,
         onSuccess: (data) => {
             if (typeof data === 'object' && data !== null) {
               
-              setUser(data.user)
+              queryClient.setQueryData(['user'], data.user)
               router.replace('/home')
             } else {
               console.error('서버 응답이 올바른 객체가 아닙니다:', data)

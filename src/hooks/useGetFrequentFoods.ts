@@ -1,6 +1,6 @@
 import { axiosInstance } from "@/lib/axios"
 import { frequentFoodsResSchema } from "@/schemas/food/frequentFoodsRes"
-import { useUserStore } from "@/store/userStore"
+import { useUser } from "@/hooks/useUser"
 import { useQuery } from "@tanstack/react-query"
 import z from "zod"
 
@@ -15,10 +15,11 @@ const getFrequentFoods = async(signal: AbortSignal) => {
 }
 
 export function useGetFrequentFoods(){
-    const user = useUserStore(state => state.user)
+    const user = useUser()
     return useQuery({
         queryKey: ['frequent-foods', user?._id],
         queryFn: ({signal})=> getFrequentFoods(signal),
+        enabled: !!user?._id,
         staleTime: 1_000 * 60 * 30,
         gcTime: 1_000 * 60 * 60
     })

@@ -66,6 +66,30 @@ describe('refresh token rotation', () => {
         expect(decryptToken(secondResult)).toBe(tokenB)
     })
 
+    it('새 토큰을 받은 뒤 같은 requestId로 요청하면 다시 교체한다', async () => {
+        await rotateRefreshToken(
+            sessionId,
+            userId,
+            requestId,
+            hashToken(tokenA),
+            hashToken(tokenB),
+            encryptToken(tokenB)
+        )
+
+        const res = await rotateRefreshToken(
+            sessionId,
+            userId,
+            requestId,
+            hashToken(tokenB),
+            hashToken('tokenC'),
+            encryptToken('tokenC')
+        )
+        const session = await redis.get<{ tokenHash: string }>(redisKeys.session(sessionId))
+
+        expect(res).toBe('SUCCESS')
+        expect(session?.tokenHash).toBe(hashToken('tokenC'))
+    })
+
     it('다른 requestId 로 기존 토큰을 재사용시 거부', async () => {
         await rotateRefreshToken(
             sessionId,

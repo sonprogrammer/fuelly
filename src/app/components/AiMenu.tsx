@@ -4,7 +4,7 @@
 import { AiChefIcon } from './AiChefIcon';
 import AiRecommandMenu from './AiRecommendMenu'
 import useRemainNutrition from '@/hooks/useRemainNutrition'
-import { useUserStore } from '@/store/userStore'
+import { useUser } from '@/hooks/useUser'
 import usePostAiRecommendFood from '@/hooks/usePostAiRecommendFood'
 import { AiRecommendResultFood } from '@/types/ai'
 import usePostAddCustomFood from '@/hooks/usePostAddCustomFood'
@@ -44,7 +44,7 @@ const categories = [
 ] as const
 
 export default function AiMenu() {
-    const user = useUserStore(state => state.user)
+    const user = useUser()
     const [category, setCategory] = useState<(typeof categories)[number]['value']>('all')
     const { remain } = useRemainNutrition(user)
     const { mutate: recommendFood, isPending: recommending } = usePostAiRecommendFood()

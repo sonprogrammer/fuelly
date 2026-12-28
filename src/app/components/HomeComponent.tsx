@@ -1,13 +1,13 @@
 'use client'
 
 import { usePathname, useRouter } from 'next/navigation'
-import { useUserStore } from '@/store/userStore'
+import { useUser } from '@/hooks/useUser'
 import { toast } from 'react-hot-toast'
 import Image from 'next/image'
 
 export default function HomeComponent() {
     const router = useRouter()
-    const user = useUserStore(state => state.user)
+    const user = useUser()
     const pathname = usePathname()
 
     const handleClick = () => {

@@ -1,5 +1,5 @@
 import { axiosInstance } from "@/lib/axios";
-import { useUserStore } from "@/store/userStore";
+import { useUser } from "@/hooks/useUser";
 import {  AiSearchRes } from "@/types/ai";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
@@ -12,7 +12,7 @@ const postUserAiHistory = async ({ answer, prompt }: { answer: AiSearchRes, prom
 
 export function usePostUserAiHistory() {
     const queryClient = useQueryClient()
-    const user = useUserStore(state => state.user)
+    const user = useUser()
 
     return useMutation({
         mutationFn: postUserAiHistory,

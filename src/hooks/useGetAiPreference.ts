@@ -1,6 +1,6 @@
 import { axiosInstance } from "@/lib/axios";
 import { getAiPreferenceResSchema } from "@/schemas/user/aiPreference/aiPreference";
-import { useUserStore } from "@/store/userStore";
+import { useUser } from "@/hooks/useUser";
 import { useQuery } from "@tanstack/react-query";
 
 
@@ -11,7 +11,7 @@ const getAiPreference = async(signal: AbortSignal) => {
 }
 
 export function useGetAiPreference() {
-    const user = useUserStore(state => state.user)
+    const user = useUser()
     return useQuery({
         queryKey: ['aiPreference', user?._id],
         queryFn:({signal}) =>  getAiPreference(signal),

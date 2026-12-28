@@ -5,6 +5,7 @@ import { rotateRefreshToken } from "@/lib/auth/rotate-refresh-token";
 import { randomUUID } from 'crypto'
 import { hashToken } from '@/lib/hashToken'
 import { encryptToken, decryptToken } from '@/lib/auth/encrypt-token'
+import { loadHomeData } from '@/lib/load-home-data'
 
 
 
@@ -27,6 +28,10 @@ export async function POST(req: NextRequest) {
         console.error('refresh token not ')
         return NextResponse.json({ message: 'no refrsh token' }, { status: 401 })
     }
+
+    // 앱을 새로 열 때는 첫 화면에 필요한 데이터도 함께 보낸다
+    const body = await req.json().catch(() => null)
+    const withHome = body?.withHome === true
 
     let payload: { objectId: string }
     let sessionId: string
@@ -66,14 +71,17 @@ export async function POST(req: NextRequest) {
             .setIssuedAt()
             .sign(JWT_SECRET)
 
-        const res = await rotateRefreshToken(
-            sessionId,
-            payload.objectId,
-            requestId,
-            hashToken(refreshToken),
-            hashToken(newRefreshToken),
-            encryptToken(newRefreshToken)
-        )
+        const [res, home] = await Promise.all([
+            rotateRefreshToken(
+                sessionId,
+                payload.objectId,
+                requestId,
+                hashToken(refreshToken),
+                hashToken(newRefreshToken),
+                encryptToken(newRefreshToken)
+            ),
+            withHome ? loadHomeData(payload.objectId) : null
+        ])
 
 
         if (res === "INVALID") {
@@ -98,7 +106,7 @@ export async function POST(req: NextRequest) {
             ? newRefreshToken
             : decryptToken(res)
 
-        const response = NextResponse.json({ success: true, accessToken: newAccessToken, message: '엑세스토큰 발급' })
+        const response = NextResponse.json({ success: true, accessToken: newAccessToken, message: '엑세스토큰 발급', home })
 
         response.cookies.set('fuellyRefreshToken', finalRefreshToken, {
             httpOnly: true,

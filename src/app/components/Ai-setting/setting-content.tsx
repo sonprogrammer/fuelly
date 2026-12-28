@@ -7,7 +7,7 @@ import { SubmitBtn } from '@/app/components/submit-button'
 import { PreferenceChipEditor } from '@/app/components/Ai-setting/preference-chip'
 import { AiPreference } from '@/types/ai'
 import { useUpdateAiPreference } from '@/hooks/useUpdateAiPreference'
-import { useUserStore } from '@/store/userStore'
+import { useUser } from '@/hooks/useUser'
 
 type SettingStep =
     | 'allergies'
@@ -22,7 +22,7 @@ interface SettingContentProps {
 }
 
 export function SettingContent({ step, initialPreference, onClose }: SettingContentProps) {
-    const user = useUserStore(state => state.user)
+    const user = useUser()
     const [preferences, setPreferences] = useState<AiPreference>({
         allergies: initialPreference?.allergies ?? [],
         dislikedFoods: initialPreference?.dislikedFoods ?? [],

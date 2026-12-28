@@ -9,7 +9,7 @@ import { ACTIVITIES, GOALS } from "@/config/survey-goals"
 import usePostUserInfo from "@/hooks/usePostUserInfo"
 import { userInfoReqSchema } from "@/schemas/user/userInfo/userInfoReq"
 import { useSurveyStore } from "@/store/surveyStore"
-import { useUserStore } from "@/store/userStore"
+import { useUser } from "@/hooks/useUser"
 import { ArrowLeft, ArrowRight } from "lucide-react"
 import { useState } from "react"
 import { toast } from "react-hot-toast"
@@ -17,7 +17,7 @@ import { toast } from "react-hot-toast"
 const TOTAL_STEP = 6
 
 export default function SurveyComponent() {
-    const user = useUserStore((state) => state.user)
+    const user = useUser()
     const step = useSurveyStore((state) => state.step)
     const survey = useSurveyStore((state) => state.survey)
     const setStep = useSurveyStore((state) => state.setStep)
@@ -107,7 +107,7 @@ export default function SurveyComponent() {
             <div className="flex-1 sm:min-h-[360px]">
                 {step === 0 && (
                     <div>
-                        <QuestionHeader title={`${user?.nickName || user?.name || ""}님은 어떤 목표가 있으신가요?`} description="목표에 맞춰 하루 권장 섭취량을 계산해드릴게요." />
+                        <QuestionHeader title={`${user ? `${user.nickName || user.name || ""}님은 ` : ""}어떤 목표가 있으신가요?`} description="목표에 맞춰 하루 권장 섭취량을 계산해드릴게요." />
                         <div className="mt-7 flex flex-col gap-3">
                             {GOALS.map((goal) => (
                                 <SelectCard

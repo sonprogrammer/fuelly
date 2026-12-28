@@ -1,5 +1,5 @@
 import { axiosInstance } from '@/lib/axios';
-import { useUserStore } from '@/store/userStore';
+import { useUser } from '@/hooks/useUser';
 import { Food } from '@/types/food';
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import toast from 'react-hot-toast';
@@ -11,7 +11,7 @@ const deleteFood = async (food: Food) => {
 
 export function useDeleteMyFoods(){
     const queryClient = useQueryClient()
-    const user = useUserStore(state => state.user)
+    const user = useUser()
 
     return useMutation({
         mutationFn: deleteFood,

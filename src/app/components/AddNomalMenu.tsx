@@ -23,7 +23,7 @@ import { ComparedFood } from '@/lib/compare-foods'
 import usePostAddCustomFood from '@/hooks/usePostAddCustomFood'
 import { Food, FoodInfo } from '@/types/food'
 import { toast } from 'react-hot-toast'
-import { useUserStore } from '@/store/userStore';
+import { useUser } from '@/hooks/useUser';
 import { useDeleteMyFoods } from '@/hooks/useDeleteMyFoods';
 import { DeleteConfimModal } from '@/app/components/DeleteConfimModal';
 import { AddDailyMealReq } from '@/types/dailyMeal';
@@ -44,7 +44,7 @@ export default function AddNomalMenu() {
     const [compareOpen, setCompareOpen] = useState(false)
     // 둘 중 고르기에서 직접 입력 창에 미리 채울 값
     const [draft, setDraft] = useState<Partial<FoodInfo>>()
-    const user = useUserStore(state => state.user)
+    const user = useUser()
 
 
     const { mutate: deleteFood, isPending: deleting } = useDeleteMyFoods()

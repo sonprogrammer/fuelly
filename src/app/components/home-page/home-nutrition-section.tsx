@@ -7,11 +7,11 @@ import { Ring } from "@/app/components/Ring"
 import useGetDailyMeal from "@/hooks/useGetDailyMeal"
 import useRemainNutrition from "@/hooks/useRemainNutrition"
 import { getProteinGapText } from "@/lib/push/reminder-message"
-import { useUserStore } from "@/store/userStore"
+import { useUser } from "@/hooks/useUser"
 import Image from "next/image"
 
 export function HomeNutritionSummary() {
-    const user = useUserStore(state => state.user)
+    const user = useUser()
     const { recommended, consumed, remain, exceed, isPending } = useRemainNutrition(user)
     const { data: dailyFoods } = useGetDailyMeal()
     const lastFood = dailyFoods?.meals.at(-1)

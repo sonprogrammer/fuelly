@@ -1,7 +1,7 @@
 import {axiosInstance} from '@/lib/axios'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import toast from 'react-hot-toast'
-import { useUserStore } from '@/store/userStore'
+import { useUser } from '@/hooks/useUser'
 import { AddDailyMealReq } from '@/types/dailyMeal'
 
 const postFoodToDailyMeal = async (food: AddDailyMealReq | AddDailyMealReq[]) => {
@@ -12,7 +12,7 @@ const postFoodToDailyMeal = async (food: AddDailyMealReq | AddDailyMealReq[]) =>
 
 const usePostFoodToDailyMeal = () => {
     const queryClient = useQueryClient()
-    const user = useUserStore(state => state.user)
+    const user = useUser()
     return useMutation({
         mutationFn: postFoodToDailyMeal,
         onSuccess: () => {

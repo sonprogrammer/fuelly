@@ -4,7 +4,7 @@ import { axiosInstance } from '@/lib/axios'
 import {  FoodInfo } from '@/types/food'
 import { isAxiosError } from 'axios'
 import { toast } from 'react-hot-toast'
-import { useUserStore } from '@/store/userStore'
+import { useUser } from '@/hooks/useUser'
 
 const postCustomFood = async (data: FoodInfo)=> {
     const res = await axiosInstance.post('/add-nomalFood', data)
@@ -14,7 +14,7 @@ const postCustomFood = async (data: FoodInfo)=> {
 
 const usePostAddCustomFood = () => {
     const queryClient = useQueryClient()
-    const user = useUserStore(state => state.user)
+    const user = useUser()
     return useMutationOnce({
         mutationKey: ['addCustomFood'],
         mutationFn: postCustomFood,

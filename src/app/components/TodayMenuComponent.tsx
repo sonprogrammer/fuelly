@@ -3,7 +3,7 @@
 import MenuItem from './MenuItem'
 import useGetDailyMeal from '@/hooks/useGetDailyMeal'
 import useDeleteDailyFood from '@/hooks/useDeleteDailyFood'
-import { useUserStore } from '@/store/userStore'
+import { useUser } from '@/hooks/useUser'
 import useRemainNutrition from '@/hooks/useRemainNutrition'
 import { ChevronDown, Loader2, Share2 } from 'lucide-react'
 import Image from 'next/image'
@@ -20,7 +20,7 @@ import { DailyMealItem, GroupMealsArrayType } from '@/types/dailyMeal'
 
 export default function TodayMenuComponent() {
     const [isOpen, setIsOpen] = useState(false)
-    const user = useUserStore(state => state.user)
+    const user = useUser()
     const { data: dailyFoods, isPending } = useGetDailyMeal()
     const { consumed, remain } = useRemainNutrition(user)
 
@@ -91,11 +91,15 @@ export default function TodayMenuComponent() {
         })
     }
 
+    // 값을 받기 전에 0kcal로 보이지 않게 자리만 비워 둔다
+    const blank = <span className="my-1 block h-5 w-14 animate-pulse rounded-full bg-muted" />
+
     return (
         <>
             <header className="px-1 pb-1 lg:col-span-2">
                 <p className="text-sm font-semibold text-muted-foreground">
-                    {new Date().toLocaleDateString('ko-KR', { month: 'long', day: 'numeric', weekday: 'short' })}
+                    {/* 미리 만들어 둔 화면에 빌드한 날짜가 남지 않도록, 데이터를 받은 뒤에 적는다 */}
+                    {isPending ? '오늘' : new Date().toLocaleDateString('ko-KR', { month: 'long', day: 'numeric', weekday: 'short' })}
                 </p>
                 <h1 className="mt-1 text-title font-bold tracking-tight">
                     {isPending ? '오늘 먹은 음식' : dailyMeals.length === 0 ? '아직 비어 있어요' : (
@@ -135,19 +139,19 @@ export default function TodayMenuComponent() {
                         <div>
                             <p className="whitespace-nowrap text-[13px] font-semibold text-muted-foreground min-[375px]:text-sm">먹은 칼로리</p>
                             <p className="mt-0.5 whitespace-nowrap text-[18px] font-extrabold min-[375px]:text-[22px] leading-tight tracking-tight">
-                                {consumed.dailyCalorie.toLocaleString()}<span className="ml-0.5 text-xs font-semibold min-[375px]:text-sm text-muted-foreground">kcal</span>
+                                {isPending ? blank : <>{consumed.dailyCalorie.toLocaleString()}<span className="ml-0.5 text-xs font-semibold min-[375px]:text-sm text-muted-foreground">kcal</span></>}
                             </p>
                         </div>
                         <div>
                             <p className="flex items-center gap-1 whitespace-nowrap text-[13px] font-semibold min-[375px]:gap-1.5 min-[375px]:text-sm text-muted-foreground"><i className="size-2 shrink-0 rounded-full bg-primary" />남은 칼로리</p>
                             <p className={`mt-0.5 whitespace-nowrap text-[18px] font-extrabold min-[375px]:text-[22px] leading-tight tracking-tight ${remain.calorie < 0 ? 'text-destructive' : ''}`}>
-                                {remain.calorie.toLocaleString()}<span className="ml-0.5 text-xs font-semibold min-[375px]:text-sm text-muted-foreground">kcal</span>
+                                {isPending ? blank : <>{remain.calorie.toLocaleString()}<span className="ml-0.5 text-xs font-semibold min-[375px]:text-sm text-muted-foreground">kcal</span></>}
                             </p>
                         </div>
                         <div>
                             <p className="flex items-center gap-1 whitespace-nowrap text-[13px] font-semibold min-[375px]:gap-1.5 min-[375px]:text-sm text-muted-foreground"><i className="size-2 shrink-0 rounded-full bg-protein" />남은 단백질</p>
                             <p className={`mt-0.5 whitespace-nowrap text-[18px] font-extrabold min-[375px]:text-[22px] leading-tight tracking-tight ${remain.protein < 0 ? 'text-destructive' : ''}`}>
-                                {remain.protein.toLocaleString()}<span className="ml-0.5 text-xs font-semibold min-[375px]:text-sm text-muted-foreground">g</span>
+                                {isPending ? blank : <>{remain.protein.toLocaleString()}<span className="ml-0.5 text-xs font-semibold min-[375px]:text-sm text-muted-foreground">g</span></>}
                             </p>
                         </div>
                     </div>

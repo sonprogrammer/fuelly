@@ -1,6 +1,6 @@
 import {useQuery} from '@tanstack/react-query'
 import {axiosInstance} from '@/lib/axios'
-import { useUserStore } from '@/store/userStore'
+import { useUser } from '@/hooks/useUser'
 import { savedFoodsResSchema } from '@/schemas/food/savedFoodsRes'
 
 const getSavedFood = async (signal: AbortSignal) =>{
@@ -11,10 +11,11 @@ const getSavedFood = async (signal: AbortSignal) =>{
 
 const 
 useGetSavedFood = () => {
-    const user = useUserStore(state => state.user)
+    const user = useUser()
     return useQuery({
         queryKey: ['savedFoods', user?._id],
         queryFn: ({signal}) => getSavedFood(signal),
+        enabled: !!user?._id,
         staleTime: 1000 * 60 * 60,
         gcTime: 1000 * 60 * 60
     })

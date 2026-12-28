@@ -2,12 +2,11 @@
 
 import { useEffect, useState } from 'react'
 import { useUserStore } from '@/store/userStore'
-import Loading from './Loading'
 import axios from 'axios'
-import { axiosInstance } from '@/lib/axios'
+import { queryClient } from '@/lib/query-client'
+import { userQueryOptions } from '@/hooks/useUser'
 import { handleAuthExpired, isRefreshRecoveryFailed, refreshAccessToken } from '@/lib/auth/refresh-access-token'
 import toast from 'react-hot-toast'
-import { retryRequest } from '@/lib/auth/retry-request'
 import { LoginError } from '@/app/components/auth/LoginError'
 
 type AuthStatus = 'checking' | 'authenticated' | 'error'
@@ -26,15 +25,12 @@ export default function ProtectUser({ children }: { children: React.ReactNode })
                 return
             }
             try {
-                const { userAccessToken, user } = useUserStore.getState()
-                if (!userAccessToken) {
-                    await refreshAccessToken()
+                if (!useUserStore.getState().userAccessToken) {
+                    await refreshAccessToken(true)
                 }
-
-                if (!user) {
-                    const userRes = await retryRequest(() => axiosInstance.get('/me'))
-                    if (!active) return
-                    useUserStore.getState().setUser(userRes.data.user)
+                // 토큰과 함께 받지 못했으면 따로 받는다
+                if (!queryClient.getQueryData(userQueryOptions.queryKey)) {
+                    await queryClient.fetchQuery(userQueryOptions)
                 }
                 if (active) setStatus('authenticated')
 
@@ -86,16 +82,12 @@ export default function ProtectUser({ children }: { children: React.ReactNode })
         }
     }, [status])
 
-    if (status === 'error') {
+    // 다시 연결하는 동안에는 오류 화면을 그대로 둔다
+    if (status === 'error' || (status === 'checking' && retryCount > 0)) {
         return <LoginError requiresRelogin={isRefreshRecoveryFailed()} />
     }
 
 
-
-    return (
-        <>
-            {status === 'authenticated' && children}
-            <Loading isDone={status === 'authenticated'} />
-        </>
-    )
+    // 데이터를 기다리지 않고 화면부터 보여 준다. 아직 없는 값은 각 화면이 자리만 비워 둔다.
+    return <>{children}</>
 }

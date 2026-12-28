@@ -1,5 +1,5 @@
 import { axiosInstance } from "@/lib/axios";
-import { useUserStore } from "@/store/userStore";
+import { useUser } from "@/hooks/useUser";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
 
@@ -10,7 +10,7 @@ const deleteUserAiHistory = async (deletedId: string) => {
 
 export function useDeleteUserAiHistory() {
     const queryClient = useQueryClient()
-    const user = useUserStore(state => state.user)
+    const user = useUser()
 
     return useMutation({
         mutationFn: deleteUserAiHistory,

@@ -1,6 +1,6 @@
 import {axiosInstance} from '@/lib/axios'
 import { getTodayMealResSchema } from '@/schemas/food/dailyMealRes'
-import { useUserStore } from '@/store/userStore'
+import { useUser } from '@/hooks/useUser'
 import { useQuery } from '@tanstack/react-query'
 
 const getDailyMeal = async (signal: AbortSignal) => {
@@ -10,10 +10,11 @@ const getDailyMeal = async (signal: AbortSignal) => {
 }
 
 const useGetDailyMeal = () => {
-    const user = useUserStore(state => state.user)
+    const user = useUser()
     return useQuery({
         queryKey: ['todayMeal', user?._id],
         queryFn: ({signal}) => getDailyMeal(signal),
+        enabled: !!user?._id,
         staleTime: 1000 * 60 * 10,
         gcTime: 1000 * 60 * 30
     })
