@@ -5,12 +5,28 @@ import { SavedTable } from "@/app/components/save-page"
 import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerTitle, DrawerTrigger } from "@/components/ui/drawer"
 import { cn } from "@/lib/utils"
 import { ChevronLeft, Heart, Plus, X } from "lucide-react"
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 
 // 하단 메뉴 가운데의 + 버튼. 어느 화면에서든 식단 화면과 같은 음식 추가를 창으로 연다.
 export default function AddFoodSheet() {
     const [open, setOpen] = useState(false)
     const [showSaved, setShowSaved] = useState(false)
+    const contentRef = useRef<HTMLDivElement>(null)
+
+    // vaul은 키보드가 올라오면 창 높이를 줄이는데, 내려간 뒤 되돌리지 않을 때가 있어 여기서 지운다
+    useEffect(() => {
+        const viewport = window.visualViewport
+        if (!viewport) return
+
+        const restoreHeight = () => {
+            const keyboardOpen = window.innerHeight - viewport.height > 60
+            if (keyboardOpen) return
+            contentRef.current?.style.removeProperty('height')
+            contentRef.current?.style.removeProperty('bottom')
+        }
+        viewport.addEventListener('resize', restoreHeight)
+        return () => viewport.removeEventListener('resize', restoreHeight)
+    }, [])
 
     const handleOpenChange = (nextOpen: boolean) => {
         setOpen(nextOpen)
@@ -26,7 +42,7 @@ export default function AddFoodSheet() {
                 <Plus aria-hidden="true" className="size-8" strokeWidth={2.8} />
             </DrawerTrigger>
 
-            <DrawerContent className="h-[92dvh] data-[vaul-drawer-direction=bottom]:mt-0 data-[vaul-drawer-direction=bottom]:max-h-[92dvh]">
+            <DrawerContent ref={contentRef} className="h-[92dvh] data-[vaul-drawer-direction=bottom]:mt-0 data-[vaul-drawer-direction=bottom]:max-h-[92dvh]">
                 <div className={cn("flex shrink-0 items-center gap-1 py-2 pr-3", showSaved ? "pl-4" : "pl-5")}>
                     {showSaved && (
                         <button
