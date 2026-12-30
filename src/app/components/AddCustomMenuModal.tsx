@@ -135,6 +135,7 @@ export default function AddCustomMenuModal({ open, onClose, notice, initial, han
         <AnimatePresence>
             {open && (
                 <div
+                    data-vaul-no-drag
                     onClick={handleOverlayClick}
                     className="fixed inset-0 flex items-center justify-center bg-black/50 z-50 p-4"
                 >
